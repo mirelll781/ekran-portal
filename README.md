@@ -1,6 +1,6 @@
 # Ekran: portal s vijestima o mrežama, AI-ju i tehnologiji
 
-Adresa: https://ekran.xubi.org
+Adresa: https://ekranvijesti.online
 
 Statički news portal: naslovna, kategorije, stranica za svaku vijest (s oznakama za lijep pregled na Facebooku, WhatsAppu i LinkedInu), RSS, sitemap, prave fotografije s Pixabaya i prijava na jutarnji pregled koja adrese čuva na vašem serveru.
 
@@ -13,7 +13,7 @@ Statički news portal: naslovna, kategorije, stranica za svaku vijest (s oznakam
 ## Šta vam treba
 
 - VPS s Ubuntu ili Debian sistemom i root pristupom
-- Domena čiji A zapis pokazuje na IP adresu VPS-a (ekran.xubi.org; `www` nije potreban)
+- Domena čiji A zapis pokazuje na IP adresu VPS-a (ekranvijesti.online; `www` nije potreban)
 - Otvoreni portovi 80 i 443 na VPS-u (i u firewallu provajdera)
 - GitHub repozitorij s ovim fajlovima (može biti privatan)
 - Besplatan Pixabay API ključ: prijavite se na pixabay.com i otvorite https://pixabay.com/api/docs/ – ključ piše na stranici (bez njega sajt radi, ali umjesto fotografija prikazuje obojene blokove)
@@ -25,7 +25,7 @@ Na VPS-u, kao root:
 ```bash
 apt-get update && apt-get install -y git
 git clone https://github.com/mirelll781/ekran-portal.git /tmp/portal
-bash /tmp/portal/server/setup.sh ekran.xubi.org https://github.com/mirelll781/ekran-portal.git vas@email.com
+bash /tmp/portal/server/setup.sh ekranvijesti.online https://github.com/mirelll781/ekran-portal.git vas@email.com
 ```
 
 Skripta će:
