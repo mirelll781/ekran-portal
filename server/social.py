@@ -77,6 +77,8 @@ def post_fb(a, site):
                                                "access_token": os.environ["FB_PAGE_TOKEN"]}, post=True)
     if "id" not in r:
         print(f"Facebook greška za {a['id']}: {r.get('error', {}).get('message')}")
+    else:
+        print(f"Facebook objava: https://www.facebook.com/{r['id']}")
     return "id" in r
 
 
