@@ -2,12 +2,12 @@
 
 Adresa: https://ekran.xubi.org
 
-Statički news portal: naslovna, kategorije, stranica za svaku vijest (s oznakama za lijep pregled na Facebooku, WhatsAppu i LinkedInu), RSS, sitemap, prave fotografije s Pexelsa i prijava na jutarnji pregled koja adrese čuva na vašem serveru.
+Statički news portal: naslovna, kategorije, stranica za svaku vijest (s oznakama za lijep pregled na Facebooku, WhatsAppu i LinkedInu), RSS, sitemap, prave fotografije s Pixabaya i prijava na jutarnji pregled koja adrese čuva na vašem serveru.
 
 ## Kako radi
 
 1. Svako jutro Claude (zakazani zadatak) istraži vijesti i upiše ih u `site/news.json` u ovom GitHub repozitoriju.
-2. VPS svakih 10 minuta provjeri repozitorij. Kad ima promjena, preuzme novu fotografiju za svaku novu vijest s Pexelsa i ponovo izgradi sajt.
+2. VPS svakih 10 minuta provjeri repozitorij. Kad ima promjena, preuzme novu fotografiju za svaku novu vijest s Pixabaya i ponovo izgradi sajt.
 3. Nginx služi gotove HTML stranice, pa je sajt brz i jeftin za hosting.
 
 ## Šta vam treba
@@ -16,7 +16,7 @@ Statički news portal: naslovna, kategorije, stranica za svaku vijest (s oznakam
 - Domena čiji A zapis pokazuje na IP adresu VPS-a (ekran.xubi.org; `www` nije potreban)
 - Otvoreni portovi 80 i 443 na VPS-u (i u firewallu provajdera)
 - GitHub repozitorij s ovim fajlovima (može biti privatan)
-- Besplatan Pexels API ključ: https://www.pexels.com/api/ (bez njega sajt radi, ali umjesto fotografija prikazuje obojene blokove)
+- Besplatan Pixabay API ključ: prijavite se na pixabay.com i otvorite https://pixabay.com/api/docs/ – ključ piše na stranici (bez njega sajt radi, ali umjesto fotografija prikazuje obojene blokove)
 
 ## Postavljanje (oko 10 minuta)
 
@@ -33,7 +33,7 @@ Skripta će:
 1. instalirati nginx, git, python3 i certbot,
 2. napraviti korisnika `ekran` i foldere,
 3. kod privatnog repozitorija (adresa `git@github.com:...`) ispisati **deploy ključ** koji dodajete na GitHubu (Settings > Deploy keys); javni repozitorij ga ne treba,
-4. pitati za Pexels ključ,
+4. pitati za Pixabay ključ,
 5. podesiti nginx, servis za prijave i provjeru novih vijesti svakih 10 minuta,
 6. postaviti besplatni HTTPS certifikat.
 
@@ -64,6 +64,10 @@ Forma na sajtu sprema adrese u `/var/lib/ekran/prijave.db` (SQLite). Slanje sami
   "id":"kratki-id","cat":"mreze|ai|tehnologija|alati|vodici","d":"2026-12-20",
   "t":"Naslov","k":"Sažetak","b":["Paragraf 1","Paragraf 2"],
   "z":"Šta to znači za vas","s":[["Izvor","https://..."]],
-  "slika":"engleski pojmovi za Pexels pretragu","izbor":true
+  "slika":"engleski pojmovi za pretragu fotografija","izbor":true
 }]}
 ```
+
+## Ako ključ za slike dodate kasnije
+
+Upišite ga u `/etc/ekran.env` (`PIXABAY_KEY=...`), pa pokrenite `sudo -u ekran /opt/ekran/server/update.sh --force`.

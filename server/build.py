@@ -5,7 +5,8 @@ Pokretanje:  python3 server/build.py --out /var/www/ekran
 Postavke (env ili /etc/ekran.env):
   SITE_URL     npr. https://ekran.ba
   SITE_NAME    npr. Ekran
-  PEXELS_KEY   besplatni ključ sa pexels.com/api (bez njega sajt radi, ali bez fotografija)
+  PIXABAY_KEY  besplatni ključ sa pixabay.com/api/docs (bez njega sajt radi, ali bez fotografija)
+  PEXELS_KEY   (neobavezno) ključ sa pexels.com/api, koristi se ako Pixabay ništa ne nađe
   CACHE_DIR    gdje se čuvaju preuzete slike (zadano /var/lib/ekran/images)
 Koristi samo standardnu Python biblioteku.
 """
@@ -61,6 +62,27 @@ def pexels_search(q, key):
         return json.load(r).get("photos", [])
 
 
+def pixabay_search(q, key):
+    url = "https://pixabay.com/api/?" + urllib.parse.urlencode({"key": key, "q": q[:100], "image_type": "photo",
+                                                               "orientation": "horizontal", "safesearch": "true", "per_page": 20})
+    req = urllib.request.Request(url, headers={"User-Agent": "ekran-build/1.0"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        hits = json.load(r).get("hits", [])
+    out = []
+    for h in hits:
+        user = h.get("user", "")
+        out.append({"id": "pb" + str(h["id"]), "big": h.get("largeImageURL"), "small": h.get("webformatURL"),
+                    "author": user, "author_url": f"https://pixabay.com/users/{user}-{h.get('user_id', '')}/",
+                    "page": h.get("pageURL", "https://pixabay.com"), "alt": h.get("tags", ""), "src": "Pixabay"})
+    return [x for x in out if x["big"] and x["small"]]
+
+
+def pexels_norm(q, key):
+    return [{"id": "px" + str(p["id"]), "big": p["src"]["large2x"], "small": p["src"]["large"],
+             "author": p.get("photographer", ""), "author_url": p.get("photographer_url", ""),
+             "page": p.get("url", ""), "alt": p.get("alt", ""), "src": "Pexels"} for p in pexels_search(q, key)]
+
+
 def download(url, path):
     req = urllib.request.Request(url, headers={"User-Agent": "ekran-build/1.0"})
     with urllib.request.urlopen(req, timeout=40) as r, open(path + ".part", "wb") as f:
@@ -68,40 +90,49 @@ def download(url, path):
     os.replace(path + ".part", path)
 
 
-def ensure_images(arts, cache, key):
+def ensure_images(arts, cache):
     os.makedirs(cache, exist_ok=True)
     meta_path = os.path.join(cache, "images.json")
     meta = json.load(open(meta_path, encoding="utf8")) if os.path.exists(meta_path) else {}
-    used = {m.get("pexels_id") for m in meta.values()}
-    if not key:
-        print("PEXELS_KEY nije postavljen: preskačem preuzimanje slika.", file=sys.stderr)
+    used = {str(m.get("pexels_id", m.get("photo_id"))) for m in meta.values()}
+    providers = []
+    if os.environ.get("PIXABAY_KEY"):
+        providers.append(lambda q: pixabay_search(q, os.environ["PIXABAY_KEY"]))
+    if os.environ.get("PEXELS_KEY"):
+        providers.append(lambda q: pexels_norm(q, os.environ["PEXELS_KEY"]))
+    if not providers:
+        print("Nema PIXABAY_KEY ni PEXELS_KEY: preskačem preuzimanje slika.", file=sys.stderr)
         return meta
     for a in arts:
         if a["id"] in meta and os.path.exists(os.path.join(cache, meta[a["id"]]["file"])):
             continue
-        for q in [a.get("slika"), FALLBACK_Q[a["cat"]]]:
-            if not q:
-                continue
-            try:
-                photos = pexels_search(str(q)[:80], key)
-            except Exception as ex:
-                print(f"Pexels greška za {a['id']}: {ex}", file=sys.stderr)
+        done = False
+        for find in providers:
+            for q in [a.get("slika"), FALLBACK_Q[a["cat"]]]:
+                if not q or done:
+                    continue
+                try:
+                    photos = find(str(q)[:80])
+                except Exception as ex:
+                    print(f"Greška pri traženju slike za {a['id']}: {ex}", file=sys.stderr)
+                    break
+                pick = next((p for p in photos if p["id"] not in used), photos[0] if photos else None)
+                if not pick:
+                    continue
+                try:
+                    download(pick["big"], os.path.join(cache, a["id"] + ".jpg"))
+                    download(pick["small"], os.path.join(cache, a["id"] + "-s.jpg"))
+                except Exception as ex:
+                    print(f"Ne mogu preuzeti sliku za {a['id']}: {ex}", file=sys.stderr)
+                    break
+                used.add(pick["id"])
+                meta[a["id"]] = {"file": a["id"] + ".jpg", "small": a["id"] + "-s.jpg", "photo_id": pick["id"],
+                                 "author": pick["author"], "author_url": pick["author_url"], "page": pick["page"],
+                                 "alt": pick["alt"] or a["t"], "src": pick["src"]}
+                json.dump(meta, open(meta_path, "w", encoding="utf8"), ensure_ascii=False, indent=1)
+                done = True
+            if done:
                 break
-            pick = next((p for p in photos if p["id"] not in used), photos[0] if photos else None)
-            if not pick:
-                continue
-            try:
-                download(pick["src"]["large2x"], os.path.join(cache, a["id"] + ".jpg"))
-                download(pick["src"]["large"], os.path.join(cache, a["id"] + "-s.jpg"))
-            except Exception as ex:
-                print(f"Ne mogu preuzeti sliku za {a['id']}: {ex}", file=sys.stderr)
-                break
-            used.add(pick["id"])
-            meta[a["id"]] = {"file": a["id"] + ".jpg", "small": a["id"] + "-s.jpg", "pexels_id": pick["id"],
-                             "author": pick.get("photographer", ""), "author_url": pick.get("photographer_url", ""),
-                             "page": pick.get("url", ""), "alt": pick.get("alt") or a["t"]}
-            json.dump(meta, open(meta_path, "w", encoding="utf8"), ensure_ascii=False, indent=1)
-            break
     return meta
 
 
@@ -148,7 +179,7 @@ def page(cfg, title, desc, body, path="/", og_image=None, extra_head=""):
  <a class="logo" href="/">{e(cfg['name'].lower())}<b>.</b></a>
  <p>Najvažnije promjene na mrežama, u AI-ju i tehnologiji, objašnjene za mala preduzeća, marketare i IT ljude u regionu. Vijesti pišemo svojim riječima i uvijek uz link na izvor.</p>
  <p class="fl"><a href="/feed.xml">RSS</a><a href="/privatnost/">Privatnost</a><a href="/o-nama/">O nama</a></p>
- <p class="sm">© {dt.date.today().year} {e(cfg['name'])} · Fotografije: Pexels</p>
+ <p class="sm">© {dt.date.today().year} {e(cfg['name'])} · Fotografije: Pixabay i Pexels</p>
 </div></footer>
 <script src="/assets/app.js?v={cfg['ver']}" defer></script>
 </body>
@@ -202,7 +233,7 @@ def build(src, out, cfg, cache):
     arts.sort(key=lambda a: a["d"], reverse=True)
     for a in arts:
         a["s"] = [s for s in a.get("s", []) if isinstance(s, list) and len(s) == 2 and str(s[1]).startswith("https://")]
-    imgs = ensure_images(arts, cache, os.environ.get("PEXELS_KEY", ""))
+    imgs = ensure_images(arts, cache)
     news = [a for a in arts if a["cat"] != "vodici"] or arts
     cfg["ticker"] = "   ·   ".join(f"{a['t']}" for a in news[:8])
     upd = data.get("azurirano") or (arts[0]["d"] if arts else dt.date.today().isoformat())
@@ -252,7 +283,7 @@ def build(src, out, cfg, cache):
     # članci
     for a in arts:
         m = imgs.get(a["id"])
-        credit = f'<figcaption>Foto: <a href="{e(m["author_url"])}" rel="noopener">{e(m["author"])}</a> / <a href="{e(m["page"])}" rel="noopener">Pexels</a></figcaption>' if m and m.get("author") else ""
+        credit = f'<figcaption>Foto: <a href="{e(m["author_url"])}" rel="noopener">{e(m["author"])}</a> / <a href="{e(m["page"])}" rel="noopener">{e(m.get("src", "Pexels"))}</a></figcaption>' if m and m.get("author") else ""
         rel = [x for x in arts if x["cat"] == a["cat"] and x is not a][:3] or [x for x in arts if x is not a][:3]
         srcs = ", ".join(f'<a href="{e(u)}" rel="noopener" target="_blank">{e(n)}</a>' for n, u in a["s"])
         url = f"{cfg['url']}/vijesti/{a['id']}/"

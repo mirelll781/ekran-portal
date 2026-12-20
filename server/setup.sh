@@ -41,11 +41,12 @@ chmod +x /opt/ekran/server/*.sh
 
 echo "== 5/7 Postavke"
 if [[ ! -f /etc/ekran.env ]]; then
-  read -r -p "Pexels API ključ (besplatan, pexels.com/api; Enter za preskok): " PK
+  read -r -p "Pixabay API ključ (besplatan, pixabay.com/api/docs nakon prijave; Enter za preskok): " PB
   cat > /etc/ekran.env <<ENV
 SITE_URL=https://$DOMAIN
 SITE_NAME=Ekran
-PEXELS_KEY=$PK
+PIXABAY_KEY=$PB
+PEXELS_KEY=
 CACHE_DIR=/var/lib/ekran/images
 ENV
   chown root:ekran /etc/ekran.env && chmod 640 /etc/ekran.env
