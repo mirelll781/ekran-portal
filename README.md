@@ -24,15 +24,15 @@ Na VPS-u, kao root:
 
 ```bash
 apt-get update && apt-get install -y git
-git clone https://github.com/KORISNIK/REPO.git /tmp/portal   # ili preuzmite fajlove ručno
-bash /tmp/portal/server/setup.sh ekran.xubi.org git@github.com:KORISNIK/REPO.git vas@email.com
+git clone https://github.com/mirell1781/ekran-portal.git /tmp/portal
+bash /tmp/portal/server/setup.sh ekran.xubi.org https://github.com/mirell1781/ekran-portal.git vas@email.com
 ```
 
 Skripta će:
 
 1. instalirati nginx, git, python3 i certbot,
 2. napraviti korisnika `ekran` i foldere,
-3. ispisati **deploy ključ**: dodajte ga na GitHubu (repozitorij > Settings > Deploy keys > Add deploy key, bez prava pisanja) pa pritisnite Enter,
+3. kod privatnog repozitorija (adresa `git@github.com:...`) ispisati **deploy ključ** koji dodajete na GitHubu (Settings > Deploy keys); javni repozitorij ga ne treba,
 4. pitati za Pexels ključ,
 5. podesiti nginx, servis za prijave i provjeru novih vijesti svakih 10 minuta,
 6. postaviti besplatni HTTPS certifikat.

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Ekran: postavljanje na Ubuntu/Debian VPS.
-# Upotreba (kao root):  bash setup.sh tvojadomena.ba git@github.com:KORISNIK/ekran.git tvoj@email.com
+# Upotreba (kao root):  bash setup.sh ekran.xubi.org https://github.com/mirell1781/ekran-portal.git tvoj@email.com
+# (za privatni repozitorij koristi git@github.com:KORISNIK/REPO.git, skripta tada pravi deploy ključ)
 set -euo pipefail
 DOMAIN=${1:?"Upotreba: bash setup.sh domena.ba git@github.com:KORISNIK/ekran.git email@za-ssl.com"}
 REPO=${2:?"Nedostaje adresa GitHub repozitorija (git@github.com:KORISNIK/ekran.git)"}
@@ -16,16 +17,20 @@ id ekran >/dev/null 2>&1 || useradd --system --create-home --home-dir /home/ekra
 mkdir -p /var/lib/ekran/images /var/www/ekran
 chown -R ekran:ekran /var/lib/ekran /var/www/ekran
 
-echo "== 3/7 Ključ za čitanje GitHub repozitorija"
-sudo -u ekran mkdir -p /home/ekran/.ssh
-[[ -f /home/ekran/.ssh/id_ed25519 ]] || sudo -u ekran ssh-keygen -q -t ed25519 -N "" -f /home/ekran/.ssh/id_ed25519 -C "ekran-vps"
-sudo -u ekran sh -c 'ssh-keyscan -t ed25519 github.com >> /home/ekran/.ssh/known_hosts 2>/dev/null'
-echo
-echo "Dodaj ovaj ključ na GitHubu: repozitorij > Settings > Deploy keys > Add deploy key (bez 'Allow write access'):"
-echo
-cat /home/ekran/.ssh/id_ed25519.pub
-echo
-read -r -p "Kad ga dodaš, pritisni Enter... " _
+if [[ "$REPO" == git@* ]]; then
+  echo "== 3/7 Ključ za čitanje GitHub repozitorija"
+  sudo -u ekran mkdir -p /home/ekran/.ssh
+  [[ -f /home/ekran/.ssh/id_ed25519 ]] || sudo -u ekran ssh-keygen -q -t ed25519 -N "" -f /home/ekran/.ssh/id_ed25519 -C "ekran-vps"
+  sudo -u ekran sh -c 'ssh-keyscan -t ed25519 github.com >> /home/ekran/.ssh/known_hosts 2>/dev/null'
+  echo
+  echo "Dodaj ovaj ključ na GitHubu: repozitorij > Settings > Deploy keys > Add deploy key (bez 'Allow write access'):"
+  echo
+  cat /home/ekran/.ssh/id_ed25519.pub
+  echo
+  read -r -p "Kad ga dodaš, pritisni Enter... " _
+else
+  echo "== 3/7 Javni repozitorij preko HTTPS-a: ključ nije potreban"
+fi
 
 echo "== 4/7 Preuzimam kod"
 if [[ ! -d /opt/ekran/.git ]]; then
