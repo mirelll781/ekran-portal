@@ -74,6 +74,10 @@ Svaka nova vijest se sama objavi na Telegram kanalu (naslov, sažetak, tri tačk
 
 Pri prvom pokretanju postojeće vijesti se ne objavljuju, nego samo nove (iz posljednja 3 dana, najviše 5 odjednom).
 
+## Facebook stranica
+
+Nove vijesti se objavljuju i na Facebook stranicu (tekst i link, Facebook sam povuče sliku). Povezivanje: napravite Meta aplikaciju na developers.facebook.com, u Graph API Exploreru generišite korisnički token s dozvolama `pages_show_list`, `pages_manage_posts` i `pages_read_engagement`, pa na serveru pokrenite `sudo python3 /opt/ekran/server/social.py facebook`. Skripta sama napravi trajni token stranice i upiše ga u `/etc/ekran.env`.
+
 ## Newsletter
 
 Forma na sajtu sprema adrese u `/var/lib/ekran/prijave.db` (SQLite). Slanje samih mailova nije uključeno. Za to je najlakše izvesti CSV i uvesti ga u servis za slanje (npr. Brevo, MailerLite) ili na isti VPS instalirati open-source alat Listmonk.
