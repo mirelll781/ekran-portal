@@ -10,7 +10,7 @@ Postavke (env ili /etc/ekran.env):
   CACHE_DIR    gdje se čuvaju preuzete slike (zadano /var/lib/ekran/images)
 Koristi samo standardnu Python biblioteku.
 """
-import argparse, datetime as dt, html, json, os, re, shutil, sys, tempfile, urllib.parse, urllib.request
+import argparse, sqlite3, datetime as dt, html, json, os, re, shutil, sys, tempfile, urllib.parse, urllib.request
 from email.utils import format_datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -164,6 +164,56 @@ def todays(meta, today):
     return out
 
 
+# ---------- teme, sažetak, statistika ----------
+TOPICS = [("instagram", "Instagram", r"instagram|reels"), ("tiktok", "TikTok", r"tiktok"), ("facebook", "Facebook", r"facebook"),
+          ("whatsapp", "WhatsApp", r"whatsapp"), ("youtube", "YouTube", r"youtube"), ("threads", "Threads", r"threads"),
+          ("linkedin", "LinkedIn", r"linkedin"), ("snapchat", "Snapchat", r"snapchat"), ("x-twitter", "X", r"\bx-a\b|\bna x-u\b|twitter|\bgrok"),
+          ("meta", "Meta", r"(?-i:\bMet(?:a|e|i|u|om)\b)"), ("google", "Google", r"google|gemini|nano banana"), ("openai", "OpenAI i ChatGPT", r"openai|chatgpt|\bgpt"),
+          ("microsoft", "Microsoft", r"microsoft|copilot|azure"), ("apple", "Apple", r"\bapple|\bsiri|iphone"), ("canva", "Canva", r"canva"),
+          ("spotify", "Spotify", r"spotify"), ("ai-agenti", "AI agenti", r"\bagent"), ("ai-slike", "AI slike i video", r"ai slik|ai video|generisan|nano banana|thumbnail"),
+          ("eu", "EU i regulativa", r"evropsk|\beu\b|regulat"), ("oglasavanje", "Oglašavanje", r"oglas|reklam|\bads\b"),
+          ("sigurnost", "Sigurnost", r"sigurnost|prevar|hakersk|lozink|phishing"), ("ispadi", "Ispadi servisa", r"ispad|nedostup|nisu radil|nije radil|\bpao\b|\bpal[aie] su|prekid")]
+TOPIC_NAME = {k: v for k, v, _ in TOPICS}
+
+
+def topics(a):
+    if isinstance(a.get("teme"), list):
+        return [t for t in a["teme"] if t in TOPIC_NAME][:6]
+    txt = " ".join([a["t"], a["k"]] + a["b"])
+    return [k for k, _, rx in TOPICS if re.search(rx, txt, re.I)][:6]
+
+
+def ukratko(a):
+    if isinstance(a.get("u"), list) and a["u"]:
+        return [str(x) for x in a["u"]][:4]
+    return []  # bez polja "u" okvir se ne prikazuje (prve rečenice bi samo ponovile tekst)
+
+
+def popular(db, days=7):
+    """Najčitanije iz baze brojača (samo putanja i datum, bez IP adresa i kolačića)."""
+    try:
+        con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+        since = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+        rows = con.execute("SELECT putanja, SUM(broj) FROM pogledi WHERE dan >= ? AND putanja LIKE '/vijesti/%' GROUP BY putanja ORDER BY 2 DESC LIMIT 20", (since,)).fetchall()
+        con.close()
+        return [(p.strip("/").split("/")[-1], n) for p, n in rows]
+    except Exception:
+        return []
+
+
+def week_key(d):
+    y, w, _ = dt.date.fromisoformat(d).isocalendar()
+    return f"{y}-{w:02d}"
+
+
+def week_range(key):
+    y, w = map(int, key.split("-"))
+    a = dt.date.fromisocalendar(y, w, 1)
+    b = a + dt.timedelta(days=6)
+    first = f"{a.day}. {MON[a.month - 1]}" if a.month != b.month else f"{a.day}."
+    return f"{first} – {b.day}. {MON[b.month - 1]} {b.year}."
+
+
 # ---------- HTML dijelovi ----------
 def page(cfg, title, desc, body, path="/", og_image=None, extra_head=""):
     url = cfg["url"] + path
@@ -195,8 +245,10 @@ def page(cfg, title, desc, body, path="/", og_image=None, extra_head=""):
 </head>
 <body>
 <header class="hd">
- <div class="w bar"><a class="logo" href="/">{e(cfg['name'].lower())}<b>.</b></a><a class="btn" href="#jutro">Jutarnji pregled</a></div>
- <nav class="w nav" aria-label="Kategorije"><a href="/"{" aria-current=page" if path == "/" else ""}>Najnovije</a>{nav}</nav>
+ <div class="w bar"><a class="logo" href="/">{e(cfg['name'].lower())}<b>.</b></a>
+  <form class="sf" action="/pretraga/" method="get" role="search"><label class="vh" for="q-top">Pretraga</label><input id="q-top" name="q" type="search" placeholder="Pretraži vijesti" autocomplete="off"><button type="submit" aria-label="Traži"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></form>
+  <a class="btn" href="#jutro">Jutarnji pregled</a></div>
+ <nav class="w nav" aria-label="Kategorije"><a href="/"{" aria-current=page" if path == "/" else ""}>Najnovije</a>{nav}<a href="/sedmica/"{" aria-current=page" if path.startswith("/sedmica/") else ""}>Sedmica</a><a href="/teme/"{" aria-current=page" if path.startswith("/tema") else ""}>Teme</a></nav>
  <div class="tick"><div class="w"><strong>Upravo</strong><div class="run"><span>{e(tick)}</span></div></div></div>
 </header>
 <main>
@@ -206,10 +258,10 @@ def page(cfg, title, desc, body, path="/", og_image=None, extra_head=""):
 <footer class="ft"><div class="w">
  <a class="logo" href="/">{e(cfg['name'].lower())}<b>.</b></a>
  <p>Najvažnije promjene na mrežama, u AI-ju i tehnologiji, objašnjene za mala preduzeća, marketare i IT ljude u regionu. Vijesti pišemo svojim riječima i uvijek uz link na izvor.</p>
- <p class="fl"><a href="/feed.xml">RSS</a><a href="/privatnost/">Privatnost</a><a href="/o-nama/">O nama</a></p>
+ <p class="fl"><a href="/feed.xml">RSS</a><a href="/pretraga/">Pretraga</a><a href="/sedmica/">Sedmica</a><a href="/teme/">Teme</a><a href="/o-nama/">O nama</a><a href="/impresum/">Impresum</a><a href="/privatnost/">Privatnost</a></p>
  <p class="sm">© {dt.date.today().year} {e(cfg['name'])} · Fotografije: Pixabay i Pexels</p>
 </div></footer>
-<script src="/assets/app.js?v={cfg['ver']}" defer></script>
+<script src="/assets/app.js?v={cfg['ver']}" defer></script>{'<script src="/assets/search.js?v=' + cfg['ver'] + '" defer></script>' if path == "/pretraga/" else ""}
 </body>
 </html>"""
 
@@ -270,6 +322,10 @@ def build(src, out, cfg, cache):
     imgs = todays(allimgs, dt.date.today())
     news = [a for a in arts if a["cat"] != "vodici"] or arts
     cfg["ticker"] = "   ·   ".join(f"{a['t']}" for a in news[:8])
+    for a in arts:
+        a["_teme"] = topics(a)
+    byid = {a["id"]: a for a in arts}
+    pop = [(byid[i], n) for i, n in popular(cfg["db"]) if i in byid][:5]
     upd = data.get("azurirano") or (arts[0]["d"] if arts else dt.date.today().isoformat())
 
     os.makedirs(os.path.dirname(os.path.abspath(out)) or ".", exist_ok=True)
@@ -299,11 +355,19 @@ def build(src, out, cfg, cache):
         items = [a for a in arts if a["cat"] == k][:4]
         if items:
             secs += f'<section class="sec w"><div class="sh"><h2>{e(v)}</h2><a href="/kategorija/{k}/">Sve iz kategorije</a></div><div class="grid g4">{"".join(card(a, imgs) for a in items)}</div></section>'
-    body = (hero(tops, imgs) if tops else "") + f"""
+    tcount = {}
+    for a in arts:
+        for t in a["_teme"]:
+            tcount[t] = tcount.get(t, 0) + 1
+    chips = "".join(f'<a href="/tema/{k}/">{e(TOPIC_NAME[k])} <small>{n}</small></a>' for k, n in sorted(tcount.items(), key=lambda x: -x[1])[:14])
+    popbox = (f'<div class="box"><h2>Najčitanije ove sedmice</h2><ol class="pick">' + "".join(f'<li><a href="/vijesti/{a["id"]}/"><span class="pt"><strong>{e(a["t"])}</strong><small>{e(NAME[a["cat"]])} · {dat(a["d"])}</small></span></a></li>' for a, _ in pop) + "</ol></div>") if len(pop) >= 3 else ""
+    wk = sorted({week_key(a["d"]) for a in arts}, reverse=True)
+    body = (hero(tops, imgs) if tops else "") + (f'<div class="w"><nav class="chips" aria-label="Popularne teme"><span>Teme:</span>{chips}</nav></div>' if chips else "") + f"""
 <div class="w top2">
  <section><div class="sh"><h2>Najnovije</h2><span class="sm">Ažurirano {dat(upd)}</span></div>
   <div class="grid g2">{"".join(card(a, imgs) for a in rest[:8])}</div></section>
- <aside class="side"><div class="box"><h2>Izbor urednika</h2><ol class="pick">{side}</ol></div>
+ <aside class="side">{popbox}<div class="box"><h2>Izbor urednika</h2><ol class="pick">{side}</ol></div>
+  {f'<a class="box wk" href="/sedmica/"><small>Nedjeljni pregled</small><strong>Sedmica u 5 minuta</strong><span>{week_range(wk[0])}</span></a>' if wk else ""}
   <div class="box"><h2>Kako radimo</h2><p>Pratimo zvanične blogove kompanija i tech redakcije. Biramo ono što mijenja nečiji posao, pišemo svojim riječima i uz svaku vijest stavljamo link na izvor.</p></div></aside>
 </div>{secs}"""
     w("index.html", page(cfg, f"{cfg['name']}: vijesti o mrežama, AI-ju i tehnologiji",
@@ -325,13 +389,16 @@ def build(src, out, cfg, cache):
         enc = urllib.parse.quote(url, safe="")
         ld = json.dumps({"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["t"], "description": a["k"],
                          "datePublished": a["d"], "inLanguage": "bs", "image": [og(a)] if og(a) else [],
-                         "publisher": {"@type": "Organization", "name": cfg["name"]}}, ensure_ascii=False).replace("<", "\\u003c")
+                         "keywords": [TOPIC_NAME[t] for t in a["_teme"]], "mainEntityOfPage": f"{cfg['url']}/vijesti/{a['id']}/",
+                         "author": {"@type": "Organization", "name": cfg["name"], "url": cfg["url"] + "/impresum/"},
+                         "publisher": {"@type": "Organization", "name": cfg["name"], "logo": {"@type": "ImageObject", "url": cfg["url"] + "/assets/og.png"}}}, ensure_ascii=False).replace("<", "\\u003c")
         b = f"""<article class="art w">
  <div class="ahd">{tag(a)}<h1>{e(a['t'])}</h1><p class="dek">{e(a['k'])}</p><div class="when">{dat(a['d'])} · {minutes(a)} min čitanja · napisano našim riječima</div></div>
  <figure class="afig">{img_tag(a, imgs, big=True, eager=True)}{credit}</figure>
- <div class="abody">{"".join(f"<p>{e(p)}</p>" for p in a["b"])}
+ <div class="abody">{f'<div class="ukr"><strong>Ukratko</strong><ul>{"".join(f"<li>{e(x)}</li>" for x in ukratko(a))}</ul></div>' if ukratko(a) else ""}{"".join(f"<p>{e(p)}</p>" for p in a["b"])}
   {f'<div class="znaci"><strong>Šta to znači za vas</strong><p>{e(a["z"])}</p></div>' if a.get("z") else ""}
   {f'<p class="src">Izvor{"i" if len(a["s"]) > 1 else ""}: {srcs}</p>' if srcs else ""}
+  {('<p class="teme">Teme: ' + "".join(f'<a href="/tema/{t}/">{e(TOPIC_NAME[t])}</a>' for t in a["_teme"]) + "</p>") if a["_teme"] else ""}
   <div class="share"><span>Podijeli:</span>
    <a href="https://www.facebook.com/sharer/sharer.php?u={enc}" target="_blank" rel="noopener">Facebook</a>
    <a href="https://wa.me/?text={enc}" target="_blank" rel="noopener">WhatsApp</a>
@@ -343,20 +410,69 @@ def build(src, out, cfg, cache):
         w(f"vijesti/{a['id']}/index.html", page(cfg, f"{a['t']} · {cfg['name']}", a["k"], b, f"/vijesti/{a['id']}/", og(a),
                                                  f'<meta property="og:type" content="article"><script type="application/ld+json">{ld}</script>'))
 
+    # teme
+    tlist = sorted(tcount.items(), key=lambda x: (-x[1], TOPIC_NAME[x[0]]))
+    for k, n in tlist:
+        items = [a for a in arts if k in a["_teme"]]
+        b = f'<section class="sec w"><div class="sh"><h1 class="ch">{e(TOPIC_NAME[k])}</h1><span class="sm">{n} tekst{"ova" if n % 10 in (0, 5, 6, 7, 8, 9) or 11 <= n % 100 <= 14 else ("a" if n % 10 in (2, 3, 4) else "")}</span></div><div class="grid g3">{"".join(card(a, imgs) for a in items)}</div></section>'
+        w(f"tema/{k}/index.html", page(cfg, f"{TOPIC_NAME[k]}: vijesti · {cfg['name']}", f"Sve vijesti o temi {TOPIC_NAME[k]} na jednom mjestu.", b, f"/tema/{k}/"))
+    tb = "".join(f'<a href="/tema/{k}/">{e(TOPIC_NAME[k])} <small>{n}</small></a>' for k, n in tlist)
+    w("teme/index.html", page(cfg, f"Teme · {cfg['name']}", "Sve teme o kojima pišemo.", f'<section class="sec w"><div class="sh"><h1 class="ch">Teme</h1></div><nav class="chips big">{tb}</nav></section>', "/teme/"))
+
+    # sedmični pregledi
+    for i, key in enumerate(wk):
+        items = [a for a in arts if week_key(a["d"]) == key]
+        groups = ""
+        for c, v in CATS:
+            g = [a for a in items if a["cat"] == c]
+            if g:
+                groups += f'<h2>{e(v)}</h2><ul class="wlist">' + "".join(f'<li><a href="/vijesti/{a["id"]}/">{e(a["t"])}</a><p>{e(a["k"])}</p></li>' for a in g) + "</ul>"
+        nxt = f'<a href="/sedmica/{wk[i - 1]}/">Novija sedmica →</a>' if i > 0 else ""
+        prv = f'<a href="/sedmica/{wk[i + 1]}/">← Starija sedmica</a>' if i + 1 < len(wk) else ""
+        b = f"""<article class="art w"><div class="ahd"><span class="tag t-vodici">Nedjeljni pregled</span><h1>Sedmica u 5 minuta</h1><p class="dek">{week_range(key)} Najvažnije vijesti sedmice ({len(items)}) na jednom mjestu.</p></div>
+<div class="abody week">{groups}<p class="wnav">{prv}{nxt}</p></div></article>"""
+        html_ = page(cfg, f"Sedmica u 5 minuta, {week_range(key)} · {cfg['name']}", f"Najvažnije vijesti sedmice {week_range(key)}", b, f"/sedmica/{key}/")
+        w(f"sedmica/{key}/index.html", html_)
+        if i == 0:
+            w("sedmica/index.html", html_.replace(f'<link rel="canonical" href="{e(cfg["url"])}/sedmica/{key}/">', f'<link rel="canonical" href="{e(cfg["url"])}/sedmica/{key}/">'))
+
+    # pretraga
+    w("pretraga.json", json.dumps([{"u": f"/vijesti/{a['id']}/", "t": a["t"], "k": a["k"], "c": NAME[a["cat"]], "d": dat(a["d"]),
+                                     "x": " ".join(a["b"] + [TOPIC_NAME[t] for t in a["_teme"]])} for a in arts], ensure_ascii=False))
+    w("pretraga/index.html", page(cfg, f"Pretraga · {cfg['name']}", "Pretražite sve vijesti.", """<section class="sec w srch"><h1 class="ch">Pretraga</h1>
+<form class="sbig" action="/pretraga/" method="get" role="search"><label class="vh" for="q">Pojam</label><input id="q" name="q" type="search" placeholder="npr. Instagram, ChatGPT, oglasi" autofocus autocomplete="off"><button type="submit">Traži</button></form>
+<p class="sm" id="scount" role="status"></p><div id="sres" class="slist"></div><noscript><p>Pretraga radi uz uključen JavaScript.</p></noscript></section>""", "/pretraga/"))
+
     # statične stranice
     w("privatnost/index.html", page(cfg, f"Privatnost · {cfg['name']}", "Kako postupamo s vašim podacima.", f"""<article class="art w"><div class="ahd"><h1>Privatnost</h1></div><div class="abody">
 <p>Kada se prijavite na jutarnji pregled, čuvamo samo vašu email adresu i vrijeme prijave. Adresu koristimo isključivo za slanje pregleda i ne dijelimo je s drugima.</p>
 <p>Odjaviti se možete u svakom trenutku putem linka u mailu ili pisanjem na adresu redakcije. Nakon odjave vašu adresu brišemo.</p>
-<p>Sajt ne koristi kolačiće za praćenje. Fontovi se učitavaju s Google Fonts servisa.</p></div></article>""", "/privatnost/"))
+<p>Sajt ne koristi kolačiće. Za statistiku čitanosti brojimo samo koliko je puta otvorena koja stranica, po danima, bez IP adresa i bez ikakvog praćenja. Fontovi se učitavaju s Google Fonts servisa.</p></div></article>""", "/privatnost/"))
     w("o-nama/index.html", page(cfg, f"O nama · {cfg['name']}", f"Šta je {cfg['name']}.", f"""<article class="art w"><div class="ahd"><h1>O nama</h1></div><div class="abody">
 <p>{e(cfg['name'])} svaki dan bira najvažnije promjene na društvenim mrežama, u AI alatima i tehnologiji, i objašnjava ih kratko, na našem jeziku, s fokusom na ono što znače za vaš posao.</p>
 <p>Svaku vijest pišemo svojim riječima i uz nju uvijek stavljamo link na originalni izvor. Ne prepisujemo i ne prevodimo tuđe tekstove.</p></div></article>""", "/o-nama/"))
+    pub, mail, city = cfg.get("izdavac"), cfg.get("kontakt"), cfg.get("grad")
+    lines = "".join(f"<li><strong>{k}:</strong> {v}</li>" for k, v in [("Izdavač", e(pub) if pub else ""), ("Sjedište", e(city) if city else ""),
+                     ("Kontakt", f'<a href="mailto:{e(mail)}">{e(mail)}</a>' if mail else ""), ("Web", f'<a href="{e(cfg["url"])}/">{e(cfg["url"].split("//")[-1])}</a>')] if v)
+    w("impresum/index.html", page(cfg, f"Impresum · {cfg['name']}", f"Ko stoji iza portala {cfg['name']} i kako radimo.", f"""<article class="art w"><div class="ahd"><h1>Impresum i pravila uređivanja</h1></div><div class="abody">
+<h2>Impresum</h2><ul class="imp"><li><strong>Naziv:</strong> {e(cfg['name'])}, informativni portal o društvenim mrežama, AI-ju i tehnologiji</li>{lines}</ul>
+<h2>Kako nastaju vijesti</h2>
+<p>Pratimo zvanične blogove i saopćenja kompanija te provjerene tehnološke redakcije. Biramo promjene koje utiču na posao malih preduzeća, marketara i IT ljudi u regionu.</p>
+<p>Vijesti pripremamo uz pomoć AI alata. Svaki tekst je napisan našim riječima, ne prevodimo i ne prepisujemo tuđe članke, a uz svaku vijest stoji link na originalni izvor kako biste sve mogli sami provjeriti.</p>
+<h2>Ispravke</h2>
+<p>Ako primijetite grešku, javite nam{f' na <a href="mailto:{e(mail)}">{e(mail)}</a>' if mail else ""}. Ispravke objavljujemo u samom tekstu.</p>
+<h2>Fotografije</h2>
+<p>Fotografije su ilustrativne i dolaze s Pixabaya i Pexelsa, uz navedenog autora. Ne prikazuju stvarne osobe ili događaje iz vijesti.</p>
+<h2>Statistika</h2>
+<p>Brojimo samo koliko je puta neka stranica otvorena, po danima. Ne koristimo kolačiće, ne čuvamo IP adrese i ne pratimo vas između stranica ili sajtova.</p>
+</div></article>""", "/impresum/"))
     w("404.html", page(cfg, f"Stranica nije pronađena · {cfg['name']}", "Stranica nije pronađena.", '<section class="sec w"><h1 class="ch">Ova stranica ne postoji</h1><p><a href="/">Nazad na naslovnu</a></p></section>', "/404"))
 
     # RSS, sitemap, robots
     items = "".join(f"""<item><title>{e(a['t'])}</title><link>{cfg['url']}/vijesti/{a['id']}/</link><guid>{cfg['url']}/vijesti/{a['id']}/</guid><pubDate>{format_datetime(dt.datetime.fromisoformat(a['d'] + 'T07:00:00+01:00'))}</pubDate><description>{e(a['k'])}</description></item>""" for a in arts[:30])
     w("feed.xml", f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{e(cfg["name"])}</title><link>{cfg["url"]}/</link><description>Vijesti o mrežama, AI-ju i tehnologiji</description><language>bs</language>{items}</channel></rss>')
-    urls = ["/"] + [f"/kategorija/{k}/" for k, _ in CATS] + [f"/vijesti/{a['id']}/" for a in arts]
+    urls = (["/", "/teme/", "/sedmica/", "/impresum/"] + [f"/kategorija/{k}/" for k, _ in CATS] + [f"/vijesti/{a['id']}/" for a in arts]
+            + [f"/tema/{k}/" for k, _ in tlist] + [f"/sedmica/{k}/" for k in wk])
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{cfg['url']}{u}</loc></url>" for u in urls) + "</urlset>")
     w("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {cfg['url']}/sitemap.xml\n")
 
@@ -382,5 +498,6 @@ if __name__ == "__main__":
     ap.add_argument("--cache", default=os.environ.get("CACHE_DIR", "/var/lib/ekran/images"))
     args = ap.parse_args()
     cfg = {"url": os.environ.get("SITE_URL", "https://example.com").rstrip("/"), "name": os.environ.get("SITE_NAME", "Ekran"),
-           "ver": dt.datetime.now().strftime("%Y%m%d%H%M")}
+           "ver": dt.datetime.now().strftime("%Y%m%d%H%M"), "db": os.environ.get("DB_PATH", "/var/lib/ekran/prijave.db"),
+           "izdavac": os.environ.get("IZDAVAC", ""), "kontakt": os.environ.get("KONTAKT_EMAIL", ""), "grad": os.environ.get("GRAD", "")}
     build(args.src, args.out, cfg, args.cache)

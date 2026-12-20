@@ -9,7 +9,7 @@ cd "$APP"
 git fetch -q origin
 BRANCH=$(git rev-parse --abbrev-ref origin/HEAD 2>/dev/null | sed 's#origin/##' || echo main)
 git reset -q --hard "origin/${BRANCH:-main}"
-HEAD="$(git rev-parse HEAD) $(date +%F)"  # nova gradnja i kad se promijeni dan (smjena slika)
+HEAD="$(git rev-parse HEAD) $(date +%F-%H)"  # nova gradnja svaki sat (najčitanije) i svaki dan (smjena slika)
 if [[ "${1:-}" == "--force" || ! -d "$OUT" || ! -f "$STAMP" || "$(cat "$STAMP")" != "$HEAD" ]]; then
   python3 "$APP/server/build.py" --out "$OUT"
   echo "$HEAD" > "$STAMP"

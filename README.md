@@ -46,12 +46,21 @@ Ako je repozitorij privatan, za prvi korak (`git clone` u /tmp) koristite zip s 
 | Odmah povuci vijesti i izgradi sajt | `sudo -u ekran /opt/ekran/server/update.sh --force` |
 | Lista prijavljenih na newsletter (CSV) | `sudo -u ekran python3 /opt/ekran/server/subscribe.py export > prijave.csv` |
 | Obriši jednu adresu | `sudo -u ekran python3 /opt/ekran/server/subscribe.py remove adresa@primjer.com` |
+| Statistika čitanosti (7 ili 30 dana) | `sudo -u ekran python3 /opt/ekran/server/subscribe.py statistika 30` |
 | Promijeni ime portala ili domenu | uredite `/etc/ekran.env`, pa pokrenite update s `--force` |
 | Zapisnik zadnjeg ažuriranja | `journalctl -u ekran-update -n 50` |
 
 ## Ime portala
 
 Ime se piše na jednom mjestu: `SITE_NAME` u `/etc/ekran.env`. Logo, naslovi, ikonica i RSS se prave iz njega.
+
+## Impresum
+
+Podatke o izdavaču upišite u `/etc/ekran.env`: `IZDAVAC=`, `KONTAKT_EMAIL=` i `GRAD=`. Prikazuju se na `/impresum/` samo ako su upisani.
+
+## Statistika
+
+Sajt broji samo koliko je puta otvorena koja stranica, po danima (bez kolačića i bez IP adresa). Brojač koristi isti servis kao newsletter. Na naslovnoj se iz toga pravi „Najčitanije ove sedmice“ (kad ima dovoljno podataka), a sajt se zbog toga osvježava svaki sat.
 
 ## Newsletter
 
@@ -64,9 +73,12 @@ Forma na sajtu sprema adrese u `/var/lib/ekran/prijave.db` (SQLite). Slanje sami
   "id":"kratki-id","cat":"mreze|ai|tehnologija|alati|vodici","d":"2026-12-20",
   "t":"Naslov","k":"Sažetak","b":["Paragraf 1","Paragraf 2"],
   "z":"Šta to znači za vas","s":[["Izvor","https://..."]],
+  "u":["Ukratko 1","Ukratko 2","Ukratko 3"],
   "slika":"engleski pojmovi za pretragu fotografija","izbor":true
 }]}
 ```
+
+Teme (Instagram, AI agenti, Google…) se prepoznaju automatski iz teksta; polje `"teme":["instagram","eu"]` ih može zadati ručno.
 
 ## Ako ključ za slike dodate kasnije
 

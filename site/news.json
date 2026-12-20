@@ -30,7 +30,12 @@
     ]
    ],
    "slika": "graphic designer laptop colorful",
-   "izbor": true
+   "izbor": true,
+   "u": [
+    "Cora zamjenjuje Canva AI i sama vodi cijeli dizajnerski projekat.",
+    "Od jedne fotografije proizvoda pravi letak, objave, landing stranicu i mailove.",
+    "Uvodi se postepeno, u tri nivoa modela: Standard, Premium i Ultra."
+   ]
   },
   {
    "id": "interoperable-context",
@@ -58,7 +63,12 @@
      "https://fourweekmba.com/ai-nvidia-openai-microsoft-notion-pledge-portable-ai-context/"
     ]
    ],
-   "slika": "puzzle pieces connected technology"
+   "slika": "puzzle pieces connected technology",
+   "u": [
+    "Četiri velike firme pokrenule su radnu grupu Interoperable Context.",
+    "Cilj: upute i vještine AI agenta prenijeti iz jednog alata u drugi.",
+    "Specifikacije i rokova još nema, pa je zasad riječ o najavi."
+   ]
   },
   {
    "id": "siri-ai-27-3",
@@ -86,7 +96,12 @@
      "https://theaiinsider.tech/2026/12/15/apple-expands-siri-ai-in-latest-update-as-reports-point-to-record-2027-product-lineup/"
     ]
    ],
-   "slika": "smartphone voice assistant hand"
+   "slika": "smartphone voice assistant hand",
+   "u": [
+    "Siri AI u verziji 27.3 radi zadatke u više koraka i čita cijele stranice u Safariju.",
+    "Stiže i na HomePod mini 2 te u Kameru na iPadu.",
+    "U EU i dalje nije dostupna, a naših jezika nema na listi."
+   ]
   },
   {
    "id": "threads-zajednice",
@@ -105,7 +120,12 @@
      "https://futurumgroup.com/?p=99427"
     ]
    ],
-   "slika": "group of friends talking coffee"
+   "slika": "group of friends talking coffee",
+   "u": [
+    "Zajednice na Threadsu dobile su glasanje, nominacije i AI prijedloge.",
+    "Stižu i alati za angažman samo za članove.",
+    "Prema Meti, broj zajednica je porastao više od pet puta."
+   ]
   },
   {
    "id": "linkedin-uticaji",
@@ -129,7 +149,12 @@
      "https://socialbee.com/?p=65946"
     ]
    ],
-   "slika": "professional business portrait office"
+   "slika": "professional business portrait office",
+   "u": [
+    "Nova sekcija na profilu: mentori, do četiri knjige i četiri podcasta.",
+    "Uvodi se od 17. decembra, još ne svima.",
+    "Na desktopu je stiglo i poređenje objava, a dolazi i digitalna vizit-karta."
+   ]
   },
   {
    "id": "spotify-wrapped-2026",
@@ -157,7 +182,12 @@
      "https://fortune.com/2026/12/03/spotify-wrapped-2026-bad-bunny-marketing/"
     ]
    ],
-   "slika": "headphones music listening phone"
+   "slika": "headphones music listening phone",
+   "u": [
+    "Wrapped 2026 donosi Audio Twin, Intro Track i devet novih kartica.",
+    "Dostupan je samo u mobilnoj aplikaciji.",
+    "Godišnji pregledi postali su standard i u drugim aplikacijama."
+   ]
   },
   {
    "id": "snapchat-recap",
@@ -177,7 +207,12 @@
      "https://newsroom.snap.com/2026-snap-recap?lang=pt-BR"
     ]
    ],
-   "slika": "young people video call smartphone"
+   "slika": "young people video call smartphone",
+   "u": [
+    "Snapchat je 15. decembra pokrenuo godišnji Recap.",
+    "Minute poziva porasle su za više od 36 posto.",
+    "Na Spotlightu je objavljeno 66 posto više videa nego lani."
+   ]
   },
   {
    "id": "copilot-rokovi",
@@ -198,7 +233,12 @@
     ]
    ],
    "slika": "office worker computer deadline calendar",
-   "izbor": true
+   "izbor": true,
+   "u": [
+    "Aplikacije iz Vibe i App Buildera treba prebaciti do 31. decembra.",
+    "Prebačene kopije ne zadržavaju dijeljenje ni linkove.",
+    "Od 21. januara Grok može biti uključen po defaultu, osim unutar EU Data Boundary."
+   ]
   },
   {
    "id": "google-duga-pitanja",
@@ -226,7 +266,12 @@
      "https://seroundtable.com/google-ai-mode-navigational-site-feature-42688.html"
     ]
    ],
-   "slika": "person typing search laptop"
+   "slika": "person typing search laptop",
+   "u": [
+    "Pretrage duže od 15 riječi utrostručile su se.",
+    "Gemini 4 Neon stiže u AI Mode za pretplatnike Pro i Ultra.",
+    "AI Mode je dobio navigacijsku karticu za tražene sajtove."
+   ]
   },
   {
    "id": "vodic-kraj-godine",
@@ -261,7 +306,12 @@
     ]
    ],
    "slika": "planner notebook new year desk",
-   "izbor": true
+   "izbor": true,
+   "u": [
+    "Microsoftove aplikacije prebacite do 31. decembra.",
+    "TikTokov pregled godine traje od 22. decembra do 6. januara.",
+    "Provjerite AI oznake na Instagramu i osvježite LinkedIn profil."
+   ]
   },
   {
    "id": "tiktok-praznici",
@@ -281,7 +331,12 @@
      "https://kompozy.io/news/tiktok-holiday-personalization-features"
     ]
    ],
-   "slika": "friends taking selfie holiday"
+   "slika": "friends taking selfie holiday",
+   "u": [
+    "AutoCut sam pravi montažu iz vaše galerije.",
+    "Godišnji pregled je dostupan od 22. decembra do 6. januara.",
+    "Stižu i Close Friends priče, highlightsi i pozadine profila."
+   ]
   },
   {
    "id": "meta-pad",
@@ -306,7 +361,12 @@
     ]
    ],
    "slika": "frustrated person looking at phone",
-   "izbor": true
+   "izbor": true,
+   "u": [
+    "Instagram, Facebook i WhatsApp nisu radili nekoliko sati 13. i 14. decembra.",
+    "Meta navodi kvar internog sistema, a ne napad.",
+    "Pogođeni su bili i Ads Manager i WhatsApp Business API."
+   ]
   },
   {
    "id": "gemini-agent",
@@ -330,7 +390,12 @@
      "https://longbridge.com/news/308825240"
     ]
    ],
-   "slika": "person using smartphone assistant"
+   "slika": "person using smartphone assistant",
+   "u": [
+    "Gemini agent sam radi preko Gmaila, Kalendara, Drivea i weba.",
+    "Zasad je besplatan u SAD-u, Kanadi, Australiji i Južnoj Koreji.",
+    "Za naš region datum nije najavljen."
+   ]
   },
   {
    "id": "azure-pad",
@@ -354,7 +419,12 @@
      "https://www.aljazeera.com/economy/2026/12/14/instagram-facebook-whatsapp-restored-after-a-widespread-outage-hit-users"
     ]
    ],
-   "slika": "data center server racks"
+   "slika": "data center server racks",
+   "u": [
+    "Azure Storage je imao greške u više regija oko 11 sati.",
+    "Zbog ispada je IndiGo otkazao stotine letova.",
+    "Veza s padom Metinih aplikacija nije potvrđena."
+   ]
   },
   {
    "id": "gpt-astra",
@@ -378,7 +448,12 @@
      "https://www.benzinga.com/node/64101348"
     ]
    ],
-   "slika": "laptop code screen night"
+   "slika": "laptop code screen night",
+   "u": [
+    "GPT-6.3 Astra može samostalno raditi na zadatku duže od dana.",
+    "Plus, Pro i Business dobijaju trostruko veći limit bez doplate.",
+    "Poređenja s konkurencijom su podaci samog OpenAI-ja."
+   ]
   },
   {
    "id": "yt-thumbnail",
@@ -398,7 +473,12 @@
      "https://ppc.land/youtubes-ask-studio-now-redraws-thumbnails-for-a-channels-old-videos/"
     ]
    ],
-   "slika": "video creator editing studio"
+   "slika": "video creator editing studio",
+   "u": [
+    "Ask Studio pravi nove thumbnailove za stare videe na cijelom kanalu.",
+    "Otkrivanje lika sada radi i u mobilnoj aplikaciji.",
+    "Automatsko testiranje thumbnailova još nije stiglo."
+   ]
   },
   {
    "id": "gemini-firme",
@@ -418,7 +498,12 @@
      "https://www.rttnews.com/3721929/google-launches-gemini-agent-with-expanded-ai.aspx"
     ]
    ],
-   "slika": "team working laptops office"
+   "slika": "team working laptops office",
+   "u": [
+    "Gemini agent za firme stiže postepeno, na webu i mobitelu.",
+    "Povezuje se sa Slackom, Jirom, Salesforceom i Microsoftom 365.",
+    "„Minis“ za osjetljive radnje traže odobrenje čovjeka."
+   ]
   },
   {
    "id": "nano-banana",
@@ -437,7 +522,12 @@
      "https://www.aitoolsrecap.com/Month/december"
     ]
    ],
-   "slika": "photo editing tablet stylus"
+   "slika": "photo editing tablet stylus",
+   "u": [
+    "Nano Banana 3 mijenja pojedinačne predmete na slici.",
+    "Sliku može rastaviti na slojeve, kao u programima za dizajn.",
+    "Realistične rezultate na Instagramu treba označiti kao AI."
+   ]
   },
   {
    "id": "muse-eu",
@@ -461,7 +551,12 @@
      "https://blog.chatplace.io/en/instagram-update-what-changed/"
     ]
    ],
-   "slika": "woman texting on phone"
+   "slika": "woman texting on phone",
+   "u": [
+    "Metin agent Muse od 7. decembra radi u cijeloj EU.",
+    "Dostupan je u Facebooku, Instagramu i WhatsAppu.",
+    "Za zemlje regiona van EU datum nije najavljen."
+   ]
   },
   {
    "id": "ig-ai-oznake",
@@ -482,7 +577,12 @@
     ]
    ],
    "slika": "instagram feed on phone",
-   "izbor": true
+   "izbor": true,
+   "u": [
+    "Realističan AI sadržaj bez oznake ne ide u preporuke.",
+    "Sitne korekcije, crteži i animacije ne trebaju oznaku.",
+    "Stalni propusti mogu pogoditi cijeli profil."
+   ]
   },
   {
    "id": "vodic-ai-oznaka",
@@ -503,7 +603,12 @@
      "https://blog.chatplace.io/en/instagram-update-what-changed/"
     ]
    ],
-   "slika": "checklist notebook desk"
+   "slika": "checklist notebook desk",
+   "u": [
+    "Pitanje glasi: može li se objava zamijeniti za stvarnu?",
+    "Realistične AI fotke, videi i glasovi traže oznaku.",
+    "Status naloga provjeravajte jednom sedmično."
+   ]
   }
  ]
 }

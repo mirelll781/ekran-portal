@@ -48,6 +48,10 @@ SITE_NAME=Ekran
 PIXABAY_KEY=$PB
 PEXELS_KEY=
 CACHE_DIR=/var/lib/ekran/images
+# Impresum (prikazuje se na /impresum/ samo ako je upisano)
+IZDAVAC=
+KONTAKT_EMAIL=
+GRAD=
 ENV
   chown root:ekran /etc/ekran.env && chmod 640 /etc/ekran.env
 fi

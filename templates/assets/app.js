@@ -35,3 +35,15 @@ document.querySelectorAll(".hero").forEach(h => {
   h.addEventListener("keydown", ev => { if (ev.key === "ArrowRight") { go(i + 1); start(); } if (ev.key === "ArrowLeft") { go(i - 1); start(); } });
   mark(0); start();
 });
+
+// Brojač čitanosti: samo putanja, bez kolačića i bez ID-a posjetioca
+(function () {
+  try {
+    if (navigator.webdriver || location.hostname === "localhost") return;
+    const p = location.pathname, k = "ekran-v:" + p;
+    try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch (e) {}
+    const body = JSON.stringify({pogled: p});
+    if (!(navigator.sendBeacon && navigator.sendBeacon("/api/prijava", new Blob([body], {type: "application/json"}))))
+      fetch("/api/prijava", {method: "POST", headers: {"Content-Type": "application/json"}, body, keepalive: true}).catch(() => {});
+  } catch (e) {}
+})();
