@@ -62,6 +62,18 @@ Podatke o izdavaču upišite u `/etc/ekran.env`: `IZDAVAC=`, `KONTAKT_EMAIL=` i 
 
 Sajt broji samo koliko je puta otvorena koja stranica, po danima (bez kolačića i bez IP adresa). Brojač koristi isti servis kao newsletter. Na naslovnoj se iz toga pravi „Najčitanije ove sedmice“ (kad ima dovoljno podataka), a sajt se zbog toga osvježava svaki sat.
 
+## Telegram kanal
+
+Svaka nova vijest se sama objavi na Telegram kanalu (naslov, sažetak, tri tačke i link sa slikom).
+
+1. U Telegramu napravite javni kanal, npr. `@ekranvijesti`.
+2. Otvorite `@BotFather`, pošaljite `/newbot` i dobićete token bota.
+3. U kanalu dodajte bota kao administratora s pravom objavljivanja poruka.
+4. Na serveru u `/etc/ekran.env` upišite `TELEGRAM_TOKEN=...` i `TELEGRAM_CHAT=@ekranvijesti`.
+5. Proba: `sudo -u ekran python3 /opt/ekran/server/social.py test`
+
+Pri prvom pokretanju postojeće vijesti se ne objavljuju, nego samo nove (iz posljednja 3 dana, najviše 5 odjednom).
+
 ## Newsletter
 
 Forma na sajtu sprema adrese u `/var/lib/ekran/prijave.db` (SQLite). Slanje samih mailova nije uključeno. Za to je najlakše izvesti CSV i uvesti ga u servis za slanje (npr. Brevo, MailerLite) ili na isti VPS instalirati open-source alat Listmonk.

@@ -14,3 +14,4 @@ if [[ "${1:-}" == "--force" || ! -d "$OUT" || ! -f "$STAMP" || "$(cat "$STAMP")"
   python3 "$APP/server/build.py" --out "$OUT"
   echo "$HEAD" > "$STAMP"
 fi
+python3 "$APP/server/social.py" || true  # objave na Telegram (ako je podešen)

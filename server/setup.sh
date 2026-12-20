@@ -52,6 +52,9 @@ CACHE_DIR=/var/lib/ekran/images
 IZDAVAC=
 KONTAKT_EMAIL=
 GRAD=
+# Telegram kanal (vidi README)
+TELEGRAM_TOKEN=
+TELEGRAM_CHAT=
 ENV
   chown root:ekran /etc/ekran.env && chmod 640 /etc/ekran.env
 fi
