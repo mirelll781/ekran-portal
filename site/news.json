@@ -3,6 +3,267 @@
  "newsletter": "",
  "clanci": [
   {
+   "id": "canva-cora",
+   "cat": "alati",
+   "d": "2026-12-08",
+   "t": "Canva predstavila Coru, AI asistenta koji sam pravi cijele kampanje",
+   "k": "Od jedne fotografije proizvoda Cora može složiti letak, objave za Instagram, landing stranicu i mailove.",
+   "b": [
+    "Canva je 8. decembra predstavila Coru, novog AI asistenta koji u editoru zamjenjuje dosadašnji Canva AI. Umjesto pojedinačnih alata, Cori opišete šta vam treba, a ona vodi cijeli dizajnerski projekat od početka do kraja.",
+    "Canva kao primjer navodi da Cori date fotografiju proizvoda i tražite kampanju: ona napravi letak, pet objava za Instagram, landing stranicu i promotivne mailove. Uz polje za upis stiže i vizuelni izbor iz miliona šablona koje su napravili kreatori, za stilove koje je teško opisati riječima.",
+    "Cora se uvodi postepeno, a pristup će dobijati sve više korisnika narednih sedmica. Postoje tri nivoa modela, Standard, Premium i Ultra, zavisno od toga koliko je zadatak zahtjevan. Canva navodi da je cijena isporuke AI-ja pala za više od 90 posto u odnosu na aprilsko lansiranje Canva AI 2.0.",
+    "Lansiranje dolazi u teškoj godini za kompaniju: Canva prolazi kroz restrukturiranje koje pogađa oko 22 posto zaposlenih."
+   ],
+   "z": "Za male firme koje same rade marketing ovo može uštedjeti dosta vremena: jedna dobra fotografija proizvoda postaje cijeli paket materijala. Rezultate ipak pregledajte prije objave, posebno tekst i cijene.",
+   "s": [
+    [
+     "Digital Trends",
+     "https://www.digitaltrends.com/computing/canvas-new-cora-ai-agent-can-create-edit-and-manage-entire-design-projects-for-you/"
+    ],
+    [
+     "Marketing-Interactive",
+     "https://www.marketing-interactive.com/meet-cora-canva-s-new-ai-assistant"
+    ],
+    [
+     "Business Wire",
+     "https://via.tt.se/pressmeddelande/4680806/canva-unveils-cora-a-breakthrough-in-creative-ai?lang=en"
+    ]
+   ],
+   "slika": "graphic designer laptop colorful",
+   "izbor": true
+  },
+  {
+   "id": "interoperable-context",
+   "cat": "ai",
+   "d": "2026-12-07",
+   "t": "OpenAI, Microsoft, Nvidia i Notion žele da se AI agenti „razumiju“ međusobno",
+   "k": "Nova inicijativa Interoperable Context treba omogućiti da upute, vještine i dokumenti prelaze iz jednog AI alata u drugi.",
+   "b": [
+    "OpenAI, Microsoft, Nvidia i Notion su 7. decembra objavili zajedničko pismo i pokrenuli radnu grupu pod nazivom Interoperable Context. Cilj je da sve što ste „naučili“ jednog AI agenta, kao što su upute, vještine i baze znanja, možete ponijeti u drugi alat, bez ponovnog podešavanja.",
+    "Kompanije se oslanjaju na četiri postojeća standarda: MCP, AGENTS.md, Agent Skills i Agent Plugins. Gdje standard ne postoji, obećavaju da će ga razviti zajedno, a pozvale su i druge firme da se pridruže.",
+    "Za sada nema objavljene specifikacije ni rokova, pa je riječ više o obećanju nego o gotovom rješenju. Notionov direktor je naveo da su AI agenti na Notionu u novembru prvi put proizveli više podataka nego ljudi."
+   ],
+   "z": "Ako vaša firma bira AI alate, ovo je dobar znak protiv „zaključavanja“ u jednu platformu. Upute i dokumentaciju za AI pišite u običnim, prenosivim formatima, da ih lako preselite ako promijenite alat.",
+   "s": [
+    [
+     "SiliconANGLE",
+     "https://siliconangle.com/2026/12/07/nvidia-microsoft-openai-and-notion-form-ai-data-interoperability-consortium/"
+    ],
+    [
+     "AI/TLDR",
+     "https://ai-tldr.dev/releases/interoperable-context-working-group/"
+    ],
+    [
+     "FourWeekMBA",
+     "https://fourweekmba.com/ai-nvidia-openai-microsoft-notion-pledge-portable-ai-context/"
+    ]
+   ],
+   "slika": "puzzle pieces connected technology"
+  },
+  {
+   "id": "siri-ai-27-3",
+   "cat": "ai",
+   "d": "2026-12-14",
+   "t": "Siri AI dobila veliko ažuriranje, ali u EU i dalje nije dostupna",
+   "k": "Apple je proširio Siri AI na više aplikacija, uređaja i jezika. Siri sada čita cijelu web stranicu u Safariju.",
+   "b": [
+    "Apple je 14. decembra objavio softverska ažuriranja 27.3. Siri AI sada može obaviti zahtjeve u više koraka u aplikacijama kao što su Fotografije, Mail, Kalendar i Safari, a u Safariju može odgovarati na pitanja o cijeloj stranici, i o dijelu koji niste ni skrolali.",
+    "Siri AI stiže i na zvučnik HomePod mini 2 i u aplikaciju Kamera na iPadu, gdje iz fotografije može odjednom dodati više događaja u kalendar. Dodani su i novi jezici, među njima norveški, turski i vijetnamski.",
+    "Apple napominje da Siri AI na iPhoneu, iPadu, satu i Apple TV-ju trenutno nije dostupna u Evropskoj uniji, te da kompanija s EU traži rješenje. Bosanski, hrvatski i srpski za sada nisu na listi jezika."
+   ],
+   "z": "Asistenti koji čitaju cijelu stranicu umjesto korisnika znače da tekst na vašem sajtu mora biti jasan i strukturiran: cijene, radno vrijeme i uslovi trebaju biti napisani običnim tekstom, a ne samo na slikama.",
+   "s": [
+    [
+     "Apple Newsroom",
+     "https://www.apple.com/uk/newsroom/2026/12/things-to-try-with-siri-ai/"
+    ],
+    [
+     "PPC Land",
+     "https://ppc.land/apples-siri-ai-now-reads-the-parts-of-a-web-page-users-havent-scrolled-to/"
+    ],
+    [
+     "The AI Insider",
+     "https://theaiinsider.tech/2026/12/15/apple-expands-siri-ai-in-latest-update-as-reports-point-to-record-2027-product-lineup/"
+    ]
+   ],
+   "slika": "smartphone voice assistant hand"
+  },
+  {
+   "id": "threads-zajednice",
+   "cat": "mreze",
+   "d": "2026-12-01",
+   "t": "Threads uvodi nove alate za zajednice: glasanje, AI otkrivanje i sadržaj samo za članove",
+   "k": "Meta želi da Threads postane mjesto okupljanja oko tema, a ne samo feed objava.",
+   "b": [
+    "Meta je 1. decembra počela uvoditi niz funkcija za zajednice na Threadsu: lakše pronalaženje, pokretanje i pridruživanje zajednicama, nominacije i glasanje, AI prijedloge koje zajednice biste mogli pratiti, te alate za angažman samo za članove.",
+    "Prema Meti, broj zajednica na Threadsu porastao je više od pet puta od pokretanja, a broj „Community Champions“, aktivnih članova koji vode razgovore, gotovo četiri puta, na više od 600."
+   ],
+   "z": "Ako vaša publika već koristi Instagram, Threads zajednica oko vaše teme (npr. lokalni marketing, ugostiteljstvo, IT poslovi) može biti jeftin način da postanete prepoznatljivi. Dosljednost je važnija od broja objava.",
+   "s": [
+    [
+     "Futurum Group",
+     "https://futurumgroup.com/?p=99427"
+    ]
+   ],
+   "slika": "group of friends talking coffee"
+  },
+  {
+   "id": "linkedin-uticaji",
+   "cat": "mreze",
+   "d": "2026-12-17",
+   "t": "LinkedIn dodaje sekciju „Influences“: mentori, knjige i podcasti na profilu",
+   "k": "Na profil možete dodati ljude koji su vas oblikovali, te do četiri knjige i četiri podcasta. Stiže i poređenje objava.",
+   "b": [
+    "LinkedIn je počeo uvoditi novu sekciju profila pod nazivom „Influences“. Smještena je ispod iskustva, a u njoj možete označiti mentore i kolege u tri kategorije, te dodati do četiri knjige i četiri podcasta iz Spotifyjevog kataloga, koji se prikazuju kao linkovi.",
+    "Funkcija je krenula 17. decembra i još nije svima dostupna. Većina detalja dolazi iz izvještaja specijalizovanih medija, pa se tačna ograničenja još mogu promijeniti.",
+    "U decembru je LinkedIn na desktopu dodao i poređenje objava (Post comparison), a uskoro stiže i na mobitel. Uvodi se i digitalna vizit-karta koja vaš profil dijeli preko koda za skeniranje."
+   ],
+   "z": "Sekcija „Influences“ je jednostavan način da profil pokaže vaš stil razmišljanja. Poređenje objava iskoristite da vidite koji formati vam stvarno donose doseg, umjesto da nagađate.",
+   "s": [
+    [
+     "Kompozy",
+     "https://kompozy.io/news/linkedin-influences-profile-section"
+    ],
+    [
+     "SocialBee",
+     "https://socialbee.com/?p=65946"
+    ]
+   ],
+   "slika": "professional business portrait office"
+  },
+  {
+   "id": "spotify-wrapped-2026",
+   "cat": "mreze",
+   "d": "2026-12-02",
+   "t": "Spotify Wrapped 2026: „Audio Twin“, prva pjesma godine i devet novih kartica",
+   "k": "Godišnji pregled je opet postao globalna marketinška kampanja. Ove godine radi samo u mobilnoj aplikaciji.",
+   "b": [
+    "Spotify je 2. decembra pokrenuo Wrapped 2026. Novosti uključuju „Audio Twin“, korisnika sa sličnim muzičkim ukusom, i „Intro Track“, prvu pjesmu koju ste pustili u 2026. Spotify kaže da je dodao devet novih personalizovanih funkcija.",
+    "Pregled je dostupan samo u aplikaciji za iOS i Android, preko Wrapped feeda na početnoj, bez desktop verzije. Bad Bunny je peti put najslušaniji izvođač na svijetu, što je rekord.",
+    "Apple je dva dana ranije pokrenuo svoj Replay s pregledom cjelokupne historije slušanja, pa su godišnji pregledi postali standard i za druge aplikacije, od TikToka do Snapchata."
+   ],
+   "z": "Wrapped je dokaz da ljudi vole dijeliti podatke o sebi u lijepom formatu. I mala firma može napraviti svoj „pregled godine“: najprodavaniji proizvod, broj kupaca ili najzanimljiviji trenutak, kao jednostavna kartica za dijeljenje.",
+   "s": [
+    [
+     "AxeeTech",
+     "https://axeetech.com/spotify-wrapped-2026/"
+    ],
+    [
+     "Engadget",
+     "https://engadget.com/2333246/spotify-wrapped-2026-will-reveal-an-audio-twin-that-shares-your-musical-tastes"
+    ],
+    [
+     "Fortune",
+     "https://fortune.com/2026/12/03/spotify-wrapped-2026-bad-bunny-marketing/"
+    ]
+   ],
+   "slika": "headphones music listening phone"
+  },
+  {
+   "id": "snapchat-recap",
+   "cat": "mreze",
+   "d": "2026-12-15",
+   "t": "Snapchat Recap 2026: ljudi više razgovaraju, a Spotlight raste",
+   "k": "Minuta poziva je 36 posto više, a videa na Spotlightu 66 posto više nego prošle godine.",
+   "b": [
+    "Snapchat je 15. decembra pokrenuo godišnji Recap, personalizovani video s najdražim uspomenama i statistikama korisnika.",
+    "Prema internim podacima kompanije za prvih deset mjeseci, ukupne minute poziva porasle su za više od 36 posto, a korisnici su obavili više od 7,7 milijardi video poziva. Poslano je i više od 171 milijarde glasovnih poruka.",
+    "Na Spotlight, Snapchatov feed kratkih videa, objavljeno je više od milijardu videa, 66 posto više nego u istom periodu prošle godine."
+   ],
+   "z": "Ako ciljate mlađu publiku, Snapchat nije mrtav: kratki video na Spotlightu raste. Isti vertikalni video koji pravite za TikTok i Reels možete uz malo truda objaviti i tamo.",
+   "s": [
+    [
+     "Snap Newsroom",
+     "https://newsroom.snap.com/2026-snap-recap?lang=pt-BR"
+    ]
+   ],
+   "slika": "young people video call smartphone"
+  },
+  {
+   "id": "copilot-rokovi",
+   "cat": "alati",
+   "d": "2026-12-17",
+   "t": "Microsoft 365 Copilot: aplikacije iz Vibe i App Buildera treba prebaciti do 31. decembra",
+   "k": "Ističe rok za stare AI aplikacije, stiže Copilot Code, a Grok će uskoro biti uključen po defaultu.",
+   "b": [
+    "Aplikacije napravljene u Power Apps Vibe ili App Builder agentu treba migrirati ili preuzeti do 31. decembra 2026. Uređivanje je prestalo 30. novembra, a nakon tog datuma aplikacije više neće biti dostupne kroz te alate. Vibe aplikacije se jednim klikom prebacuju u Copilot Studio, a App Builder aplikacije u Cowork. Prebačene aplikacije su nove kopije, pa dijeljenje i linkovi ne prelaze automatski.",
+    "Copilot Code, alat koji pravi aplikacije iz opisa običnim jezikom, uvodi se od sredine decembra za Standard Release, a od sredine januara za Deferred Release.",
+    "Microsoft planira i da 21. januara 2027. za podobne korisnike koji nisu ništa izabrali uključi Grok kao podobrađivača podataka za sve korisnike. Korisnici unutar EU Data Boundary ostaju isključeni po defaultu. Ove informacije potiču iz nezavisnog pregleda Microsoftovih obavještenja, pa datume provjerite u svom Message Centeru."
+   ],
+   "z": "Ako ste u firmi pravili male aplikacije kroz Vibe ili App Builder, ovo je zadatak za ovu sedmicu: napravite spisak, prebacite ih i ponovo podijelite linkove. Administratori neka prije 21. januara odluče žele li Grok u svom okruženju.",
+   "s": [
+    [
+     "A Guide to Cloud",
+     "https://www.aguidetocloud.com/blog/microsoft-365-copilot-december-2026-updates/"
+    ]
+   ],
+   "slika": "office worker computer deadline calendar",
+   "izbor": true
+  },
+  {
+   "id": "google-duga-pitanja",
+   "cat": "tehnologija",
+   "d": "2026-12-09",
+   "t": "Google: pretrage duže od 15 riječi utrostručile su se, AI Mode mijenja način traženja",
+   "k": "Ljudi Googleu postavljaju sve duža pitanja. Gemini 4 Neon stigao je u AI Mode za pretplatnike.",
+   "b": [
+    "Šefica Google pretrage Liz Reid u godišnjem pregledu je navela da su se pretrage duže od 15 riječi utrostručile, a ljudi sve češće postavljaju i dodatna pitanja. Isti izvještaj ponavlja da je AI Mode još u maju prešao milijardu mjesečnih korisnika.",
+    "Google je 4. decembra počeo uvoditi model Gemini 4 Neon u AI Mode, u cijelom svijetu, za pretplatnike Google AI Pro i Ultra. Model se bira u meniju i namijenjen je složenijim pitanjima u više koraka.",
+    "U AI Mode je stigla i navigacijska kartica: kad tražite određeni sajt, prikazuje se kao prvi rezultat s podlinkovima. Decembarsko ažuriranje protiv spama završeno je za samo jedan dan."
+   ],
+   "z": "Ako vaš sajt živi od Googlea, pišite tekstove koji odgovaraju na duga, konkretna pitanja kupaca, npr. „koliko košta i koliko traje izrada sajta za restoran u Sarajevu“. Provjerite u Search Consoleu koje duge pretrage vam već donose posjete.",
+   "s": [
+    [
+     "PPC Land",
+     "https://ppc.land/queries-over-15-words-have-tripled-on-google-search-chief-liz-reid-says/"
+    ],
+    [
+     "Android Headlines",
+     "https://www.androidheadlines.com/2026/12/gemini-4-neon-google-search-ai-mode-subscribers.html"
+    ],
+    [
+     "Search Engine Roundtable",
+     "https://seroundtable.com/google-ai-mode-navigational-site-feature-42688.html"
+    ]
+   ],
+   "slika": "person typing search laptop"
+  },
+  {
+   "id": "vodic-kraj-godine",
+   "cat": "vodici",
+   "d": "2026-12-20",
+   "t": "Vodič: pet stvari koje treba odraditi na mrežama i u AI alatima prije Nove godine",
+   "k": "Rokovi i prilike iz decembarskih vijesti, složeni u kratku listu za firme i marketare.",
+   "b": [
+    "1. Prebacite aplikacije iz Microsoftovih alata Power Apps Vibe i App Builder najkasnije do 31. decembra. Nakon toga ih više nećete moći otvoriti kroz te alate.",
+    "2. Iskoristite TikTokov godišnji pregled. Recap je dostupan od 22. decembra do 6. januara, a to je period kad ljudi najviše dijele „pregled godine“. Pripremite svoj video o 2026. za taj prozor.",
+    "3. Provjerite AI oznake na Instagramu. Realistične AI slike, videi i glasovi bez oznake više ne idu novim ljudima, a ponovljeni propusti mogu pogoditi cijeli profil.",
+    "4. Osvježite LinkedIn profil. Nova sekcija „Influences“ i poređenje objava su dobra prilika da profil pokaže kako razmišljate i da vidite šta vam donosi doseg.",
+    "5. Napravite svoj mali „Wrapped“. Jedna kartica s brojkama vaše godine (kupci, projekti, najpopularniji proizvod) često se dijeli bolje od bilo kakvog oglasa."
+   ],
+   "z": "Ne morate sve odraditi odjednom: prva tačka ima tvrd rok, druga ima vremenski prozor, a ostale možete u januaru. Odvojite jedno popodne i riješite prve dvije.",
+   "s": [
+    [
+     "A Guide to Cloud",
+     "https://www.aguidetocloud.com/blog/microsoft-365-copilot-december-2026-updates/"
+    ],
+    [
+     "Kompozy",
+     "https://kompozy.io/news/tiktok-holiday-personalization-features"
+    ],
+    [
+     "ChatPlace",
+     "https://blog.chatplace.io/en/instagram-update-what-changed/"
+    ],
+    [
+     "Kompozy",
+     "https://kompozy.io/news/linkedin-influences-profile-section"
+    ]
+   ],
+   "slika": "planner notebook new year desk",
+   "izbor": true
+  },
+  {
    "id": "tiktok-praznici",
    "cat": "mreze",
    "d": "2026-12-17",
@@ -44,8 +305,8 @@
      "https://w.media/meta-platforms-experience-widespread-outage-affecting-instagram-facebook-and-whatsapp/"
     ]
    ],
-   "izbor": true,
-   "slika": "frustrated person looking at phone"
+   "slika": "frustrated person looking at phone",
+   "izbor": true
   },
   {
    "id": "gemini-agent",
@@ -69,7 +330,6 @@
      "https://longbridge.com/news/308825240"
     ]
    ],
-   "izbor": true,
    "slika": "person using smartphone assistant"
   },
   {
@@ -118,7 +378,6 @@
      "https://www.benzinga.com/node/64101348"
     ]
    ],
-   "izbor": true,
    "slika": "laptop code screen night"
   },
   {
@@ -222,8 +481,8 @@
      "https://blog.chatplace.io/en/instagram-update-what-changed/"
     ]
    ],
-   "izbor": true,
-   "slika": "instagram feed on phone"
+   "slika": "instagram feed on phone",
+   "izbor": true
   },
   {
    "id": "vodic-ai-oznaka",
@@ -244,7 +503,6 @@
      "https://blog.chatplace.io/en/instagram-update-what-changed/"
     ]
    ],
-   "izbor": true,
    "slika": "checklist notebook desk"
   }
  ]

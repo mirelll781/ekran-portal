@@ -16,3 +16,22 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", asyn
   try { await navigator.clipboard.writeText(b.dataset.url); b.textContent = "Link kopiran"; }
   catch (e) { b.textContent = b.dataset.url; }
 }));
+
+// Karusel glavnih vijesti: tačkice, strelice, automatska smjena svakih 7 sekundi
+document.querySelectorAll(".hero").forEach(h => {
+  const track = h.querySelector(".track"), slides = [...h.querySelectorAll(".slide")], dots = [...h.querySelectorAll(".dot")];
+  if (slides.length < 2) return;
+  let i = 0, timer = null;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mark = n => dots.forEach((d, k) => d.setAttribute("aria-current", k === n));
+  const go = n => { i = (n + slides.length) % slides.length; track.scrollTo({left: slides[i].offsetLeft, behavior: reduce ? "auto" : "smooth"}); mark(i); };
+  const start = () => { if (!reduce) { clearInterval(timer); timer = setInterval(() => go(i + 1), 7000); } };
+  const stop = () => clearInterval(timer);
+  dots.forEach((d, k) => d.addEventListener("click", () => { go(k); start(); }));
+  track.addEventListener("scroll", () => { const n = Math.round(track.scrollLeft / track.clientWidth); if (n !== i) { i = n; mark(i); } }, {passive: true});
+  h.addEventListener("mouseenter", stop); h.addEventListener("mouseleave", start);
+  h.addEventListener("focusin", stop); h.addEventListener("focusout", start);
+  h.tabIndex = 0;
+  h.addEventListener("keydown", ev => { if (ev.key === "ArrowRight") { go(i + 1); start(); } if (ev.key === "ArrowLeft") { go(i - 1); start(); } });
+  mark(0); start();
+});

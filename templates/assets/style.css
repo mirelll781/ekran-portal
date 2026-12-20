@@ -46,16 +46,23 @@ h1,h2,h3{font-family:var(--hfont);line-height:1.12;margin:0;letter-spacing:-.015
 .ph span{opacity:.85}
 .ph-mreze{--c:#e5372a}.ph-ai{--c:#4f5bd5}.ph-tehnologija{--c:#0f8f7a}.ph-alati{--c:#4f7f0f}.ph-vodici{--c:#b83a7f}
 
-/* glavna vijest */
-.hero{display:grid;gap:0;margin-top:24px;border-radius:var(--r);overflow:hidden;background:#111318;color:#fff;grid-template-columns:minmax(0,1fr)}
+/* glavne vijesti: karusel */
+.hero{position:relative;margin-top:24px;border-radius:var(--r);overflow:hidden;background:#111318;color:#fff}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr)}
 .hpic{display:block;aspect-ratio:16/10;overflow:hidden}
 .hpic img{transition:transform .6s}
-.hero:hover .hpic img{transform:scale(1.03)}
-.htx{padding:22px 22px 26px;display:flex;flex-direction:column;gap:12px}
-.hero h1{font-size:clamp(28px,4.4vw,48px)}
-.hero p{margin:0;color:#c9ced8;font-size:18px;max-width:60ch}
-.hero .when{color:#9aa1ae}
-@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.hpic{aspect-ratio:auto;min-height:440px}.htx{padding:36px;justify-content:center}}
+.slide:hover .hpic img{transform:scale(1.03)}
+.htx{padding:22px 22px 54px;display:flex;flex-direction:column;gap:12px}
+.ht{font-size:clamp(28px,4.4vw,46px)}
+.htx p{margin:0;color:#c9ced8;font-size:18px;max-width:60ch}
+.htx .when{color:#9aa1ae}
+.hctl{position:absolute;left:22px;bottom:18px;display:flex;gap:4px}
+.dot{width:36px;height:36px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dot::after{content:"";width:26px;height:4px;border-radius:2px;background:#4a505c;transition:background .2s}
+.dot[aria-current=true]::after{background:var(--acc)}
+@media(min-width:900px){.slide{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.hpic{aspect-ratio:auto;min-height:440px}.htx{padding:36px 36px 70px;justify-content:center}.hctl{left:auto;right:28px}}
 
 /* rasporedi */
 .top2{display:grid;gap:36px;margin-top:40px;grid-template-columns:minmax(0,1fr)}

@@ -90,11 +90,18 @@ def download(url, path):
     os.replace(path + ".part", path)
 
 
+VARIANTS = 3
+
+
 def ensure_images(arts, cache):
+    """Za svaku vijest čuva do 3 različite fotografije; prikazana se mijenja svaki dan."""
     os.makedirs(cache, exist_ok=True)
     meta_path = os.path.join(cache, "images.json")
     meta = json.load(open(meta_path, encoding="utf8")) if os.path.exists(meta_path) else {}
-    used = {str(m.get("pexels_id", m.get("photo_id"))) for m in meta.values()}
+    for k, m in list(meta.items()):  # stari format (jedna slika) -> lista varijanti
+        if "variants" not in m:
+            meta[k] = {"variants": [m], "tried": False}
+    used = {str(v.get("photo_id", v.get("pexels_id"))) for m in meta.values() for v in m["variants"]}
     providers = []
     if os.environ.get("PIXABAY_KEY"):
         providers.append(lambda q: pixabay_search(q, os.environ["PIXABAY_KEY"]))
@@ -104,36 +111,57 @@ def ensure_images(arts, cache):
         print("Nema PIXABAY_KEY ni PEXELS_KEY: preskačem preuzimanje slika.", file=sys.stderr)
         return meta
     for a in arts:
-        if a["id"] in meta and os.path.exists(os.path.join(cache, meta[a["id"]]["file"])):
+        entry = meta.setdefault(a["id"], {"variants": [], "tried": False})
+        entry["variants"] = [v for v in entry["variants"] if os.path.exists(os.path.join(cache, v["file"]))]
+        if len(entry["variants"]) >= VARIANTS or entry.get("tried"):
             continue
-        done = False
+        photos = []
         for find in providers:
             for q in [a.get("slika"), FALLBACK_Q[a["cat"]]]:
-                if not q or done:
+                if not q or len(photos) >= VARIANTS * 2:
                     continue
                 try:
-                    photos = find(str(q)[:80])
+                    photos += find(str(q)[:80])
                 except Exception as ex:
                     print(f"Greška pri traženju slike za {a['id']}: {ex}", file=sys.stderr)
                     break
-                pick = next((p for p in photos if p["id"] not in used), photos[0] if photos else None)
-                if not pick:
-                    continue
-                try:
-                    download(pick["big"], os.path.join(cache, a["id"] + ".jpg"))
-                    download(pick["small"], os.path.join(cache, a["id"] + "-s.jpg"))
-                except Exception as ex:
-                    print(f"Ne mogu preuzeti sliku za {a['id']}: {ex}", file=sys.stderr)
-                    break
-                used.add(pick["id"])
-                meta[a["id"]] = {"file": a["id"] + ".jpg", "small": a["id"] + "-s.jpg", "photo_id": pick["id"],
-                                 "author": pick["author"], "author_url": pick["author_url"], "page": pick["page"],
-                                 "alt": pick["alt"] or a["t"], "src": pick["src"]}
-                json.dump(meta, open(meta_path, "w", encoding="utf8"), ensure_ascii=False, indent=1)
-                done = True
-            if done:
+            if photos:
                 break
+        for pick in photos:
+            if len(entry["variants"]) >= VARIANTS:
+                break
+            if pick["id"] in used:
+                continue
+            n = len(entry["variants"])
+            big, small = f"{a['id']}-{n}.jpg", f"{a['id']}-{n}-s.jpg"
+            try:
+                download(pick["big"], os.path.join(cache, big))
+                download(pick["small"], os.path.join(cache, small))
+            except Exception as ex:
+                print(f"Ne mogu preuzeti sliku za {a['id']}: {ex}", file=sys.stderr)
+                continue
+            used.add(pick["id"])
+            entry["variants"].append({"file": big, "small": small, "photo_id": pick["id"], "author": pick["author"],
+                                      "author_url": pick["author_url"], "page": pick["page"],
+                                      "alt": pick["alt"] or a["t"], "src": pick["src"]})
+        entry["tried"] = bool(photos)  # ne pretražuj istu vijest ponovo (pravilo keširanja)
+        json.dump(meta, open(meta_path, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     return meta
+
+
+def todays(meta, today):
+    """Bira jednu varijantu po vijesti; mijenja se svaki dan, a ista slika se ne ponavlja na naslovnoj."""
+    out, seen = {}, set()
+    day = today.toordinal()
+    for k in sorted(meta):
+        vs = meta[k].get("variants", [])
+        if not vs:
+            continue
+        start = (day + sum(map(ord, k))) % len(vs)
+        pick = next((vs[(start + i) % len(vs)] for i in range(len(vs)) if vs[(start + i) % len(vs)]["photo_id"] not in seen), vs[start])
+        seen.add(pick["photo_id"])
+        out[k] = pick
+    return out
 
 
 # ---------- HTML dijelovi ----------
@@ -220,10 +248,15 @@ def card(a, imgs, size=""):
 </article>"""
 
 
-def hero(a, imgs):
-    return f"""<div class="w"><section class="hero">
- <a class="hpic" href="/vijesti/{a['id']}/">{img_tag(a, imgs, big=True, eager=True)}</a>
- <div class="htx">{tag(a)}<h1><a href="/vijesti/{a['id']}/">{e(a['t'])}</a></h1><p>{e(a['k'])}</p><div class="when">{dat(a['d'])} · {minutes(a)} min čitanja</div></div>
+def hero(items, imgs):
+    slides = "".join(f"""<article class="slide" id="s{i}" aria-roledescription="slajd" aria-label="{i + 1} od {len(items)}">
+  <a class="hpic" href="/vijesti/{a['id']}/" tabindex="-1">{img_tag(a, imgs, big=True, eager=(i == 0))}</a>
+  <div class="htx">{tag(a)}<h2 class="ht"><a href="/vijesti/{a['id']}/">{e(a['t'])}</a></h2><p>{e(a['k'])}</p><div class="when">{dat(a['d'])} · {minutes(a)} min čitanja</div></div>
+ </article>""" for i, a in enumerate(items))
+    dots = "".join(f'<button type="button" class="dot" data-i="{i}" aria-label="Vijest {i + 1}"></button>' for i in range(len(items)))
+    return f"""<div class="w"><h1 class="vh">{e(items[0]['t'])}</h1><section class="hero" aria-roledescription="karusel" aria-label="Glavne vijesti">
+ <div class="track">{slides}</div>
+ <div class="hctl">{dots}</div>
 </section></div>"""
 
 
@@ -233,7 +266,8 @@ def build(src, out, cfg, cache):
     arts.sort(key=lambda a: a["d"], reverse=True)
     for a in arts:
         a["s"] = [s for s in a.get("s", []) if isinstance(s, list) and len(s) == 2 and str(s[1]).startswith("https://")]
-    imgs = ensure_images(arts, cache)
+    allimgs = ensure_images(arts, cache)
+    imgs = todays(allimgs, dt.date.today())
     news = [a for a in arts if a["cat"] != "vodici"] or arts
     cfg["ticker"] = "   ·   ".join(f"{a['t']}" for a in news[:8])
     upd = data.get("azurirano") or (arts[0]["d"] if arts else dt.date.today().isoformat())
@@ -246,7 +280,7 @@ def build(src, out, cfg, cache):
     w("assets/favicon.svg", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111318"/><text x="11" y="46" font-family="Arial,sans-serif" font-weight="800" font-size="40" fill="#fff">{letter}</text><circle cx="47" cy="43" r="5" fill="#e5372a"/></svg>')
     os.makedirs(os.path.join(tmp, "img"), exist_ok=True)
     for m in imgs.values():
-        for f in (m["file"], m["small"]):
+        for f in (m["file"], m["small"]):  # samo današnje varijante idu na sajt
             p = os.path.join(cache, f)
             if os.path.exists(p):
                 shutil.copy2(p, os.path.join(tmp, "img", f))
@@ -257,17 +291,18 @@ def build(src, out, cfg, cache):
 
     # naslovna
     lead = news[0] if news else None
-    rest = [a for a in arts if a is not lead]
+    tops = news[:3]
+    rest = [a for a in arts if a not in tops]
     side = "".join(f'<li><a href="/vijesti/{a["id"]}/"><span class="pt"><strong>{e(a["t"])}</strong><small>{e(NAME[a["cat"]])} · {dat(a["d"])}</small></span></a></li>' for a in ([a for a in arts if a.get("izbor")] or arts)[:5])
     secs = ""
     for k, v in CATS:
         items = [a for a in arts if a["cat"] == k][:4]
         if items:
             secs += f'<section class="sec w"><div class="sh"><h2>{e(v)}</h2><a href="/kategorija/{k}/">Sve iz kategorije</a></div><div class="grid g4">{"".join(card(a, imgs) for a in items)}</div></section>'
-    body = (hero(lead, imgs) if lead else "") + f"""
+    body = (hero(tops, imgs) if tops else "") + f"""
 <div class="w top2">
  <section><div class="sh"><h2>Najnovije</h2><span class="sm">Ažurirano {dat(upd)}</span></div>
-  <div class="grid g2">{"".join(card(a, imgs) for a in rest[:6])}</div></section>
+  <div class="grid g2">{"".join(card(a, imgs) for a in rest[:8])}</div></section>
  <aside class="side"><div class="box"><h2>Izbor urednika</h2><ol class="pick">{side}</ol></div>
   <div class="box"><h2>Kako radimo</h2><p>Pratimo zvanične blogove kompanija i tech redakcije. Biramo ono što mijenja nečiji posao, pišemo svojim riječima i uz svaku vijest stavljamo link na izvor.</p></div></aside>
 </div>{secs}"""
