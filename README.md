@@ -24,8 +24,8 @@ Na VPS-u, kao root:
 
 ```bash
 apt-get update && apt-get install -y git
-git clone https://github.com/mirell1781/ekran-portal.git /tmp/portal
-bash /tmp/portal/server/setup.sh ekran.xubi.org https://github.com/mirell1781/ekran-portal.git vas@email.com
+git clone https://github.com/mirelll781/ekran-portal.git /tmp/portal
+bash /tmp/portal/server/setup.sh ekran.xubi.org https://github.com/mirelll781/ekran-portal.git vas@email.com
 ```
 
 Skripta će:

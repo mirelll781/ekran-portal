@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Ekran: postavljanje na Ubuntu/Debian VPS.
-# Upotreba (kao root):  bash setup.sh ekran.xubi.org https://github.com/mirell1781/ekran-portal.git tvoj@email.com
+# Upotreba (kao root):  bash setup.sh ekran.xubi.org https://github.com/mirelll781/ekran-portal.git tvoj@email.com
 # (za privatni repozitorij koristi git@github.com:KORISNIK/REPO.git, skripta tada pravi deploy ključ)
 set -euo pipefail
 DOMAIN=${1:?"Upotreba: bash setup.sh domena.ba git@github.com:KORISNIK/ekran.git email@za-ssl.com"}
