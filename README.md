@@ -1,4 +1,6 @@
-# Portal s vijestima o mrežama, AI-ju i tehnologiji
+# Ekran: portal s vijestima o mrežama, AI-ju i tehnologiji
+
+Adresa: https://ekran.xubi.org
 
 Statički news portal: naslovna, kategorije, stranica za svaku vijest (s oznakama za lijep pregled na Facebooku, WhatsAppu i LinkedInu), RSS, sitemap, prave fotografije s Pexelsa i prijava na jutarnji pregled koja adrese čuva na vašem serveru.
 
@@ -11,7 +13,8 @@ Statički news portal: naslovna, kategorije, stranica za svaku vijest (s oznakam
 ## Šta vam treba
 
 - VPS s Ubuntu ili Debian sistemom i root pristupom
-- Domena čiji A zapis pokazuje na IP adresu VPS-a (i `www` ako ga želite)
+- Domena čiji A zapis pokazuje na IP adresu VPS-a (ekran.xubi.org; `www` nije potreban)
+- Otvoreni portovi 80 i 443 na VPS-u (i u firewallu provajdera)
 - GitHub repozitorij s ovim fajlovima (može biti privatan)
 - Besplatan Pexels API ključ: https://www.pexels.com/api/ (bez njega sajt radi, ali umjesto fotografija prikazuje obojene blokove)
 
@@ -22,7 +25,7 @@ Na VPS-u, kao root:
 ```bash
 apt-get update && apt-get install -y git
 git clone https://github.com/KORISNIK/REPO.git /tmp/portal   # ili preuzmite fajlove ručno
-bash /tmp/portal/server/setup.sh vasadomena.ba git@github.com:KORISNIK/REPO.git vas@email.com
+bash /tmp/portal/server/setup.sh ekran.xubi.org git@github.com:KORISNIK/REPO.git vas@email.com
 ```
 
 Skripta će:
