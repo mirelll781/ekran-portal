@@ -1,0 +1,320 @@
+#!/usr/bin/env python3
+"""Ekran: gradi statički sajt iz site/news.json.
+
+Pokretanje:  python3 server/build.py --out /var/www/ekran
+Postavke (env ili /etc/ekran.env):
+  SITE_URL     npr. https://ekran.ba
+  SITE_NAME    npr. Ekran
+  PEXELS_KEY   besplatni ključ sa pexels.com/api (bez njega sajt radi, ali bez fotografija)
+  CACHE_DIR    gdje se čuvaju preuzete slike (zadano /var/lib/ekran/images)
+Koristi samo standardnu Python biblioteku.
+"""
+import argparse, datetime as dt, html, json, os, re, shutil, sys, tempfile, urllib.parse, urllib.request
+from email.utils import format_datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TPL = os.path.join(ROOT, "templates")
+
+CATS = [("mreze", "Mreže"), ("ai", "AI"), ("tehnologija", "Tehnologija"), ("alati", "Alati"), ("vodici", "Vodiči")]
+NAME = dict(CATS)
+FALLBACK_Q = {"mreze": "social media phone", "ai": "artificial intelligence abstract", "tehnologija": "technology circuit",
+              "alati": "workspace laptop", "vodici": "notebook checklist"}
+MON = ["januara", "februara", "marta", "aprila", "maja", "juna", "jula", "augusta", "septembra", "oktobra", "novembra", "decembra"]
+ID_RE = re.compile(r"^[a-z0-9-]{1,80}$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def load_env():
+    path = "/etc/ekran.env"
+    if os.path.exists(path):
+        for line in open(path, encoding="utf8"):
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+e = html.escape
+
+
+def dat(s):
+    y, m, d = map(int, s.split("-"))
+    return f"{d}. {MON[m-1]} {y}."
+
+
+def minutes(a):
+    words = len((" ".join(a["b"]) + " " + a.get("z", "")).split())
+    return max(1, round(words / 200))
+
+
+def valid(a):
+    return (isinstance(a, dict) and ID_RE.match(str(a.get("id", ""))) and a.get("cat") in NAME
+            and DATE_RE.match(str(a.get("d", ""))) and a.get("t") and a.get("k")
+            and isinstance(a.get("b"), list) and a["b"])
+
+
+# ---------- slike (Pexels) ----------
+def pexels_search(q, key):
+    url = "https://api.pexels.com/v1/search?" + urllib.parse.urlencode({"query": q, "per_page": 15, "orientation": "landscape"})
+    req = urllib.request.Request(url, headers={"Authorization": key, "User-Agent": "ekran-build/1.0"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.load(r).get("photos", [])
+
+
+def download(url, path):
+    req = urllib.request.Request(url, headers={"User-Agent": "ekran-build/1.0"})
+    with urllib.request.urlopen(req, timeout=40) as r, open(path + ".part", "wb") as f:
+        shutil.copyfileobj(r, f)
+    os.replace(path + ".part", path)
+
+
+def ensure_images(arts, cache, key):
+    os.makedirs(cache, exist_ok=True)
+    meta_path = os.path.join(cache, "images.json")
+    meta = json.load(open(meta_path, encoding="utf8")) if os.path.exists(meta_path) else {}
+    used = {m.get("pexels_id") for m in meta.values()}
+    if not key:
+        print("PEXELS_KEY nije postavljen: preskačem preuzimanje slika.", file=sys.stderr)
+        return meta
+    for a in arts:
+        if a["id"] in meta and os.path.exists(os.path.join(cache, meta[a["id"]]["file"])):
+            continue
+        for q in [a.get("slika"), FALLBACK_Q[a["cat"]]]:
+            if not q:
+                continue
+            try:
+                photos = pexels_search(str(q)[:80], key)
+            except Exception as ex:
+                print(f"Pexels greška za {a['id']}: {ex}", file=sys.stderr)
+                break
+            pick = next((p for p in photos if p["id"] not in used), photos[0] if photos else None)
+            if not pick:
+                continue
+            try:
+                download(pick["src"]["large2x"], os.path.join(cache, a["id"] + ".jpg"))
+                download(pick["src"]["large"], os.path.join(cache, a["id"] + "-s.jpg"))
+            except Exception as ex:
+                print(f"Ne mogu preuzeti sliku za {a['id']}: {ex}", file=sys.stderr)
+                break
+            used.add(pick["id"])
+            meta[a["id"]] = {"file": a["id"] + ".jpg", "small": a["id"] + "-s.jpg", "pexels_id": pick["id"],
+                             "author": pick.get("photographer", ""), "author_url": pick.get("photographer_url", ""),
+                             "page": pick.get("url", ""), "alt": pick.get("alt") or a["t"]}
+            json.dump(meta, open(meta_path, "w", encoding="utf8"), ensure_ascii=False, indent=1)
+            break
+    return meta
+
+
+# ---------- HTML dijelovi ----------
+def page(cfg, title, desc, body, path="/", og_image=None, extra_head=""):
+    url = cfg["url"] + path
+    img = og_image or cfg["url"] + "/assets/og.png"
+    nav = "".join(f'<a href="/kategorija/{k}/"{" aria-current=page" if path.startswith(f"/kategorija/{k}/") else ""}>{e(v)}</a>' for k, v in CATS)
+    tick = cfg["ticker"]
+    return f"""<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{e(url)}">
+<meta property="og:site_name" content="{e(cfg['name'])}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{e(url)}">
+<meta property="og:image" content="{e(img)}">
+<meta property="og:locale" content="bs_BA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111318">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="{e(cfg['name'])}" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v={cfg['ver']}">
+{extra_head}
+</head>
+<body>
+<header class="hd">
+ <div class="w bar"><a class="logo" href="/">{e(cfg['name'].lower())}<b>.</b></a><a class="btn" href="#jutro">Jutarnji pregled</a></div>
+ <nav class="w nav" aria-label="Kategorije"><a href="/"{" aria-current=page" if path == "/" else ""}>Najnovije</a>{nav}</nav>
+ <div class="tick"><div class="w"><strong>Upravo</strong><div class="run"><span>{e(tick)}</span></div></div></div>
+</header>
+<main>
+{body}
+</main>
+{newsletter_block()}
+<footer class="ft"><div class="w">
+ <a class="logo" href="/">{e(cfg['name'].lower())}<b>.</b></a>
+ <p>Najvažnije promjene na mrežama, u AI-ju i tehnologiji, objašnjene za mala preduzeća, marketare i IT ljude u regionu. Vijesti pišemo svojim riječima i uvijek uz link na izvor.</p>
+ <p class="fl"><a href="/feed.xml">RSS</a><a href="/privatnost/">Privatnost</a><a href="/o-nama/">O nama</a></p>
+ <p class="sm">© {dt.date.today().year} {e(cfg['name'])} · Fotografije: Pexels</p>
+</div></footer>
+<script src="/assets/app.js?v={cfg['ver']}" defer></script>
+</body>
+</html>"""
+
+
+def newsletter_block():
+    return """<section class="jutro" id="jutro"><div class="w">
+ <div><h2>Jutarnji pregled</h2><p>Najvažnije vijesti dana u vašem inboxu, za pet minuta čitanja. Svakog radnog dana u 7:30.</p></div>
+ <form class="nlf" action="/api/prijava" method="post">
+  <label class="vh" for="nl-email">Email adresa</label>
+  <input id="nl-email" name="email" type="email" required placeholder="Vaša email adresa" autocomplete="email">
+  <button type="submit">Prijavite se</button>
+  <label class="ok"><input type="checkbox" name="saglasnost" required> Slažem se da mi šaljete pregled. Odjava u svakom mailu. <a href="/privatnost/">Privatnost</a></label>
+  <input class="vh" tabindex="-1" autocomplete="off" name="web" aria-hidden="true">
+  <p class="msg" role="status"></p>
+ </form>
+</div></section>"""
+
+
+def img_tag(a, imgs, cls="", big=False, eager=False):
+    m = imgs.get(a["id"])
+    if not m:
+        return f'<div class="ph ph-{a["cat"]} {cls}" role="img" aria-label="{e(NAME[a["cat"]])}"><span>{e(NAME[a["cat"]])}</span></div>'
+    src = "/img/" + (m["file"] if big else m["small"])
+    load = "eager" if eager else "lazy"
+    return f'<img class="{cls}" src="{e(src)}" alt="{e(m.get("alt", ""))}" loading="{load}" decoding="async">'
+
+
+def tag(a):
+    return f'<a class="tag t-{a["cat"]}" href="/kategorija/{a["cat"]}/">{e(NAME[a["cat"]])}</a>'
+
+
+def card(a, imgs, size=""):
+    return f"""<article class="card {size}">
+ <a class="pic" href="/vijesti/{a['id']}/" tabindex="-1" aria-hidden="true">{img_tag(a, imgs, big=(size == 'wide'))}</a>
+ <div class="tx">{tag(a)}<h3><a href="/vijesti/{a['id']}/">{e(a['t'])}</a></h3><p>{e(a['k'])}</p><div class="when">{dat(a['d'])} · {minutes(a)} min čitanja</div></div>
+</article>"""
+
+
+def hero(a, imgs):
+    return f"""<div class="w"><section class="hero">
+ <a class="hpic" href="/vijesti/{a['id']}/">{img_tag(a, imgs, big=True, eager=True)}</a>
+ <div class="htx">{tag(a)}<h1><a href="/vijesti/{a['id']}/">{e(a['t'])}</a></h1><p>{e(a['k'])}</p><div class="when">{dat(a['d'])} · {minutes(a)} min čitanja</div></div>
+</section></div>"""
+
+
+def build(src, out, cfg, cache):
+    data = json.load(open(src, encoding="utf8"))
+    arts = [a for a in data.get("clanci", []) if valid(a)]
+    arts.sort(key=lambda a: a["d"], reverse=True)
+    for a in arts:
+        a["s"] = [s for s in a.get("s", []) if isinstance(s, list) and len(s) == 2 and str(s[1]).startswith("https://")]
+    imgs = ensure_images(arts, cache, os.environ.get("PEXELS_KEY", ""))
+    news = [a for a in arts if a["cat"] != "vodici"] or arts
+    cfg["ticker"] = "   ·   ".join(f"{a['t']}" for a in news[:8])
+    upd = data.get("azurirano") or (arts[0]["d"] if arts else dt.date.today().isoformat())
+
+    os.makedirs(os.path.dirname(os.path.abspath(out)) or ".", exist_ok=True)
+    tmp = tempfile.mkdtemp(prefix=".ekran-", dir=os.path.dirname(os.path.abspath(out)))
+    w = lambda p, s: (os.makedirs(os.path.dirname(os.path.join(tmp, p)), exist_ok=True), open(os.path.join(tmp, p), "w", encoding="utf8").write(s))
+    shutil.copytree(os.path.join(TPL, "assets"), os.path.join(tmp, "assets"))
+    letter = e(cfg["name"][:1].lower() or "e")
+    w("assets/favicon.svg", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111318"/><text x="11" y="46" font-family="Arial,sans-serif" font-weight="800" font-size="40" fill="#fff">{letter}</text><circle cx="47" cy="43" r="5" fill="#e5372a"/></svg>')
+    os.makedirs(os.path.join(tmp, "img"), exist_ok=True)
+    for m in imgs.values():
+        for f in (m["file"], m["small"]):
+            p = os.path.join(cache, f)
+            if os.path.exists(p):
+                shutil.copy2(p, os.path.join(tmp, "img", f))
+
+    def og(a):
+        m = imgs.get(a["id"])
+        return f"{cfg['url']}/img/{m['file']}" if m else None
+
+    # naslovna
+    lead = news[0] if news else None
+    rest = [a for a in arts if a is not lead]
+    side = "".join(f'<li><a href="/vijesti/{a["id"]}/"><span class="pt"><strong>{e(a["t"])}</strong><small>{e(NAME[a["cat"]])} · {dat(a["d"])}</small></span></a></li>' for a in ([a for a in arts if a.get("izbor")] or arts)[:5])
+    secs = ""
+    for k, v in CATS:
+        items = [a for a in arts if a["cat"] == k][:4]
+        if items:
+            secs += f'<section class="sec w"><div class="sh"><h2>{e(v)}</h2><a href="/kategorija/{k}/">Sve iz kategorije</a></div><div class="grid g4">{"".join(card(a, imgs) for a in items)}</div></section>'
+    body = (hero(lead, imgs) if lead else "") + f"""
+<div class="w top2">
+ <section><div class="sh"><h2>Najnovije</h2><span class="sm">Ažurirano {dat(upd)}</span></div>
+  <div class="grid g2">{"".join(card(a, imgs) for a in rest[:6])}</div></section>
+ <aside class="side"><div class="box"><h2>Izbor urednika</h2><ol class="pick">{side}</ol></div>
+  <div class="box"><h2>Kako radimo</h2><p>Pratimo zvanične blogove kompanija i tech redakcije. Biramo ono što mijenja nečiji posao, pišemo svojim riječima i uz svaku vijest stavljamo link na izvor.</p></div></aside>
+</div>{secs}"""
+    w("index.html", page(cfg, f"{cfg['name']}: vijesti o mrežama, AI-ju i tehnologiji",
+                         "Praktične vijesti o društvenim mrežama, AI-ju i tehnologiji na našem jeziku, svaki dan.", body, "/", og(lead) if lead else None))
+
+    # kategorije
+    for k, v in CATS:
+        items = [a for a in arts if a["cat"] == k]
+        b = f'<section class="sec w"><div class="sh"><h1 class="ch">{e(v)}</h1><span class="sm">{len(items)} tekstova</span></div><div class="grid g3">{"".join(card(a, imgs) for a in items) or "<p>Još nema tekstova.</p>"}</div></section>'
+        w(f"kategorija/{k}/index.html", page(cfg, f"{v} · {cfg['name']}", f"Najnovije vijesti iz kategorije {v}.", b, f"/kategorija/{k}/"))
+
+    # članci
+    for a in arts:
+        m = imgs.get(a["id"])
+        credit = f'<figcaption>Foto: <a href="{e(m["author_url"])}" rel="noopener">{e(m["author"])}</a> / <a href="{e(m["page"])}" rel="noopener">Pexels</a></figcaption>' if m and m.get("author") else ""
+        rel = [x for x in arts if x["cat"] == a["cat"] and x is not a][:3] or [x for x in arts if x is not a][:3]
+        srcs = ", ".join(f'<a href="{e(u)}" rel="noopener" target="_blank">{e(n)}</a>' for n, u in a["s"])
+        url = f"{cfg['url']}/vijesti/{a['id']}/"
+        enc = urllib.parse.quote(url, safe="")
+        ld = json.dumps({"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["t"], "description": a["k"],
+                         "datePublished": a["d"], "inLanguage": "bs", "image": [og(a)] if og(a) else [],
+                         "publisher": {"@type": "Organization", "name": cfg["name"]}}, ensure_ascii=False).replace("<", "\\u003c")
+        b = f"""<article class="art w">
+ <div class="ahd">{tag(a)}<h1>{e(a['t'])}</h1><p class="dek">{e(a['k'])}</p><div class="when">{dat(a['d'])} · {minutes(a)} min čitanja · napisano našim riječima</div></div>
+ <figure class="afig">{img_tag(a, imgs, big=True, eager=True)}{credit}</figure>
+ <div class="abody">{"".join(f"<p>{e(p)}</p>" for p in a["b"])}
+  {f'<div class="znaci"><strong>Šta to znači za vas</strong><p>{e(a["z"])}</p></div>' if a.get("z") else ""}
+  {f'<p class="src">Izvor{"i" if len(a["s"]) > 1 else ""}: {srcs}</p>' if srcs else ""}
+  <div class="share"><span>Podijeli:</span>
+   <a href="https://www.facebook.com/sharer/sharer.php?u={enc}" target="_blank" rel="noopener">Facebook</a>
+   <a href="https://wa.me/?text={enc}" target="_blank" rel="noopener">WhatsApp</a>
+   <a href="https://www.linkedin.com/sharing/share-offsite/?url={enc}" target="_blank" rel="noopener">LinkedIn</a>
+   <button type="button" class="copy" data-url="{e(url)}">Kopiraj link</button></div>
+ </div>
+</article>
+<section class="sec w"><div class="sh"><h2>Pročitajte i</h2></div><div class="grid g3">{"".join(card(x, imgs) for x in rel)}</div></section>"""
+        w(f"vijesti/{a['id']}/index.html", page(cfg, f"{a['t']} · {cfg['name']}", a["k"], b, f"/vijesti/{a['id']}/", og(a),
+                                                 f'<meta property="og:type" content="article"><script type="application/ld+json">{ld}</script>'))
+
+    # statične stranice
+    w("privatnost/index.html", page(cfg, f"Privatnost · {cfg['name']}", "Kako postupamo s vašim podacima.", f"""<article class="art w"><div class="ahd"><h1>Privatnost</h1></div><div class="abody">
+<p>Kada se prijavite na jutarnji pregled, čuvamo samo vašu email adresu i vrijeme prijave. Adresu koristimo isključivo za slanje pregleda i ne dijelimo je s drugima.</p>
+<p>Odjaviti se možete u svakom trenutku putem linka u mailu ili pisanjem na adresu redakcije. Nakon odjave vašu adresu brišemo.</p>
+<p>Sajt ne koristi kolačiće za praćenje. Fontovi se učitavaju s Google Fonts servisa.</p></div></article>""", "/privatnost/"))
+    w("o-nama/index.html", page(cfg, f"O nama · {cfg['name']}", f"Šta je {cfg['name']}.", f"""<article class="art w"><div class="ahd"><h1>O nama</h1></div><div class="abody">
+<p>{e(cfg['name'])} svaki dan bira najvažnije promjene na društvenim mrežama, u AI alatima i tehnologiji, i objašnjava ih kratko, na našem jeziku, s fokusom na ono što znače za vaš posao.</p>
+<p>Svaku vijest pišemo svojim riječima i uz nju uvijek stavljamo link na originalni izvor. Ne prepisujemo i ne prevodimo tuđe tekstove.</p></div></article>""", "/o-nama/"))
+    w("404.html", page(cfg, f"Stranica nije pronađena · {cfg['name']}", "Stranica nije pronađena.", '<section class="sec w"><h1 class="ch">Ova stranica ne postoji</h1><p><a href="/">Nazad na naslovnu</a></p></section>', "/404"))
+
+    # RSS, sitemap, robots
+    items = "".join(f"""<item><title>{e(a['t'])}</title><link>{cfg['url']}/vijesti/{a['id']}/</link><guid>{cfg['url']}/vijesti/{a['id']}/</guid><pubDate>{format_datetime(dt.datetime.fromisoformat(a['d'] + 'T07:00:00+01:00'))}</pubDate><description>{e(a['k'])}</description></item>""" for a in arts[:30])
+    w("feed.xml", f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{e(cfg["name"])}</title><link>{cfg["url"]}/</link><description>Vijesti o mrežama, AI-ju i tehnologiji</description><language>bs</language>{items}</channel></rss>')
+    urls = ["/"] + [f"/kategorija/{k}/" for k, _ in CATS] + [f"/vijesti/{a['id']}/" for a in arts]
+    w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{cfg['url']}{u}</loc></url>" for u in urls) + "</urlset>")
+    w("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {cfg['url']}/sitemap.xml\n")
+
+    # atomska zamjena
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    old = out + ".old"
+    if os.path.exists(old):
+        shutil.rmtree(old)
+    if os.path.exists(out):
+        os.rename(out, old)
+    os.rename(tmp, out)
+    os.chmod(out, 0o755)
+    if os.path.exists(old):
+        shutil.rmtree(old)
+    print(f"Sajt izgrađen: {len(arts)} članaka, {len(imgs)} slika -> {out}")
+
+
+if __name__ == "__main__":
+    load_env()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", default=os.path.join(ROOT, "site", "news.json"))
+    ap.add_argument("--out", default="/var/www/ekran")
+    ap.add_argument("--cache", default=os.environ.get("CACHE_DIR", "/var/lib/ekran/images"))
+    args = ap.parse_args()
+    cfg = {"url": os.environ.get("SITE_URL", "https://example.com").rstrip("/"), "name": os.environ.get("SITE_NAME", "Ekran"),
+           "ver": dt.datetime.now().strftime("%Y%m%d%H%M")}
+    build(args.src, args.out, cfg, args.cache)

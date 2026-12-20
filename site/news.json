@@ -1,0 +1,251 @@
+{
+ "azurirano": "2026-12-20",
+ "newsletter": "",
+ "clanci": [
+  {
+   "id": "tiktok-praznici",
+   "cat": "mreze",
+   "d": "2026-12-17",
+   "t": "TikTok uvodi AutoCut, godišnji pregled i Close Friends priče",
+   "k": "Prazničan paket funkcija približava TikTok Instagramu: pozadina profila, priče samo za odabrane i trajni highlightsi.",
+   "b": [
+    "TikTok je 17. decembra najavio niz novih funkcija za personalizaciju. AutoCut iz fotografija i videa u vašoj galeriji sam slaže kratku montažu po TikTokovim šablonima, a gotov klip ostaje na TikToku.",
+    "Godišnji pregled 2026 automatski pravi klip od svega što ste objavili tokom godine. Dostupan je u cijelom svijetu od 22. decembra do 6. januara, a ako aplikaciji dozvolite pristup galeriji, pregled će biti ličniji.",
+    "Stižu i pozadinske slike na profilu, Story Highlights koji priče čuvaju na profilu da ne isteknu, te Close Friends priče: njih vide samo ljudi s vaše liste, a prepoznaju ih po ljubičastom krugu oko profilne slike. Poruke dobijaju nove balončiće i pozadine. Za većinu funkcija TikTok nije objavio tačne datume, pa provjerite u aplikaciji."
+   ],
+   "z": "Period od 22. decembra do 6. januara je prirodan prozor za objave tipa „naša 2026“. Brendovi koji tada imaju spreman pregled godine lakše dobiju doseg, jer ljudi taj format ionako očekuju i dijele.",
+   "s": [
+    [
+     "Kompozy",
+     "https://kompozy.io/news/tiktok-holiday-personalization-features"
+    ]
+   ],
+   "slika": "friends taking selfie holiday"
+  },
+  {
+   "id": "meta-pad",
+   "cat": "mreze",
+   "d": "2026-12-14",
+   "t": "Instagram, Facebook i WhatsApp pali na nekoliko sati",
+   "k": "Meta kaže da je kriv kvar u internom sistemu, a ne napad. Pogođeni su bili i oglasi i WhatsApp Business.",
+   "b": [
+    "U noći s 13. na 14. decembar korisnici širom SAD-a, Evrope i Azije prijavljivali su da im se feed ne osvježava, poruke ne odlaze, a aplikacije se ne otvaraju. Na vrhuncu je Downdetector imao više od 30.000 prijava samo za Instagram, uz hiljade za Facebook i WhatsApp.",
+    "Meta je kasnije saopćila da je uzrok tehnički problem u jednom internom sistemu i da se nije radilo o sajber napadu. Usluge su vraćene istog dana.",
+    "Problemi nisu bili samo kod običnih korisnika. Oglašivači nekoliko sati nisu mogli praviti ni mijenjati kampanje niti otvarati izvještaje, a smetnje je imao i Cloud API za WhatsApp Business, preko kojeg firme šalju poruke kupcima."
+   ],
+   "z": "Ako preko WhatsAppa radite podršku ili prodaju, imajte rezervni kanal: email, telefon ili formu na sajtu. Nakon ovakvog pada provjerite kampanje u Ads Manageru, jer izvještaji i potrošnja za te sate mogu izgledati čudno.",
+   "s": [
+    [
+     "Al Jazeera",
+     "https://www.aljazeera.com/economy/2026/12/14/instagram-facebook-whatsapp-restored-after-a-widespread-outage-hit-users"
+    ],
+    [
+     "W.Media",
+     "https://w.media/meta-platforms-experience-widespread-outage-affecting-instagram-facebook-and-whatsapp/"
+    ]
+   ],
+   "izbor": true,
+   "slika": "frustrated person looking at phone"
+  },
+  {
+   "id": "gemini-agent",
+   "cat": "ai",
+   "d": "2026-12-14",
+   "t": "Googleov Gemini agent obavlja zadatke umjesto vas",
+   "k": "Radi kroz Gmail, Kalendar, Drive i web u jednom razgovoru. Za sada je besplatan samo u četiri zemlje.",
+   "b": [
+    "Google je 14. decembra predstavio Gemini agenta za ličnu upotrebu. To je stalni razgovor u Gemini aplikaciji koji sam radi preko Gmaila, Kalendara, Drivea i weba, a može odraditi i dosadne obaveze poput poziva servisu ili zakazivanja termina.",
+    "Za sada stiže besplatno u SAD, Kanadu, Australiju i Južnu Koreju. Za naš region datum nije najavljen.",
+    "Istovremeno je Gemini Live svuda dobio agentske mogućnosti, uz novi model Gemini 4 Live. Google tako stiže Metu, čiji je agent Muse izašao ranije ove godine, i OpenAI koji ima svog agenta Dots."
+   ],
+   "z": "Agenti koji umjesto korisnika rezervišu i zovu znače da će sve više „kupaca“ biti AI. Vrijedi provjeriti da li se kod vas termin ili narudžba mogu završiti jednostavno, bez nepotrebnih koraka.",
+   "s": [
+    [
+     "Let's Data Science",
+     "https://letsdatascience.com/news/google-launches-gemini-agent-for-personal-use-in-four-countr-809d1086"
+    ],
+    [
+     "Longbridge",
+     "https://longbridge.com/news/308825240"
+    ]
+   ],
+   "izbor": true,
+   "slika": "person using smartphone assistant"
+  },
+  {
+   "id": "azure-pad",
+   "cat": "tehnologija",
+   "d": "2026-12-14",
+   "t": "Kvar u Azureu: problemi sa skladištem u više regija",
+   "k": "Microsoft potvrdio greške u dijelu Azure Storagea skoro 11 sati. Zbog pada je jedna aviokompanija otkazala stotine letova.",
+   "b": [
+    "Microsoft je objavio da je dio infrastrukture Azure Storage u više regija imao greške od otprilike 17:20 UTC 13. decembra do 04:30 UTC 14. decembra.",
+    "Posljedice su se osjetile i van IT-a: indijska aviokompanija IndiGo zbog pada Azurea morala je otkazati stotine letova.",
+    "Nekoliko sati kasnije pale su i Metine aplikacije, ali ni Meta ni dostupni izvještaji nisu povezali ta dva događaja."
+   ],
+   "z": "Ako vaš sajt ili aplikacija zavise od jednog clouda i jedne regije, ovo je dobar podsjetnik da provjerite rezervne kopije i plan šta radite kad provajder padne.",
+   "s": [
+    [
+     "RTTNews",
+     "https://www.rttnews.com/3722924/meta-s-instagram-whatsapp-facebook-face-widespread-global-outage.aspx"
+    ],
+    [
+     "Al Jazeera",
+     "https://www.aljazeera.com/economy/2026/12/14/instagram-facebook-whatsapp-restored-after-a-widespread-outage-hit-users"
+    ]
+   ],
+   "slika": "data center server racks"
+  },
+  {
+   "id": "gpt-astra",
+   "cat": "ai",
+   "d": "2026-12-12",
+   "t": "OpenAI predstavio GPT-6.3 Astra, model koji sam radi duže od jednog dana",
+   "k": "Pretplatnici Plus, Pro i Business dobijaju tri puta više korištenja bez povećanja cijene.",
+   "b": [
+    "OpenAI je predstavio GPT-6.3 Astra, novi model za ChatGPT koji može samostalno raditi na zadatku više od dana. Kompanija navodi napredak u programiranju, vizuelnom dizajnu i profesionalnom radu.",
+    "Korisnici paketa Plus, Pro i Business dobijaju tri puta veći limit korištenja nego uz GPT-6.2 Astra, bez doplate. OpenAI tvrdi i da je Astra na složenim programerskim zadacima bolja od Googleovog Gemini 4 Neon i Anthropicovog Claude Fable 5.2, uz otprilike desetinu cijene po zadatku. To su podaci samog OpenAI-ja, ne nezavisnih testova.",
+    "Model stiže u trenutku kad mediji pišu da je OpenAI promašio ciljeve prihoda za četvrti kvartal u skoro svim segmentima."
+   ],
+   "z": "Ako plaćate ChatGPT za tim, sada za isti novac dobijate više rada. Prije nego što na model prebacite duge zadatke, isprobajte ga na nečemu što možete lako provjeriti.",
+   "s": [
+    [
+     "Khaleej Times",
+     "https://www.khaleejtimes.com/tech/openai-unveils-new-chatgpt-model-chatgpt-astra"
+    ],
+    [
+     "Benzinga",
+     "https://www.benzinga.com/node/64101348"
+    ]
+   ],
+   "izbor": true,
+   "slika": "laptop code screen night"
+  },
+  {
+   "id": "yt-thumbnail",
+   "cat": "alati",
+   "d": "2026-12-12",
+   "t": "YouTube AI sada pravi nove thumbnailove za stare videe na cijelom kanalu",
+   "k": "Ask Studio može dobiti zadatak za cijeli katalog, a zaštita lika stigla je u mobilnu aplikaciju.",
+   "b": [
+    "Kreatori mogu tražiti od YouTubeovog AI asistenta Ask Studio nove thumbnailove za starije videe na cijelom kanalu, a ne samo za jedan video. To je objavljeno u sedmičnom videu kanala YouTube Insider 12. decembra.",
+    "Prijava, obavještenja i zahtjevi za uklanjanje u okviru otkrivanja vašeg lika (likeness detection) sada rade i u YouTube aplikaciji na iPhoneu i Androidu.",
+    "YouTube je u septembru najavio da će Ask Studio sam pronalaziti stare videe s potencijalom i testirati im thumbnailove u pozadini. Toga u ovoj verziji još nema."
+   ],
+   "z": "Ako imate stotine starih videa, novi thumbnail je najjeftiniji način da ih ponovo pogura algoritam. Počnite s videima koji su imali dobar pregled, a slab klik.",
+   "s": [
+    [
+     "PPC Land",
+     "https://ppc.land/youtubes-ask-studio-now-redraws-thumbnails-for-a-channels-old-videos/"
+    ]
+   ],
+   "slika": "video creator editing studio"
+  },
+  {
+   "id": "gemini-firme",
+   "cat": "alati",
+   "d": "2026-12-09",
+   "t": "Gemini agent stiže u firme, povezuje se sa Slackom, Jirom i Salesforceom",
+   "k": "Uz njega dolaze „mini“ agenti s vlastitim ovlaštenjima i ljudskim odobrenjem za osjetljive korake.",
+   "b": [
+    "Od 9. decembra Google postepeno, u cijelom svijetu, pušta Gemini agenta za organizacije svih veličina, na webu i mobitelu. Desktop aplikacija dolazi kasnije.",
+    "Agent je ugrađen u Google Workspace i može se povezati s Microsoftom 365, Salesforceom, Slackom, Jirom i ServiceNowom. Optimizovan je za model Gemini 4 Neon, ali podržava i modele drugih kompanija.",
+    "Novost su i „minis“, agenti-kolege za lične ili timske tokove rada. Imaju vlastiti identitet i ograničena ovlaštenja, a za osjetljive radnje traže odobrenje čovjeka. Za sada su u probnoj fazi."
+   ],
+   "z": "Firme koje već rade u Workspaceu mogu agenta isprobati bez novog alata. Prije uključivanja odlučite šta smije raditi sam, a šta uvijek mora proći kroz čovjeka.",
+   "s": [
+    [
+     "RTTNews",
+     "https://www.rttnews.com/3721929/google-launches-gemini-agent-with-expanded-ai.aspx"
+    ]
+   ],
+   "slika": "team working laptops office"
+  },
+  {
+   "id": "nano-banana",
+   "cat": "ai",
+   "d": "2026-12-09",
+   "t": "Nano Banana 3: Googleov model za slike uređuje predmet po predmet",
+   "k": "Novi model dijeli sliku na slojeve, pa možete mijenjati jedan objekt, a ostatak ostaje netaknut.",
+   "b": [
+    "Google DeepMind je 9. decembra objavio Nano Banana 3, novu verziju svog modela za slike.",
+    "Glavna novost je preciznije uređivanje: model mijenja jedan objekt na slici, a sliku može rastaviti na slojeve, slično kao u programima za dizajn."
+   ],
+   "z": "Za produktne fotografije i objave na mrežama to znači manje „pokvarenih“ detalja kad tražite jednu izmjenu. Ako je rezultat realističan, na Instagramu ga označite kao AI sadržaj.",
+   "s": [
+    [
+     "AI Tools Recap",
+     "https://www.aitoolsrecap.com/Month/december"
+    ]
+   ],
+   "slika": "photo editing tablet stylus"
+  },
+  {
+   "id": "muse-eu",
+   "cat": "ai",
+   "d": "2026-12-07",
+   "t": "Metin AI agent Muse stigao u Evropsku uniju",
+   "k": "Agent koji radi unutar Instagrama, Facebooka i WhatsAppa sada je dostupan i u EU.",
+   "b": [
+    "Muse, Metin lični AI agent, u SAD-u je pokrenut u septembru, a 7. decembra stigao je u cijelu Evropsku uniju. Radi unutar Facebooka, Instagrama i WhatsAppa.",
+    "Od 24. novembra Muse se postepeno uvodi i u Instagram poruke, za sada u SAD-u, Kanadi, Meksiku, Japanu i Singapuru.",
+    "Za zemlje regiona koje nisu u EU Meta nije najavila datum."
+   ],
+   "z": "Ako vam kupci pišu u DM, uskoro će dio razgovora voditi i njihov AI agent. Jasni odgovori, cijene i radno vrijeme na profilu postaju još važniji.",
+   "s": [
+    [
+     "Notebookcheck",
+     "https://notebookcheck.net/meta-outage-takes-down-instagram-facebook-and-whatsapp-for-thousands-of-users.1478221.0.html"
+    ],
+    [
+     "ChatPlace",
+     "https://blog.chatplace.io/en/instagram-update-what-changed/"
+    ]
+   ],
+   "slika": "woman texting on phone"
+  },
+  {
+   "id": "ig-ai-oznake",
+   "cat": "mreze",
+   "d": "2026-12-02",
+   "t": "Instagram: realistični AI sadržaj bez oznake više se ne preporučuje novim ljudima",
+   "k": "Ako bi neko objavu mogao pomisliti za pravu fotku, video ili snimak, bez AI oznake ostaje samo kod pratilaca.",
+   "b": [
+    "Od 2. decembra realistične slike, videi i audio napravljeni AI-jem bez oznake ne mogu biti preporučeni ljudima koji vas ne prate, dok ne dodate oznaku. Mjerilo je da li bi gledalac mogao objavu zamijeniti za pravu fotografiju, video ili snimak.",
+    "Oznaku trebaju realistične AI slike proizvoda, ljudi ili mjesta, kao i AI glas koji zvuči kao stvarna osoba. Ne trebaju je sitne AI korekcije, crtani filmovi, animacija i očito stilizovane slike.",
+    "Ako profil stalno objavljuje realističan AI sadržaj bez oznake, preporuke može izgubiti cijeli nalog. Instagram kaže da je oznaka neutralna i da njeno dodavanje vraća pravo na preporuke, a pogrešno označene objave mogu se osporiti zahtjevom za pregled u statusu naloga."
+   ],
+   "z": "Ovo je najvažnija promjena mjeseca za firme koje rade AI vizuale. Označite realistične AI objave i dalje dobijate doseg; bez oznake rizikujete cijeli profil.",
+   "s": [
+    [
+     "ChatPlace",
+     "https://blog.chatplace.io/en/instagram-update-what-changed/"
+    ]
+   ],
+   "izbor": true,
+   "slika": "instagram feed on phone"
+  },
+  {
+   "id": "vodic-ai-oznaka",
+   "cat": "vodici",
+   "d": "2026-12-20",
+   "t": "Vodič: kada vaša objava na Instagramu mora imati AI oznaku",
+   "k": "Kratka provjera u četiri koraka prije nego što objavite AI sliku, video ili glas.",
+   "b": [
+    "1. Postavite sebi jedno pitanje: da li bi neko ovu objavu mogao pomisliti za pravu fotografiju, video ili snimak? Ako da, treba oznaka.",
+    "2. Obavezno označite: realistične AI fotke proizvoda, ljudi i mjesta, AI videe koji izgledaju snimljeno i AI glas koji zvuči kao stvarna osoba.",
+    "3. Ne morate označavati: sitne AI korekcije (svjetlo, uklanjanje sitnica), crteže, animacije i očito stilizovane ilustracije.",
+    "4. Jednom sedmično otvorite status naloga. Ako je neka objava pogrešno označena, zatražite pregled. Ako ste oznaku zaboravili, dodajte je i objava ponovo može ići u preporuke."
+   ],
+   "z": "Oznaka ne smanjuje doseg, a njeno izostavljanje može ugasiti preporuke cijelom profilu. U sumnji, označite.",
+   "s": [
+    [
+     "ChatPlace",
+     "https://blog.chatplace.io/en/instagram-update-what-changed/"
+    ]
+   ],
+   "izbor": true,
+   "slika": "checklist notebook desk"
+  }
+ ]
+}

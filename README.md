@@ -1,0 +1,66 @@
+# Portal s vijestima o mrežama, AI-ju i tehnologiji
+
+Statički news portal: naslovna, kategorije, stranica za svaku vijest (s oznakama za lijep pregled na Facebooku, WhatsAppu i LinkedInu), RSS, sitemap, prave fotografije s Pexelsa i prijava na jutarnji pregled koja adrese čuva na vašem serveru.
+
+## Kako radi
+
+1. Svako jutro Claude (zakazani zadatak) istraži vijesti i upiše ih u `site/news.json` u ovom GitHub repozitoriju.
+2. VPS svakih 10 minuta provjeri repozitorij. Kad ima promjena, preuzme novu fotografiju za svaku novu vijest s Pexelsa i ponovo izgradi sajt.
+3. Nginx služi gotove HTML stranice, pa je sajt brz i jeftin za hosting.
+
+## Šta vam treba
+
+- VPS s Ubuntu ili Debian sistemom i root pristupom
+- Domena čiji A zapis pokazuje na IP adresu VPS-a (i `www` ako ga želite)
+- GitHub repozitorij s ovim fajlovima (može biti privatan)
+- Besplatan Pexels API ključ: https://www.pexels.com/api/ (bez njega sajt radi, ali umjesto fotografija prikazuje obojene blokove)
+
+## Postavljanje (oko 10 minuta)
+
+Na VPS-u, kao root:
+
+```bash
+apt-get update && apt-get install -y git
+git clone https://github.com/KORISNIK/REPO.git /tmp/portal   # ili preuzmite fajlove ručno
+bash /tmp/portal/server/setup.sh vasadomena.ba git@github.com:KORISNIK/REPO.git vas@email.com
+```
+
+Skripta će:
+
+1. instalirati nginx, git, python3 i certbot,
+2. napraviti korisnika `ekran` i foldere,
+3. ispisati **deploy ključ**: dodajte ga na GitHubu (repozitorij > Settings > Deploy keys > Add deploy key, bez prava pisanja) pa pritisnite Enter,
+4. pitati za Pexels ključ,
+5. podesiti nginx, servis za prijave i provjeru novih vijesti svakih 10 minuta,
+6. postaviti besplatni HTTPS certifikat.
+
+Ako je repozitorij privatan, za prvi korak (`git clone` u /tmp) koristite zip s GitHuba ili `scp` s računara.
+
+## Svakodnevne komande
+
+| Šta | Komanda |
+|---|---|
+| Odmah povuci vijesti i izgradi sajt | `sudo -u ekran /opt/ekran/server/update.sh --force` |
+| Lista prijavljenih na newsletter (CSV) | `sudo -u ekran python3 /opt/ekran/server/subscribe.py export > prijave.csv` |
+| Obriši jednu adresu | `sudo -u ekran python3 /opt/ekran/server/subscribe.py remove adresa@primjer.com` |
+| Promijeni ime portala ili domenu | uredite `/etc/ekran.env`, pa pokrenite update s `--force` |
+| Zapisnik zadnjeg ažuriranja | `journalctl -u ekran-update -n 50` |
+
+## Ime portala
+
+Ime se piše na jednom mjestu: `SITE_NAME` u `/etc/ekran.env`. Logo, naslovi, ikonica i RSS se prave iz njega.
+
+## Newsletter
+
+Forma na sajtu sprema adrese u `/var/lib/ekran/prijave.db` (SQLite). Slanje samih mailova nije uključeno. Za to je najlakše izvesti CSV i uvesti ga u servis za slanje (npr. Brevo, MailerLite) ili na isti VPS instalirati open-source alat Listmonk.
+
+## Format vijesti (`site/news.json`)
+
+```json
+{"azurirano":"2026-12-20","newsletter":"","clanci":[{
+  "id":"kratki-id","cat":"mreze|ai|tehnologija|alati|vodici","d":"2026-12-20",
+  "t":"Naslov","k":"Sažetak","b":["Paragraf 1","Paragraf 2"],
+  "z":"Šta to znači za vas","s":[["Izvor","https://..."]],
+  "slika":"engleski pojmovi za Pexels pretragu","izbor":true
+}]}
+```

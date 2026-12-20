@@ -1,0 +1,7 @@
+[Unit]
+Description=Ekran - povuci vijesti i izgradi sajt
+
+[Service]
+Type=oneshot
+User=ekran
+ExecStart=/opt/ekran/server/update.sh

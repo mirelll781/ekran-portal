@@ -1,0 +1,10 @@
+[Unit]
+Description=Ekran - provjera novih vijesti svakih 10 minuta
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

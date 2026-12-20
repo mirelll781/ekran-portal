@@ -1,0 +1,15 @@
+[Unit]
+Description=Ekran - prijave na newsletter
+After=network.target
+
+[Service]
+User=ekran
+Environment=DB_PATH=/var/lib/ekran/prijave.db
+ExecStart=/usr/bin/python3 /opt/ekran/server/subscribe.py serve
+Restart=always
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/ekran
+
+[Install]
+WantedBy=multi-user.target
