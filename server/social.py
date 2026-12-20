@@ -9,6 +9,8 @@ Postavke u /etc/ekran.env:
 Pokreće ga update.sh nakon svake gradnje sajta. Ručno:
   sudo -u ekran python3 /opt/ekran/server/social.py          objavi nove vijesti
   sudo -u ekran python3 /opt/ekran/server/social.py test     pošalji najnoviju vijest kao probu (svuda gdje je podešeno)
+  sudo -u ekran python3 /opt/ekran/server/social.py sve facebook   objavi SVE vijesti koje još nisu stvarno objavljene
+                                                             (od najstarije, pauza 45 s; radi i za telegram)
   sudo python3 /opt/ekran/server/social.py facebook          poveži Facebook stranicu (traži App ID, App Secret i korisnički token)
 
 Pri prvom pokretanju postojeće vijesti se samo označe kao objavljene, da se kanal ne zatrpa.
@@ -177,17 +179,50 @@ def main():
     arts = json.load(open(os.path.join(ROOT, "site", "news.json"), encoding="utf8")).get("clanci", [])
     arts.sort(key=lambda a: a.get("d", ""))
 
-    if len(sys.argv) > 1 and sys.argv[1] == "test":
-        for name, fn in chans.items():
-            print(f"{name}: " + ("Poslano." if arts and fn(arts[-1], site) else "Nije poslano."))
-        return
-
     try:
         state = json.load(open(STATE))
     except (OSError, ValueError):
         state = {}
     if isinstance(state, list):  # stari format: samo Telegram
         state = {"telegram": state}
+
+    def save():  # spoji sa stanjem na disku, da se dva pokretanja u isto vrijeme ne pobrišu
+        try:
+            disk = json.load(open(STATE))
+            disk = {"telegram": disk} if isinstance(disk, list) else disk
+        except (OSError, ValueError):
+            disk = {}
+        for k, v in disk.items():
+            state[k] = sorted(set(state.get(k, [])) | set(v))
+        tmp = f"{STATE}.{os.getpid()}.tmp"
+        json.dump(state, open(tmp, "w"))
+        os.replace(tmp, STATE)
+
+    def mark(name, a):  # "name" = obrađeno, "name_log" = stvarno objavljeno
+        state[name] = sorted(set(state.get(name, [])) | {a["id"]})
+        state[name + "_log"] = sorted(set(state.get(name + "_log", [])) | {a["id"]})
+
+    if len(sys.argv) > 1 and sys.argv[1] == "test":
+        for name, fn in chans.items():
+            ok = bool(arts) and fn(arts[-1], site)
+            print(f"{name}: " + ("Poslano." if ok else "Nije poslano."))
+        return
+
+    if len(sys.argv) > 2 and sys.argv[1] == "sve":
+        name = sys.argv[2]
+        if name not in chans:
+            sys.exit(f"Kanal '{name}' nije podešen.")
+        todo = [a for a in arts if a["id"] not in set(state.get(name + "_log", []))]
+        print(f"{name}: objavljujem {len(todo)} vijesti, oko {len(todo) * 45 // 60 + 1} min. Ne zatvaraj terminal.")
+        for i, a in enumerate(todo, 1):
+            if chans[name](a, site):
+                mark(name, a)
+                save()
+                print(f"  {i}/{len(todo)} {a['id']}")
+            if i < len(todo):
+                time.sleep(float(os.environ.get("SOCIAL_PAUSE", 45)))
+        print("Gotovo.")
+        return
     since = (dt.date.today() - dt.timedelta(days=3)).isoformat()
     for name, fn in chans.items():
         if name not in state:
@@ -198,12 +233,12 @@ def main():
         for a in [a for a in arts if a.get("id") not in done and a.get("d", "") >= since][:5]:
             if fn(a, site):
                 done.add(a["id"])
+                state[name + "_log"] = sorted(set(state.get(name + "_log", [])) | {a["id"]})
                 print(f"{name}: objavljeno {a['id']}")
             time.sleep(3)
         done |= {a["id"] for a in arts if a.get("d", "") < since}  # starije se samo označe
         state[name] = sorted(done)
-    json.dump(state, open(STATE + ".tmp", "w"))
-    os.replace(STATE + ".tmp", STATE)
+    save()
 
 
 if __name__ == "__main__":
