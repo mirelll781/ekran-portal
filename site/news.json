@@ -1,7 +1,168 @@
 {
- "azurirano": "2026-12-20",
+ "azurirano": "2026-12-21",
  "newsletter": "",
  "clanci": [
+  {
+   "id": "vodic-chatgpt-kamera",
+   "cat": "vodici",
+   "d": "2026-12-21",
+   "t": "Vodič: kako ChatGPT-u u glasovnom razgovoru pokazati kameru ili ekran mobitela",
+   "k": "Novi glasovni model GPT-Live-1.2 u ChatGPT-u na mobitelu istovremeno sluša, govori i gleda. Evo kako to uključiti i za šta je korisno u poslu.",
+   "u": [
+    "Video i dijeljenje ekrana rade u aplikaciji za iOS i Android.",
+    "Uključeno je u plaćenim paketima Plus, Pro, Business i Enterprise.",
+    "Besplatni i Go korisnici dobijaju verziju Quip, ali bez videa."
+   ],
+   "b": [
+    "OpenAI je 18. decembra uveo GPT-Live-1.2 kao zadani glasovni model za plaćene pakete ChatGPT-a. Najveća novost je to što model tokom razgovora prati i sliku: ono što snima kamera mobitela ili ono što je na vašem ekranu.",
+    "1. Otvorite ChatGPT na mobitelu i pokrenite glasovni razgovor. 2. Dodirnite ikonicu kamere i usmjerite mobitel prema onome o čemu pitate, npr. proizvodu, ambalaži, kablovima ili dokumentu na stolu. 3. Za dijeljenje ekrana tokom razgovora otvorite meni sa znakom plus i izaberite dijeljenje ekrana. 4. Pričajte normalno: model može odgovarati dok vi još pokazujete ili prebacujete kadar.",
+    "Korisni primjeri iz prakse: provjera izgleda objave ili oglasa prije objavljivanja, pomoć oko postavki u aplikaciji koju ne poznajete, brzi opis proizvoda za web shop ili vođenje kroz podešavanje uređaja korak po korak.",
+    "Prema OpenAI-ju, uključivanje videa ne troši glasovni limit brže kod plaćenih naloga. Korisnici besplatnog paketa i paketa Go dobijaju lakšu verziju GPT-Live-1.2 Quip, koja je pametnija od prethodne, ali nema video. OpenAI nije posebno naveo razlike u dostupnosti po zemljama."
+   ],
+   "z": "Kad dijelite ekran ili kameru, AI vidi sve što je u kadru. Prije toga zatvorite poruke, bankovne aplikacije i dokumente s podacima klijenata.",
+   "s": [
+    [
+     "OpenAI",
+     "https://openai.com/index/introducing-gpt-live-1-2/"
+    ],
+    [
+     "AlphaSignal",
+     "https://alphasignal.ai/news/openai-s-gpt-live-1-2-adds-live-video-to-its-real-time-voice-model"
+    ]
+   ],
+   "slika": "woman pointing phone camera at product",
+   "izbor": true
+  },
+  {
+   "id": "muse-interesi",
+   "cat": "mreze",
+   "d": "2026-12-18",
+   "t": "Metin Muse će dijeliti vaše interese i kupovne navike s Facebookom i Instagramom",
+   "k": "Nova opcija Interests prenosi sažetak onoga što Muse zna o vama u Facebook i Instagram. Novim korisnicima je uključena odmah, a za oglase se neće koristiti prije 31. marta.",
+   "u": [
+    "Interests šalje Facebooku i Instagramu sažetak vaših interesa iz Musea.",
+    "Novim korisnicima s više Meta profila opcija je uključena automatski.",
+    "Meta kaže da osjetljive podatke, poput političkih stavova, ne dijeli."
+   ],
+   "b": [
+    "Meta je krajem prošle sedmice najavila Interests, novu funkciju svog AI agenta Muse. Ona pravi sažetak vaših interesa i kupovnih sklonosti iz razgovora s Museom i prenosi ga u Facebook i Instagram. Korisnici mogu vidjeti i urediti šta se dijeli.",
+    "Za nove korisnike Musea koji u Meta nalogu imaju i druge profile funkcija je uključena po defaultu, dok je postojeći korisnici mogu sami uključiti. U sažetak ulaze i raniji razgovori s Museom, ne samo oni nakon uključivanja. Meta navodi da izostavlja osjetljive podatke kao što su seksualna orijentacija i politička uvjerenja.",
+    "Prema pisanju Axiosa, Meta te podatke neće koristiti za personalizaciju oglasa prije 31. marta. Isključivanje zaustavlja dalje dijeljenje, ali ono što je već preneseno Meta može i dalje koristiti. Šef Metinih AI proizvoda Vishal Shah rekao je da će funkcija ostati opcionalna, ali nije obećao da će oni koji je isključe uvijek imati iste mogućnosti i cijene.",
+    "Izvještaj ne navodi u kojim zemljama Interests radi. Muse je od 7. decembra dostupan u cijeloj EU, a za zemlje regiona van EU Meta još nije objavila datum."
+   ],
+   "z": "Za oglašivače je ovo znak da će Meta ciljati oglase i na osnovu razgovora s AI agentom. Za lično korištenje provjerite postavke Musea i odlučite želite li to dijeljenje.",
+   "s": [
+    [
+     "Axios",
+     "https://www.axios.com/2026/12/19/meta-muse-ai-ad-targeting-privacy"
+    ]
+   ],
+   "slika": "person shopping online laptop sofa",
+   "izbor": true
+  },
+  {
+   "id": "gpt-live-12",
+   "cat": "ai",
+   "d": "2026-12-18",
+   "t": "ChatGPT sada istovremeno sluša, govori i gleda kroz kameru",
+   "k": "OpenAI je izbacio GPT-Live-1.2, glasovni model koji tokom razgovora prati video s kamere ili ekrana. Zadani je model za plaćene pakete i dostupan je programerima.",
+   "u": [
+    "Novi model prati razgovor i sliku u isto vrijeme.",
+    "Plaćeni paketi ga dobijaju odmah, besplatni samo verziju bez videa.",
+    "Programeri plaćaju 5 centi po minuti, odnosno 7 s videom."
+   ],
+   "b": [
+    "OpenAI je 18. decembra predstavio GPT-Live-1.2, model koji u glasovnom razgovoru istovremeno sluša, govori i obrađuje video. Do sada je ChatGPT mogao razgovarati i slušati u isto vrijeme, a sada isti princip vrijedi i za sliku s kamere ili podijeljenog ekrana.",
+    "Model je postao zadani glas u ChatGPT-u za pakete Plus, Pro, Business i Enterprise, s videom i dijeljenjem ekrana na iOS-u i Androidu. Besplatni korisnici i korisnici paketa Go dobijaju verziju Quip, koja je bolja od prethodne, ali ne podržava video.",
+    "OpenAI tvrdi da je model na četiri od pet testova za video i četiri od pet testova za glas bio bolji ili jednak konkurenciji. To su rezultati koje je objavila sama kompanija.",
+    "Programeri ga mogu koristiti preko API-ja. Prema dostupnim podacima, cijena je 0,05 dolara po minuti razgovora, odnosno 0,07 dolara kad je uključen video. Primjer koji OpenAI navodi je korisnička podrška koja kupca kroz kameru vodi kroz podešavanje rutera."
+   ],
+   "z": "Firme s korisničkom podrškom mogu razmisliti o AI asistentu koji vidi proizvod kod kupca. Za početak ga isprobajte interno, na vlastitim uputstvima i čestim pitanjima.",
+   "s": [
+    [
+     "OpenAI",
+     "https://openai.com/index/introducing-gpt-live-1-2/"
+    ],
+    [
+     "AI/TLDR",
+     "https://ai-tldr.dev/releases/openai-gpt-live-1-2/"
+    ],
+    [
+     "Neowin",
+     "https://www.neowin.net/news/openai-ups-chatgpts-voice-model-game-with-gptlive12/"
+    ]
+   ],
+   "slika": "man video call smartphone kitchen",
+   "izbor": true
+  },
+  {
+   "id": "gemini-helium",
+   "cat": "ai",
+   "d": "2026-12-18",
+   "t": "Google izbacio Gemini Helium, brži i jeftiniji model za svakodnevni rad",
+   "k": "Samo mjesec nakon Hydrogena, Google ga mijenja modelom Helium. Novi model je namijenjen brzim zadacima, kodu i AI agentima, uz istu cijenu i manje potrošenih tokena.",
+   "u": [
+    "Helium zamjenjuje Hydrogen u aplikaciji Gemini i u alatima za programere.",
+    "Google tvrdi da neke zadatke s kodom pojeftinjuje za 20 do 30 posto.",
+    "Postaje osnovni model novog Gemini agenta."
+   ],
+   "b": [
+    "Google je 18. decembra predstavio Gemini Helium, model za velike količine posla, paralelne podagente i složenije svakodnevne zadatke. On zamjenjuje Gemini 4 Hydrogen, koji je izašao nešto više od mjesec dana ranije.",
+    "Helium je dostupan u Gemini API-ju, Google AI Studiju, alatu Antigravity, paketu Gemini for business i aplikaciji Gemini. Pretplatnici Google AI Pro i Ultra dobijaju ga i u AI Modeu u Google pretrazi. Besplatni korisnici do njega dolaze kroz automatski izbor modela, a postao je i osnovni model novog Gemini agenta.",
+    "Prema Googleu, Helium troši više od 40 posto manje tokena za iste rezultate i može pojeftiniti neke zadatke s kodom za 20 do 30 posto. Cijena u API-ju ostaje 1,50 dolara po milion ulaznih i 7,50 dolara po milion izlaznih tokena. Poređenja i uštede su podaci samog Googlea.",
+    "Ideja je da veći model, poput Gemini Neona, planira posao, a više Helium podagenata paralelno obavlja pojedinačne korake: čita fajlove, provjerava stranice i pravi manje izmjene koda."
+   ],
+   "z": "Ako koristite Gemini u firmi ili preko API-ja, za ponavljajuće zadatke isprobajte Helium i uporedite račun. Ista cijena uz manje tokena znači niži trošak po zadatku.",
+   "s": [
+    [
+     "Google",
+     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    ],
+    [
+     "Android Headlines",
+     "https://www.androidheadlines.com/2026/12/google-launches-gemini-helium-replaces-hydrogen.html"
+    ],
+    [
+     "TestingCatalog",
+     "https://testingcatalog.com/google-launches-gemini-4-helium-on-gemini-apps-and-apis"
+    ]
+   ],
+   "slika": "developer laptop code dark office"
+  },
+  {
+   "id": "microsoft-kvantna-zastita",
+   "cat": "tehnologija",
+   "d": "2026-12-18",
+   "t": "Microsoft ubrzava prelazak na šifrovanje otporno na kvantne računare",
+   "k": "Rok za zaštitu ključnih Microsoftovih proizvoda pomjeren je s 2029. na kraj 2027. godine. Razlog je strah da AI može brže otkriti slabosti današnjeg šifrovanja.",
+   "u": [
+    "Novi rok za ključne proizvode je kraj 2027. umjesto 2029.",
+    "Koristiće se hibridno šifrovanje: postojeći i novi algoritmi zajedno.",
+    "Detaljan plan prelaska očekuje se krajem januara 2027."
+   ],
+   "b": [
+    "Microsoft je 18. decembra objavio da će svoje ključne proizvode i servise prebaciti na takozvano hibridno šifrovanje do kraja 2027. godine. Prethodni plan, objavljen u junu, bio je 2029. godina.",
+    "Hibridno šifrovanje kombinuje današnje algoritme s novim, postkvantnim algoritmima, koji su dizajnirani da izdrže napade budućih kvantnih računara. Microsoft kao novi razlog za žurbu navodi vještačku inteligenciju, koja bi mogla ubrzati otkrivanje slabosti u postojećim algoritmima.",
+    "Kompanija se pridružila i savezu Post-Quantum Cryptography Alliance, projektu Linux fondacije, čiji je cilj standard za zamjenu algoritama kroz podešavanja, bez prepravljanja aplikacija. Početkom 2027. Microsoft najavljuje nove alate za procjenu spremnosti, a detaljan plan prelaska krajem januara.",
+    "Sličan rok, kraj 2027, ranije je za sve svoje proizvode postavio i Cloudflare."
+   ],
+   "z": "Za male firme ovo za sada ne traži nikakvu akciju, jer promjene stižu kroz redovna ažuriranja. IT timovi bi ipak trebali napraviti popis sistema koji koriste stare protokole i provjeriti da svuda radi barem TLS 1.3.",
+   "s": [
+    [
+     "CyberScoop",
+     "https://cyberscoop.com/microsoft-accelerates-post-quantum-cryptography-2027-linux-foundation/"
+    ],
+    [
+     "Windows Report",
+     "https://windowsreport.com/microsoft-moves-post-quantum-cryptography-deadline-from-2029-to-2027/"
+    ],
+    [
+     "ROIC News",
+     "https://www.roic.ai/news/microsoft-accelerates-post-quantum-encryption-deadline-to-2027-joins-industry-alliance-12-18-2026"
+    ]
+   ],
+   "slika": "server room blue lights"
+  },
   {
    "id": "canva-cora",
    "cat": "alati",
@@ -30,7 +191,6 @@
     ]
    ],
    "slika": "graphic designer laptop colorful",
-   "izbor": true,
    "u": [
     "Cora zamjenjuje Canva AI i sama vodi cijeli dizajnerski projekat.",
     "Od jedne fotografije proizvoda pravi letak, objave, landing stranicu i mailove.",
@@ -233,12 +393,12 @@
     ]
    ],
    "slika": "office worker computer deadline calendar",
-   "izbor": true,
    "u": [
     "Aplikacije iz Vibe i App Buildera treba prebaciti do 31. decembra.",
     "Prebačene kopije ne zadržavaju dijeljenje ni linkove.",
     "Od 21. januara Grok može biti uključen po defaultu, osim unutar EU Data Boundary."
-   ]
+   ],
+   "izbor": true
   },
   {
    "id": "google-duga-pitanja",
@@ -306,12 +466,12 @@
     ]
    ],
    "slika": "planner notebook new year desk",
-   "izbor": true,
    "u": [
     "Microsoftove aplikacije prebacite do 31. decembra.",
     "TikTokov pregled godine traje od 22. decembra do 6. januara.",
     "Provjerite AI oznake na Instagramu i osvježite LinkedIn profil."
-   ]
+   ],
+   "izbor": true
   },
   {
    "id": "tiktok-praznici",
@@ -361,7 +521,6 @@
     ]
    ],
    "slika": "frustrated person looking at phone",
-   "izbor": true,
    "u": [
     "Instagram, Facebook i WhatsApp nisu radili nekoliko sati 13. i 14. decembra.",
     "Meta navodi kvar internog sistema, a ne napad.",
@@ -577,7 +736,6 @@
     ]
    ],
    "slika": "instagram feed on phone",
-   "izbor": true,
    "u": [
     "Realističan AI sadržaj bez oznake ne ide u preporuke.",
     "Sitne korekcije, crteži i animacije ne trebaju oznaku.",
