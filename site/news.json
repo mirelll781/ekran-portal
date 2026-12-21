@@ -3,6 +3,146 @@
  "newsletter": "",
  "clanci": [
   {
+   "id": "te-tuzla-pripravnici-7",
+   "cat": "tk",
+   "d": "2026-12-21",
+   "t": "Termoelektrana Tuzla prima sedam pripravnika: inženjeri, ekonomista i pravnik",
+   "k": "Podružnica Termoelektrana Tuzla raspisala je oglas za prijem sedam pripravnika na određeno vrijeme od godinu dana. Prijave su otvorene deset dana od objave u dnevnim novinama.",
+   "u": [
+    "Traži se sedam mladih stručnjaka bez radnog iskustva u struci.",
+    "Pet mjesta je za inženjere, po jedno za ekonomiju i pravo.",
+    "Za svaku poziciju predaje se posebna, svojeručno potpisana prijava."
+   ],
+   "b": [
+    "JP Elektroprivreda BiH, Podružnica Termoelektrana Tuzla, objavila je oglas za prijem sedam pripravnika, po jednog na svaku od sedam pozicija. Ugovori se nude na određeno vrijeme, u trajanju od jedne godine, a pripravnički staž je namijenjen osobama koje se prvi put zapošljavaju u svojoj struci.",
+    "Najviše mjesta je za inženjere. Traže se inženjer smjene mašinske ili energetske struke, inženjeri za mašinsko održavanje kotlovskih i turbinskih postrojenja, inženjer za održavanje elektroenergetskih postrojenja i opreme te inženjer za upravljanje i mjerenje, za šta se prihvataju profili automatike, telekomunikacija, tehničke informatike ili elektronike.",
+    "Pored tehničkih profila, termoelektrana prima i jednog stručnog saradnika za finansijsko-računovodstvene poslove s ekonomskim obrazovanjem te jednog saradnika za pravne i kadrovske poslove s diplomom prava.",
+    "Oglas je otvoren deset dana od objave u dnevnim novinama. Kandidati koji se prijavljuju na više pozicija moraju za svaku predati posebnu prijavu s propisanom dokumentacijom, a detaljni uslovi i opis poslova objavljeni su uz oglas."
+   ],
+   "z": "Ako ste nedavno diplomirali mašinstvo, elektrotehniku, ekonomiju ili pravo i nemate staž u struci, ovo je prilika za prvo radno iskustvo u jednoj od najvećih firmi u TK. Ne čekajte posljednji dan: rok od deset dana teče od objave u novinama, a za svaku poziciju treba posebna potpisana prijava.",
+   "s": [
+    [
+     "Tuzlanski.ba",
+     "https://tuzlanski.ba/biznis/oglasi/termoelektrana-tuzla-zaposljava-pripravnike-otvoreno-sedam-pozicija/1022977"
+    ]
+   ],
+   "slika": "power plant engineers hard hats",
+   "izbor": true
+  },
+  {
+   "id": "vlada-tk-rggf-energetska-tranzicija",
+   "cat": "tk",
+   "d": "2026-12-21",
+   "t": "Na Dan rudara Vlada TK i Rudarsko-geološki fakultet potpisali sporazum o energetskoj tranziciji",
+   "k": "Ministarstvo privrede TK i Rudarsko-geološko-građevinski fakultet Univerziteta u Tuzli potpisali su četverogodišnji okvirni sporazum o saradnji. Fokus je na energetskoj tranziciji, istraživanjima i obuci radnika.",
+   "u": [
+    "Sporazum važi četiri godine i povezuje vladu, fakultet i privredu.",
+    "Fakultetske laboratorije bit će dostupne firmama iz kantona.",
+    "Planirane su zajedničke prijave na domaće i međunarodne fondove."
+   ],
+   "b": [
+    "Na Dan rudara, 21. decembra, ministar privrede Tuzlanskog kantona Omer Ahmetović i dekan Rudarsko-geološko-građevinskog fakulteta (RGGF) Univerziteta u Tuzli Adnan Ibrahimović potpisali su okvirni sporazum o saradnji za naredne četiri godine. Potpisivanju je prisustvovao premijer TK Omer Kovčić, a događaj je upriličen uz obilježavanje 68 godina rada fakulteta.",
+    "Sporazum predviđa izradu stručnih studija i analiza za potrebe kantona, zajedničko apliciranje prema domaćim i međunarodnim fondovima, otvaranje fakultetskih laboratorija za privredu te obrazovanje i prekvalifikaciju radnika. Saradnja obuhvata i dekarbonizaciju industrije, geološka istraživanja, građevinarstvo i zaštitu okoline. Iznosi finansiranja nisu navedeni.",
+    "Prema navodima vlade, sporazum je dio koncepta nazvanog Trougao znanja, kojim se u mandatu 2026–2030. želi čvršće povezati institucije, univerzitet i privredu. Kovčić je istakao da kanton čekaju zahtjevni projekti energetske tranzicije i velike infrastrukture te da je znanje fakulteta pri tome neophodno, dodavši da vlast mora voditi računa o sigurnosti i dostojanstvu rudara i njihovih porodica.",
+    "Dekan Ibrahimović je poručio da fakultet može direktno podržati vladine projekte. Na svečanosti su predstavljeni projekti fakulteta i novi broj časopisa Glasnik, a nagrade su uručene predstavnicima privrede i najboljim studentima."
+   ],
+   "z": "Tuzlanski kanton dugo živi od uglja i termoenergetike, pa je prelazak na čistije izvore pitanje hiljada radnih mjesta. Ako vodite firmu, pratite pozive za saradnju s fakultetom i korištenje laboratorija, a radnici u rudnicima i energetici mogu očekivati programe prekvalifikacije.",
+   "s": [
+    [
+     "Tuzlanski.ba",
+     "https://tuzlanski.ba/vijesti/bih/na-dan-rudara-vlada-tk-i-rggf-potpisali-sporazum-o-energetskoj-tranziciji/1023003"
+    ]
+   ],
+   "slika": "coal miners helmets tunnel"
+  },
+  {
+   "id": "poplave-mostar-hercegovina-narandzasto",
+   "cat": "bih",
+   "d": "2026-12-21",
+   "t": "Obilna kiša poplavila dijelove Mostara, zatvoren ulaz u grad kod Zalika",
+   "k": "Zbog obilnih padavina u Hercegovini pod vodom su ulice i dijelovi cesta u Mostaru, a policija je zatvorila skretanje s magistrale M-17 prema gradu kod poplavljenog podvožnjaka. Smirivanje vremena očekuje se u utorak poslijepodne.",
+   "u": [
+    "FHMZ je za jug i jugozapad BiH izdao narandžasto upozorenje.",
+    "Lokalno je moguće i do 120 litara kiše po kvadratnom metru.",
+    "Agencija za vode upozorava na bujice u srednjem toku Neretve."
+   ],
+   "b": [
+    "Kiša koja je u ponedjeljak od jutra padala u Hercegovini poplavila je pojedine ulice i ceste u Mostaru, a saobraćaj je bio otežan, posebno na sjevernom ulazu u grad, gdje su se stvarale kolone vozila. Kako javlja Oslobođenje, policija je zatvorila skretanje s magistralne ceste M-17 prema Mostaru kod podvožnjaka u Zaliku, koji je ponovo potopljen.",
+    "Federalni hidrometeorološki zavod izdao je narandžasto upozorenje zbog obilnih padavina i jakih udara vjetra. Prognoza je predviđala između 40 i 90 litara kiše po kvadratnom metru u Hercegovini, lokalno na sjeveru Hercegovine i do 120 litara, uz olujni vjetar brzine od 50 do 80 kilometara na sat na jugu, jugozapadu i dijelovima centralne Bosne.",
+    "Agencija za vodno područje Jadranskog mora upozorila je na moguće vanredne hidrološke prilike od 20. do 22. decembra, uz nagle poraste manjih vodotoka u srednjem slivu Neretve i moguća lokalna izlijevanja. Prema navodima federalne civilne zaštite, voda je prijetila i objektima u Komoranima kod Livna.",
+    "BIHAMK je vozače upozorio na mokre i klizave kolovoze, nakupine vode, odrone i polomljene grane. Prema prognozi, vrijeme bi se trebalo smiriti u utorak, kada padavine poslijepodne uglavnom prestaju."
+   ],
+   "z": "Ako ovih dana putujete prema Hercegovini ili moru, prije polaska provjerite stanje na cestama kod BIHAMK-a i računajte na zastoje oko Mostara. Ne ulazite vozilom u poplavljene dionice i podvožnjake kada ne možete procijeniti dubinu vode.",
+   "s": [
+    [
+     "Klix.ba",
+     "https://www.klix.ba/vijesti/bih/kisa-ne-prestaje-padati-u-hercegovini-ulice-mostara-potpuno-poplavljene-saobracaj-otezan/261221167"
+    ],
+    [
+     "Oslobođenje",
+     "https://www.oslobodjenje.ba/vijesti/bih/policija-zatvorila-ulaz-u-mostar-zbog-poplavljenog-podvoznjaka/"
+    ],
+    [
+     "N1 BiH",
+     "https://n1info.ba/vijesti/fotovideo-obilna-kisa-potopila-dijelove-mostara-na-snazi-upozorenje-na-bujicne-poplave"
+    ]
+   ],
+   "slika": "flooded city street rain cars",
+   "izbor": true
+  },
+  {
+   "id": "prosjecna-plata-bih-oktobar-2026",
+   "cat": "bih",
+   "d": "2026-12-18",
+   "t": "Prosječna neto plata u BiH u oktobru 1.743 KM, realno 1,9 posto veća nego lani",
+   "k": "Agencija za statistiku BiH objavila je da je prosječna neto plata u oktobru iznosila 1.743 KM. Nominalno je za godinu porasla 8,6 posto, ali je realni rast, nakon uračunate inflacije, znatno manji.",
+   "u": [
+    "Najbolje plaćeni su zdravstvo i informatika, s oko 2.290 KM.",
+    "Najmanje se zarađuje u ugostiteljstvu, građevinarstvu i trgovini.",
+    "U odnosu na septembar plata je realno blago pala."
+   ],
+   "b": [
+    "Prema podacima Agencije za statistiku Bosne i Hercegovine, prosječna neto plata u oktobru 2026. iznosila je 1.743 KM. U odnosu na septembar to je nominalno povećanje od 0,6 posto, ali je realno, kada se uzme u obzir rast cijena, plata manja za 0,3 posto.",
+    "Na godišnjem nivou slika je povoljnija: u oktobru prošle godine prosjek je bio 1.605 KM, što znači nominalni rast od 8,6 posto i realni od 1,9 posto. Najveći godišnji rast zabilježen je u obrazovanju, javnoj upravi i odbrani te zdravstvu, dok je informatički sektor imao najmanji nominalni rast, koji je realno prešao u pad.",
+    "Zdravstvo i socijalna zaštita s prosjekom od 2.287 KM tijesno su prestigli informacije i komunikacije, gdje je prosjek 2.286 KM. Na dnu su ugostiteljstvo s 1.209 KM, građevinarstvo s 1.348 KM i trgovina s 1.389 KM.",
+    "Podaci se odnose na zaposlene u pravnim licima i ne obuhvataju obrtnike ni samostalne djelatnosti, pa stvarna primanja dijela radnika mogu odstupati od prosjeka."
+   ],
+   "z": "Realni rast od oko dva posto pokazuje da veći dio povećanja plata pojedu cijene, pa prosječna plata i dalje ne pokriva potrošačku korpu porodice. Podatak o prosjeku u vašoj djelatnosti može vam poslužiti kao orijentir u razgovoru s poslodavcem o plati.",
+   "s": [
+    [
+     "Klix.ba",
+     "https://www.klix.ba/biznis/ekonomija/prosjecna-plata-u-bih-1743-km-zdravstvo-neznatno-prestiglo-it-sektor/261218114"
+    ]
+   ],
+   "slika": "wallet banknotes calculator desk"
+  },
+  {
+   "id": "banovici-amfetamin-pritvor",
+   "cat": "hronika",
+   "d": "2026-12-21",
+   "t": "Banovići: dvojici osumnjičenih za prodaju amfetamina iz stana određen pritvor od mjesec dana",
+   "k": "Općinski sud u Banovićima odredio je jednomjesečni pritvor dvojici muškaraca iz Banovića, starim 34 i 23 godine, osumnjičenim za neovlaštenu prodaju droge. Prijedlog je uputilo Kantonalno tužilaštvo TK.",
+   "u": [
+    "Policija je u pretresu pronašla oko 170 grama amfetamina.",
+    "Kupci su, prema navodima policije, dolazili u stan po dogovoru.",
+    "Tužilaštvo je naredilo provođenje istrage i ispitalo osumnjičene."
+   ],
+   "b": [
+    "Općinski sud u Banovićima prihvatio je prijedlog Kantonalnog tužilaštva Tuzlanskog kantona i odredio pritvor u trajanju od mjesec dana dvojici muškaraca iz Banovića, starim 34 i 23 godine. Osumnjičeni su da su kao saučesnici počinili produženo krivično djelo neovlaštene proizvodnje i stavljanja u promet opojnih droga.",
+    "Kriminalisti Policijske uprave Banovići su 16. decembra pretresli stan i pomoćne objekte koje osumnjičeni zajedno koriste. Kako je navedeno, pronađeno je nekoliko pakovanja s ukupno oko 170 grama amfetamina i digitalna vaga s tragovima droge, nakon čega su obojica lišena slobode.",
+    "Prema navodima policije, osumnjičeni su amfetamin u više navrata prodavali kupcima koji su po prethodnom dogovoru dolazili u stan. Starijem od njih na teret se stavlja i posjedovanje manje količine droge u junu ove godine te omogućavanje drugima da je uživaju.",
+    "Policija je tužilaštvu dostavila izvještaj, a postupajući tužilac je naredio provođenje istrage i ispitao osumnjičene. Za njih vrijedi pretpostavka nevinosti dok se krivica ne utvrdi pravosnažnom presudom."
+   ],
+   "z": "Saznanja o prodaji droge u svom naselju možete anonimno prijaviti policiji na broj 122 ili putem programa Krimolovci na 1264. Roditelji koji primijete promjene u ponašanju djece mogu savjet potražiti u centrima za mentalno zdravlje u domovima zdravlja.",
+   "s": [
+    [
+     "Tuzlanski.ba",
+     "https://tuzlanski.ba/vijesti/crna-hronika/amfetamin-prodavali-u-stanu-dvojici-muskaraca-iz-banovica-odreden-pritvor-zbog-trgovine-drogom/1022978"
+    ]
+   ],
+   "slika": "courthouse building entrance"
+  },
+  {
    "id": "kpz-tuzla-hapsenja",
    "cat": "hronika",
    "d": "2026-12-21",
@@ -117,8 +257,7 @@
      "https://www.rtvslon.ba/adnan-delic-se-oglasio-o-januarskim-penzijama-povecanje-moze-kasniti-smanjenja-nece-biti/"
     ]
    ],
-   "slika": "elderly man counting money",
-   "izbor": true
+   "slika": "elderly man counting money"
   },
   {
    "id": "putevi-vjetar-magla-radovi",
@@ -392,8 +531,7 @@
      "https://www.seroundtable.com/google-maps-listings-30-days-42780.html"
     ]
    ],
-   "slika": "shop owner opening store door",
-   "izbor": true
+   "slika": "shop owner opening store door"
   },
   {
    "id": "linkedin-premium-stranice",
