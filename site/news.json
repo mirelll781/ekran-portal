@@ -3,6 +3,124 @@
  "newsletter": "",
  "clanci": [
   {
+   "id": "kpz-tuzla-hapsenja",
+   "cat": "hronika",
+   "d": "2026-12-21",
+   "t": "Akcija u KPZ-u Tuzla: uhapšena četiri uposlenika zbog sumnje na pogodovanje zatvorenicima",
+   "k": "Po nalogu Kantonalnog tužilaštva TK uhapšena su četiri uposlenika Kazneno-popravnog zavoda Tuzla, osumnjičena za zloupotrebu položaja i ovlaštenja.",
+   "u": [
+    "Među osumnjičenima su rukovodilac straže, dva stražara i medicinska sestra.",
+    "Pretresi obuhvataju lokacije u zatvoru te objekte u Tuzli i Živinicama.",
+    "Tužilaštvo zasad ne iznosi više detalja jer su radnje u toku."
+   ],
+   "b": [
+    "Sektor kriminalističke policije MUP-a Tuzlanskog kantona u ponedjeljak je, po nalogu Kantonalnog tužilaštva TK i uz naredbu Općinskog suda u Tuzli, lišio slobode četiri osobe zaposlene u Kazneno-popravnom zavodu Tuzla. Prema informacijama Tužilaštva, osumnjičeni su za zloupotrebu položaja ili ovlaštenja.",
+    "Kako je saopćeno, sumnja se da su na različite načine pogodovali pritvorenicima i osobama koje izdržavaju kaznu u ovoj ustanovi. Prema pisanju RTV Slon, riječ je o pomoćniku direktora koji je i komandant zatvorske straže, dvojici stražara i jednoj medicinskoj sestri.",
+    "Pretresi se provode na više lokacija unutar KPZ-a Tuzla, ali i u stambenim i pomoćnim objektima koje osumnjičeni koriste na području Tuzle i Živinica. Akciji je, prema Tužilaštvu, prethodila istraga koju su tužioci i kriminalistička policija vodili u proteklom periodu.",
+    "Iz Tužilaštva TK poručili su da su pretresi i dalje u toku te da u ovoj fazi ne mogu objaviti više informacija. Sve osobe smatraju se nevinim dok se njihova krivica ne utvrdi pravosnažnom presudom."
+   ],
+   "z": "Ako imate saznanja o nezakonitom pogodovanju u ustanovama ili zloupotrebi službenog položaja, prijavu možete podnijeti MUP-u TK ili Kantonalnom tužilaštvu, uključujući i anonimno putem dežurnih brojeva policije.",
+   "s": [
+    [
+     "RTV Slon",
+     "https://www.rtvslon.ba/hapsenja-u-kpz-u-tuzla-uhapseni-pomocnik-direktora/"
+    ],
+    [
+     "N1 BiH",
+     "https://n1info.ba/vijesti/tuzilastvo-tk-otkrilo-detalje-akcije-u-kpz-u-tuzla-akciji-prethodila-istraga-zbog-pogodovanja-zatvorenicima"
+    ]
+   ],
+   "slika": "prison fence barbed wire"
+  },
+  {
+   "id": "ukc-lijekovi-onkologija",
+   "cat": "tk",
+   "d": "2026-12-20",
+   "t": "UKC Tuzla: Fond nije isporučio šest lijekova, većinom za liječenje karcinoma",
+   "k": "Univerzitetski klinički centar Tuzla objavio je listu od šest lijekova koje mu Fond zdravstvenog osiguranja FBiH nije dostavio do 18. decembra.",
+   "u": [
+    "Nedostaju mitoksantron, pemetreksed, letrozol, zoledronska kiselina, ciklofosfamid i anastrozol.",
+    "Većina tih lijekova koristi se u onkološkim terapijama.",
+    "Rok nove isporuke na listi nije naveden."
+   ],
+   "b": [
+    "JZU Univerzitetski klinički centar Tuzla na svojoj zvaničnoj stranici objavio je obavještenje da Fond zdravstvenog osiguranja Federacije BiH zaključno s 18. decembrom nije dostavio šest lijekova. Riječ je o lijekovima koje bolnice dobijaju preko federalnih programa, a ne putem vlastitih nabavki.",
+    "Na listi su mitoksantron u ampulama, pemetreksed od 500 mg u ampulama, letrozol tablete od 2,5 mg, zoledronska kiselina od 4 mg u ampulama, ciklofosfamid tablete od 50 mg i anastrozol tablete od 1 mg. Većina se koristi u liječenju malignih oboljenja, uključujući karcinom dojke, dok se zoledronska kiselina često daje onkološkim pacijentima za zaštitu kostiju.",
+    "U objavi nije navedeno zašto lijekovi nisu dostavljeni niti kada se očekuje isporuka. UKC Tuzla posljednjih mjeseci više puta je objavljivao slične liste nedostajućih lijekova Fonda, o čemu je izvještavala i RTV Slon.",
+    "Fond zdravstvenog osiguranja FBiH se, prema dostupnim izvorima, o ovoj listi još nije javno oglasio."
+   ],
+   "z": "Pacijenti koji koriste neki od navedenih lijekova trebaju se na vrijeme javiti svom ljekaru u UKC-u Tuzla i pitati za nastavak terapije i moguće zamjene. Prekid onkološke terapije ne treba odlučivati samostalno.",
+   "s": [
+    [
+     "UKC Tuzla",
+     "https://www.ukctuzla.ba/ukctuzla/?p=19331&lang=bs"
+    ],
+    [
+     "RTV Slon",
+     "https://www.rtvslon.ba/ukc-tuzla-objavio-listu-sest-lijekova-koje-fond-nije-dostavio/"
+    ]
+   ],
+   "slika": "pharmacy medicine boxes shelf",
+   "izbor": true
+  },
+  {
+   "id": "struja-22-decembar-tk",
+   "cat": "tk",
+   "d": "2026-12-20",
+   "t": "Utorak bez struje: dijelovi centra Tuzle, Bašigovci u Živinicama i naselja u Kladnju",
+   "k": "Zbog planskih radova na distributivnoj mreži, u utorak 22. decembra bez električne energije će biti više ulica i naselja u Tuzli, Živinicama i Kladnju.",
+   "u": [
+    "U staroj gradskoj jezgri Tuzle struje neće biti do podne.",
+    "Najduže, do 15 sati, radovi traju u Ulici Tuzlanskog partizanskog odreda.",
+    "Desetak živiničkih naselja ostaje bez napajanja dva sata ujutro."
+   ],
+   "b": [
+    "Planska isključenja u utorak, 22. decembra, u Tuzli obuhvataju Ulicu Hadži Hasanage Pašića, Solni trg, Trg Stara tržnica i Kazandžijsku ulicu, i to od 8:30 do 12 sati. Ulica Tuzlanskog partizanskog odreda bez napajanja će biti od 8:30 do 15 sati.",
+    "Na području Živinica struje neće biti od 9 do 11 sati u naseljima Kovači, Čokići, Bašigovci Kop, Bašigovci, Podoljani, Pobrđani, Bašigovci Džamija, Bašigovci Škola, Bašigovci Novo Naselje, Bašigovci Livade i Donja Lukavica.",
+    "U Kladnju su isključenja planirana od 10 do 14:30 sati za Progres, Mesnjaču i Gojsaliće. Isključenja su najavljena zbog planiranih radova na elektrodistributivnoj mreži, a raspored je objavljen u nedjelju navečer.",
+    "Prema istoj najavi, radovi su i u ponedjeljak zahvatili dijelove Tuzle, Srebrenika i Kladnja."
+   ],
+   "z": "Ako ste na spisku, napunite mobitele i isključite osjetljive uređaje prije početka radova. Ugostitelji i trgovine u staroj jezgri Tuzle trebaju računati na prekid u prijepodnevnim satima, a radovi se mogu završiti i ranije od najavljenog.",
+   "s": [
+    [
+     "TuzlaInfo",
+     "https://tuzlainfo.ba/index.php/novosti/item/325110-planska-iskljucenja-bez-elektricne-energije-u-ponedjeljak-i-utorak-vise-naselja-i-ulica-u-tk/"
+    ]
+   ],
+   "slika": "electricity pylon power lines winter"
+  },
+  {
+   "id": "penzije-fbih-privremeno-finansiranje",
+   "cat": "bih",
+   "d": "2026-12-20",
+   "t": "Penzije u FBiH: bez smanjenja, ali januarsko povećanje može kasniti zbog budžeta",
+   "k": "Bivši federalni ministar rada Adnan Delić tvrdi da privremeno finansiranje ne može smanjiti penzije, ali bi usklađivanje od 1. januara moglo biti isplaćeno naknadno.",
+   "u": [
+    "Budžet FBiH za 2027. još nije usvojen, a zakonski rok je kraj decembra.",
+    "Decembarske penzije, isplaćene početkom januara, osigurane su iz ovogodišnjeg budžeta.",
+    "Eventualna razlika bi se penzionerima vratila retroaktivno od 1. januara."
+   ],
+   "b": [
+    "Federacija BiH još nema usvojen budžet za 2027. godinu, a zakonski rok ističe 31. decembra. Sindikat penzionera FBiH upozorio je prošle sedmice da bi privremeno finansiranje odgodilo januarsko usklađivanje penzija i najavio proteste, dok su se u javnosti pojavile i tvrdnje o mogućem smanjenju penzija.",
+    "Adnan Delić, delegat u Domu naroda i bivši federalni ministar rada i socijalne politike, kazao je da takve tvrdnje nemaju osnova u važećem Zakonu o penzijskom i invalidskom osiguranju. Prema njegovim riječima, privremeno finansiranje ne može biti razlog za umanjenje penzija koje se već isplaćuju.",
+    "Delić navodi da su sredstva za decembarske penzije, koje stižu početkom januara, već obezbijeđena u budžetu za 2026. Januarske penzije, koje se isplaćuju u februaru, u slučaju privremenog finansiranja ostale bi na sadašnjem nivou, a povećanje bi se nakon usvajanja budžeta obračunalo od 1. januara i razlika isplatila naknadno.",
+    "Zakon predviđa dva redovna usklađivanja godišnje, 1. januara i 1. jula. Delić očekuje da Vlada FBiH budžet dostavi na vrijeme kako bi ga oba doma usvojila do kraja januara. Procenat januarskog povećanja još nije objavljen."
+   ],
+   "z": "Penzioneri u TK ne bi trebali očekivati niži iznos penzije; u najgorem slučaju januarsko povećanje stiže kasnije, uz isplatu razlike. Zvanične informacije o isplatama pratite na stranici Federalnog zavoda PIO/MIO.",
+   "s": [
+    [
+     "Klix.ba",
+     "https://www.klix.ba/biznis/finansije/sta-privremeno-finansiranje-znaci-za-penzionere-u-fbih-iznos-ostaje-isti-ali-bi-moglo-kasniti-januarsko-povecanje/261220078"
+    ],
+    [
+     "RTV Slon",
+     "https://www.rtvslon.ba/adnan-delic-se-oglasio-o-januarskim-penzijama-povecanje-moze-kasniti-smanjenja-nece-biti/"
+    ]
+   ],
+   "slika": "elderly man counting money",
+   "izbor": true
+  },
+  {
    "id": "putevi-vjetar-magla-radovi",
    "cat": "bih",
    "d": "2026-12-21",
@@ -84,8 +202,7 @@
      "https://www.rtvslon.ba/peticija-za-zastitu-zivotinja/"
     ]
    ],
-   "slika": "dog in winter forest",
-   "izbor": true
+   "slika": "dog in winter forest"
   },
   {
    "id": "nesreca-visca-gornja",
@@ -461,8 +578,7 @@
      "https://alphasignal.ai/news/openai-s-gpt-live-1-2-adds-live-video-to-its-real-time-voice-model"
     ]
    ],
-   "slika": "woman pointing phone camera at product",
-   "izbor": true
+   "slika": "woman pointing phone camera at product"
   },
   {
    "id": "muse-interesi",
