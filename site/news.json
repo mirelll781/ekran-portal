@@ -3,6 +3,56 @@
  "newsletter": "",
  "clanci": [
   {
+   "id": "putevi-vjetar-magla-radovi",
+   "cat": "bih",
+   "d": "2026-12-21",
+   "t": "BIHAMK: vjetar i magla otežavaju vožnju, Brčko–Gunja zatvoren, radovi i kod Husina",
+   "k": "Jaki udari vjetra, magla i mokar kolovoz otežavaju saobraćaj u BiH, a na više dionica, uključujući Šički Brod–Husino, vozi se jednom trakom.",
+   "u": [
+    "Vjetar nanosi grane i druge predmete na kolovoz.",
+    "Granični prelaz Brčko–Gunja zatvoren je od 19. decembra zbog oštećenog mosta.",
+    "Zimska oprema je zakonska obaveza na putevima u BiH."
+   ],
+   "b": [
+    "Prema informacijama BIHAMK-a, jaki udari vjetra usporavaju i otežavaju saobraćaj na pojedinim putevima u Bosni i Hercegovini, a dodatnu opasnost predstavljaju polomljene grane, stabla i drugi predmeti koje vjetar nanosi na cestu. Kolovozi su mokri ili vlažni, a magla je ujutro smanjivala vidljivost na prijevojima Oštrelj i Makljen te na putevima oko Glamoča.",
+    "Zbog radova se saobraćaj jednom trakom odvija na više dionica, među kojima su Šički Brod–Husino kod Tuzle, Turbe–Nević Polje, Bihać–Ripač i Široki Brijeg–Mostar. Na autoputu A-1 između Zenice jug i Zenice sjever saobraćaj je usporen zbog sanacije potpornog zida, a na dionici Lončari–Pelagićevo putnička vozila se preusmjeravaju zbog gradnje kružnog toka.",
+    "Na graničnim prelazima putnička vozila trenutno čekaju kraće od 30 minuta, ali registracija u evropski sistem ulaska i izlaska EES može produžiti zadržavanja. Prelaz Brčko–Gunja zatvoren je od 19. decembra zbog oštećenja mosta, Šepak je zatvoren za sve teretnjake, a na Gradišci teretna roba ne prolazi. BIHAMK podsjeća da je posjedovanje zimske opreme trenutno zakonska obaveza."
+   ],
+   "z": "Ako putujete prema Tuzli preko Šičkog Broda i Husina, računajte na zastoje zbog jedne trake. Za odlazak u Hrvatsku preko Posavine planirajte drugi prelaz umjesto Brčko–Gunja i provjerite zimsku opremu prije puta.",
+   "s": [
+    [
+     "BH Reporter",
+     "https://bhreporter.ba/vjetar-i-magla-otezavaju-voznju-sirom-bih-vozacima-se-savjetuje-poseban-oprez/"
+    ]
+   ],
+   "slika": "foggy road car headlights"
+  },
+  {
+   "id": "nub-dervis-susic-80",
+   "cat": "tk",
+   "d": "2026-12-21",
+   "t": "Narodna i univerzitetska biblioteka „Derviš Sušić“ u Tuzli obilježila 80 godina rada",
+   "k": "Svečanošću u prostorijama biblioteke obilježen je jubilej ustanove koju zajednički osnivaju Grad Tuzla i Tuzlanski kanton.",
+   "u": [
+    "Biblioteka u Tuzli radi neprekidno osam decenija.",
+    "Gradonačelnik Zijad Lugavić naglasio je njenu ulogu u digitalnom dobu.",
+    "Grad Tuzla dobio je zahvalnicu za podršku radu biblioteke."
+   ],
+   "b": [
+    "JU Narodna i univerzitetska biblioteka „Derviš Sušić“ Tuzla svečano je obilježila 80 godina postojanja i rada. Prigodni program održan je u prostorijama biblioteke, a o jubileju je izvijestio Grad Tuzla.",
+    "Gradonačelnik Tuzle Zijad Lugavić u obraćanju je istakao značaj biblioteke za čuvanje pisane riječi, širenje znanja i dostupnost informacija u vremenu digitalnog društva. Pozvao je na nastavak podrške ustanovi kako bi i buduće generacije imale gdje da uče i razvijaju svoje kreativne potencijale.",
+    "Grad Tuzla je zajedno s Tuzlanskim kantonom osnivač biblioteke, a iz Grada navode da kontinuirano podržavaju njen rad i razvoj. Gradonačelniku je na svečanosti uručena zahvalnica za podršku koju Grad pruža biblioteci."
+   ],
+   "z": "Biblioteka je otvorena za sve građane, ne samo studente. Ako niste član, raspitajte se o upisu i uslugama na licu mjesta, posebno ako vam trebaju stručna literatura ili mjesto za učenje.",
+   "s": [
+    [
+     "BH Reporter",
+     "https://bhreporter.ba/svecano-obiljezeno-80-godina-postojanja-i-rada-ju-nub-dervis-susic-tuzla/"
+    ]
+   ],
+   "slika": "library bookshelves reading room"
+  },
+  {
    "id": "tuzilastvo-odstrel-pasa",
    "cat": "tk",
    "d": "2026-12-20",
