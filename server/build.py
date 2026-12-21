@@ -16,10 +16,10 @@ from email.utils import format_datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TPL = os.path.join(ROOT, "templates")
 
-CATS = [("tk", "Tuzlanski kanton"), ("bih", "BiH i region"), ("sport", "Sport"), ("mreze", "Mreže"), ("ai", "AI"),
+CATS = [("tk", "Tuzlanski kanton"), ("bih", "BiH i region"), ("hronika", "Crna hronika"), ("sport", "Sport"), ("mreze", "Mreže"), ("ai", "AI"),
         ("tehnologija", "Tehnologija"), ("alati", "Alati"), ("vodici", "Vodiči")]
 NAME = dict(CATS)
-FALLBACK_Q = {"tk": "city street europe", "bih": "european city panorama", "sport": "stadium sport crowd", "mreze": "social media phone", "ai": "artificial intelligence abstract", "tehnologija": "technology circuit",
+FALLBACK_Q = {"tk": "city street europe", "bih": "european city panorama", "sport": "stadium sport crowd", "hronika": "police car night street", "mreze": "social media phone", "ai": "artificial intelligence abstract", "tehnologija": "technology circuit",
               "alati": "workspace laptop", "vodici": "notebook checklist"}
 MON = ["januara", "februara", "marta", "aprila", "maja", "juna", "jula", "augusta", "septembra", "oktobra", "novembra", "decembra"]
 ID_RE = re.compile(r"^[a-z0-9-]{1,80}$")
@@ -92,6 +92,7 @@ def download(url, path):
 
 
 VARIANTS = 3
+NO_ORIG = {"hronika"}
 
 
 # ---------- originalne slike iz izvora vijesti (og:image) ----------
@@ -207,6 +208,8 @@ def ensure_images(arts, cache):
             meta[k] = {"variants": [m], "tried": False}
     if os.environ.get("ORIGINALNE_SLIKE", "1") != "0":
         for a in arts:
+            if a["cat"] in NO_ORIG:  # crna hronika: samo ilustrativne fotografije, nikad fotografije žrtava ili mjesta nesreće
+                continue
             entry = meta.setdefault(a["id"], {"variants": [], "tried": False})
             if entry.get("orig_tried"):
                 continue

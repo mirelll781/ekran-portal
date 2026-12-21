@@ -1,10 +1,10 @@
 /* Ekran: urednički izgled, svijetla i tamna tema */
 :root{
  --bg:#ffffff;--soft:#f3f4f6;--line:#e5e7eb;--ink:#111318;--mute:#5d6472;--acc:#e5372a;--head:#111318;
- --tk:#c2410c;--bih:#1d4ed8;--sport:#15803d;--mreze:#e5372a;--ai:#4f5bd5;--tehnologija:#0f8f7a;--alati:#4f7f0f;--vodici:#b83a7f;
+ --tk:#c2410c;--bih:#1d4ed8;--sport:#15803d;--hronika:#3f3f46;--mreze:#e5372a;--ai:#4f5bd5;--tehnologija:#0f8f7a;--alati:#4f7f0f;--vodici:#b83a7f;
  --r:14px;--hfont:"Manrope",system-ui,sans-serif
 }
-@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--soft:#181b22;--line:#262a33;--ink:#eef0f4;--mute:#a1a8b6;--tk:#fb923c;--bih:#60a5fa;--sport:#4ade80;--mreze:#ff6a5c;--ai:#8d96ff;--tehnologija:#2cc9ad;--alati:#9fd34a;--vodici:#ff8fc6}}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--soft:#181b22;--line:#262a33;--ink:#eef0f4;--mute:#a1a8b6;--tk:#fb923c;--bih:#60a5fa;--sport:#4ade80;--hronika:#d4d4d8;--mreze:#ff6a5c;--ai:#8d96ff;--tehnologija:#2cc9ad;--alati:#9fd34a;--vodici:#ff8fc6}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:130px}
@@ -38,13 +38,13 @@ h1,h2,h3{font-family:var(--hfont);line-height:1.12;margin:0;letter-spacing:-.015
 
 /* oznake */
 .tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.02em;padding:3px 9px;border-radius:6px;color:#fff;background:var(--acc)}
-.t-tk{background:var(--tk)}.t-bih{background:var(--bih)}.t-sport{background:var(--sport)}.t-mreze{background:var(--mreze)}.t-ai{background:var(--ai)}.t-tehnologija{background:var(--tehnologija)}.t-alati{background:var(--alati)}.t-vodici{background:var(--vodici)}
+.t-tk{background:var(--tk)}.t-bih{background:var(--bih)}.t-sport{background:var(--sport)}.t-hronika{background:var(--hronika)}.t-mreze{background:var(--mreze)}.t-ai{background:var(--ai)}.t-tehnologija{background:var(--tehnologija)}.t-alati{background:var(--alati)}.t-vodici{background:var(--vodici)}
 @media (prefers-color-scheme:dark){.tag{color:#0f1115}}
 
 /* rezervna slika kad nema fotografije */
 .ph{width:100%;height:100%;display:flex;align-items:flex-end;padding:16px;color:#fff;font:800 22px var(--hfont);background:linear-gradient(135deg,var(--c,#333),#111318)}
 .ph span{opacity:.85}
-.ph-tk{--c:#c2410c}.ph-bih{--c:#1d4ed8}.ph-sport{--c:#15803d}.ph-mreze{--c:#e5372a}.ph-ai{--c:#4f5bd5}.ph-tehnologija{--c:#0f8f7a}.ph-alati{--c:#4f7f0f}.ph-vodici{--c:#b83a7f}
+.ph-tk{--c:#c2410c}.ph-bih{--c:#1d4ed8}.ph-sport{--c:#15803d}.ph-hronika{--c:#3f3f46}.ph-mreze{--c:#e5372a}.ph-ai{--c:#4f5bd5}.ph-tehnologija{--c:#0f8f7a}.ph-alati{--c:#4f7f0f}.ph-vodici{--c:#b83a7f}
 
 /* glavne vijesti: karusel */
 .hero{position:relative;margin-top:24px;border-radius:var(--r);overflow:hidden;background:#111318;color:#fff}
