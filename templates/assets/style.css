@@ -187,3 +187,20 @@ figcaption a{text-decoration:underline}
 .sitem:hover{border-color:var(--acc)}
 .sitem small{color:var(--mute);font-size:13px}.sitem strong{display:block;font:700 19px/1.25 var(--hfont);margin:4px 0}
 .sitem span{font-size:15px;color:var(--mute)}
+
+/* statistika */
+.stat h2{font-size:20px;margin:28px 0 12px}
+.stat select{font:inherit;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.stk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:8px}
+.stk div{background:var(--soft);border-radius:var(--r);padding:14px 16px}
+.stk small{display:block;color:var(--mute);font-size:13px}
+.stk strong{font:800 28px/1.2 var(--hfont)}
+.sbars{display:flex;align-items:flex-end;gap:2px;height:160px;padding:8px;background:var(--soft);border-radius:var(--r)}
+.sb{flex:1;height:100%;display:flex;align-items:flex-end}
+.sb i{display:block;width:100%;min-height:2px;background:var(--acc);border-radius:3px 3px 0 0}
+.sax{display:flex;justify-content:space-between;margin-top:4px}
+.stt{width:100%;border-collapse:collapse;font-size:15px}
+.stt td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.stt td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+.stat details{margin-top:12px}.stat summary{cursor:pointer;color:var(--mute);font-size:14px}
+.stat .sbig{flex-wrap:wrap}

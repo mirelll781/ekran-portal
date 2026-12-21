@@ -5,9 +5,10 @@ Servis:   python3 server/subscribe.py serve            (sluša na 127.0.0.1:8090
 Izvoz:    python3 server/subscribe.py export > lista.csv
 Brisanje: python3 server/subscribe.py remove adresa@primjer.com
 Čitanost: python3 server/subscribe.py statistika [dana]   (brojimo samo putanju i dan, bez IP adresa i kolačića)
+          ili na sajtu: /statistika/ (lozinka je STATISTIKA_LOZINKA u /etc/ekran.env, pa: systemctl restart ekran-prijava)
 Baza:     /var/lib/ekran/prijave.db  (promijeni s DB_PATH)
 """
-import csv, json, os, re, sqlite3, sys, time
+import csv, hmac, json, os, re, sqlite3, sys, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 DB = os.environ.get("DB_PATH", "/var/lib/ekran/prijave.db")
@@ -22,6 +23,37 @@ def db():
     con.execute("CREATE TABLE IF NOT EXISTS pogledi (dan TEXT NOT NULL, putanja TEXT NOT NULL, broj INTEGER NOT NULL, PRIMARY KEY (dan, putanja))")
     con.execute("CREATE TABLE IF NOT EXISTS prijave (email TEXT PRIMARY KEY, vrijeme TEXT NOT NULL, saglasnost INTEGER NOT NULL)")
     return con
+
+
+FAILS = {}
+
+
+def load_env():
+    try:
+        for line in open("/etc/ekran.env", encoding="utf8"):
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+    except OSError:
+        pass
+
+
+def stats(days):
+    days = max(1, min(int(days), 365))
+    since = time.strftime("%Y-%m-%d", time.localtime(time.time() - (days - 1) * 86400))
+    con = db()
+    try:
+        q = lambda sql, *a: con.execute(sql, a).fetchall()
+        return {"dana": days, "od": since,
+                "dani": q("SELECT dan, SUM(broj) FROM pogledi WHERE dan >= ? GROUP BY dan ORDER BY dan", since),
+                "top": q("SELECT putanja, SUM(broj) FROM pogledi WHERE dan >= ? GROUP BY putanja ORDER BY 2 DESC LIMIT 30", since),
+                "ukupno": q("SELECT COALESCE(SUM(broj), 0) FROM pogledi WHERE dan >= ?", since)[0][0],
+                "danas": q("SELECT COALESCE(SUM(broj), 0) FROM pogledi WHERE dan = ?", time.strftime("%Y-%m-%d"))[0][0],
+                "svega": q("SELECT COALESCE(SUM(broj), 0) FROM pogledi")[0][0],
+                "prijave": q("SELECT COUNT(*) FROM prijave")[0][0]}
+    finally:
+        con.close()
 
 
 def limited(ip):
@@ -53,6 +85,23 @@ class H(BaseHTTPRequestHandler):
             data = json.loads(raw) if raw.strip().startswith("{") else dict(x.split("=", 1) for x in raw.split("&") if "=" in x)
         except Exception:
             return self.reply(400, {"greska": "Neispravan zahtjev."})
+        if "statistika" in data:  # stranica /statistika/, zaštićena lozinkom iz /etc/ekran.env
+            pw = os.environ.get("STATISTIKA_LOZINKA", "")
+            now = time.time()
+            fails = [t for t in FAILS.get(ip, []) if now - t < 3600]
+            FAILS[ip] = fails
+            if not pw:
+                return self.reply(503, {"greska": "Statistika nije uključena. Na serveru dodajte STATISTIKA_LOZINKA u /etc/ekran.env i restartujte ekran-prijava."})
+            if len(fails) >= 10:
+                return self.reply(429, {"greska": "Previše pogrešnih pokušaja. Pokušajte za sat vremena."})
+            if not hmac.compare_digest(str(data.get("lozinka", "")).encode(), pw.encode()):
+                fails.append(now)
+                time.sleep(1)
+                return self.reply(403, {"greska": "Pogrešna lozinka."})
+            try:
+                return self.reply(200, stats(data.get("dana", 30)))
+            except (TypeError, ValueError):
+                return self.reply(400, {"greska": "Neispravan zahtjev."})
         if "pogled" in data:  # brojač čitanosti stiže na isti endpoint, pa ne treba mijenjati nginx
             path = str(data.get("pogled", ""))[:120]
             now = time.time()
@@ -81,6 +130,7 @@ class H(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    load_env()
     cmd = sys.argv[1] if len(sys.argv) > 1 else "serve"
     os.makedirs(os.path.dirname(DB), exist_ok=True)
     if cmd == "serve":

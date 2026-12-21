@@ -585,6 +585,14 @@ def build(src, out, cfg, cache):
 <h2>Statistika</h2>
 <p>Brojimo samo koliko je puta neka stranica otvorena, po danima. Ne koristimo kolačiće, ne čuvamo IP adrese i ne pratimo vas između stranica ili sajtova.</p>
 </div></article>""", "/impresum/"))
+    w("statistika/index.html", page(cfg, f"Statistika · {cfg['name']}", "Čitanost portala.", """<section class="sec w stat"><h1 class="ch">Statistika čitanosti</h1>
+<form id="stf" class="sbig" autocomplete="on"><input type="text" name="username" value="ekran" autocomplete="username" class="vh" tabindex="-1" aria-hidden="true">
+<label class="vh" for="stp">Lozinka</label><input id="stp" name="password" type="password" placeholder="Lozinka" autocomplete="current-password" required>
+<label class="vh" for="std">Period</label><select id="std"><option value="1">Danas</option><option value="7" selected>7 dana</option><option value="30">30 dana</option><option value="90">90 dana</option><option value="365">Godina</option></select>
+<button type="submit">Prikaži</button></form>
+<p class="sm" id="stm" role="status"></p><div id="sto"></div>
+<p class="sm">Brojimo samo koliko je puta otvorena koja stranica, po danima. Isti čitalac koji otvori istu stranicu više puta u istoj sesiji broji se jednom. Botovi se uglavnom ne broje.</p>
+<script src="/assets/stats.js?v=""" + cfg["ver"] + """" defer></script></section>""", "/statistika/", None, '<meta name="robots" content="noindex,nofollow">'))
     w("404.html", page(cfg, f"Stranica nije pronađena · {cfg['name']}", "Stranica nije pronađena.", '<section class="sec w"><h1 class="ch">Ova stranica ne postoji</h1><p><a href="/">Nazad na naslovnu</a></p></section>', "/404"))
 
     # RSS, sitemap, robots

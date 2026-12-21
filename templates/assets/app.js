@@ -41,6 +41,7 @@ document.querySelectorAll(".hero").forEach(h => {
   try {
     if (navigator.webdriver || location.hostname === "localhost") return;
     const p = location.pathname, k = "ekran-v:" + p;
+    if (p.indexOf("/statistika") === 0) return;
     try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch (e) {}
     const body = JSON.stringify({pogled: p});
     if (!(navigator.sendBeacon && navigator.sendBeacon("/api/prijava", new Blob([body], {type: "application/json"}))))
