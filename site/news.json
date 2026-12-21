@@ -3,6 +3,189 @@
  "newsletter": "",
  "clanci": [
   {
+   "id": "google-profil-30-dana",
+   "cat": "alati",
+   "d": "2026-12-17",
+   "t": "Google: nov profil firme može čekati i do 30 dana da se redovno pojavljuje u pretrazi",
+   "k": "Google je u pomoći za Business Profile dopisao da novom ili tek verifikovanom profilu treba i do mjesec dana da se stabilno prikazuje u Pretrazi i na Mapama.",
+   "u": [
+    "Novootvorena ili tek potvrđena firma na Mapama ne mora se odmah vidjeti.",
+    "Rang zavisi od relevantnosti, udaljenosti i ugleda firme.",
+    "Podrška Googlea ne može ručno podići vašu poziciju."
+   ],
+   "b": [
+    "Google je ažurirao dokumentaciju za Google Business Profile i sada izričito navodi da novom ili nedavno verifikovanom profilu može trebati do 30 dana da se dosljedno pojavljuje u rezultatima pretrage i na Google Mapama. Promjenu je 17. decembra primijetio Search Engine Roundtable.",
+    "U istom dokumentu Google ponavlja da lokalno rangiranje uglavnom zavisi od tri stvari: koliko je firma relevantna za upit, koliko je udaljena od osobe koja traži i koliko je poznata. Kao savjete za bolji položaj navodi potpune i tačne podatke, fotografije, precizno izabrane kategorije i odgovaranje na recenzije.",
+    "Google dodaje i da timovi podrške ne mogu ručno mijenjati rang profila. Istog dana je objavljeno i pojašnjenje da uklonjeni profil ne nestaje odmah s Mapa i iz pretrage, nego može ostati vidljiv još neko vrijeme."
+   ],
+   "z": "Ako klijentu otvarate ili verifikujete profil, unaprijed mu recite da prve sedmice pozicija može skakati i da rezultate ima smisla ocjenjivati tek nakon mjesec dana. U međuvremenu popunite sve podatke, dodajte fotografije i odgovarajte na recenzije.",
+   "s": [
+    [
+     "Search Engine Roundtable",
+     "https://www.seroundtable.com/google-maps-listings-30-days-42780.html"
+    ]
+   ],
+   "slika": "shop owner opening store door",
+   "izbor": true
+  },
+  {
+   "id": "linkedin-premium-stranice",
+   "cat": "mreze",
+   "d": "2026-12-15",
+   "t": "LinkedIn uvodi pakete Plus i Pro za firmine stranice, s rubrikom o rukovodiocima",
+   "k": "Plaćene LinkedIn stranice firmi dobile su dva nova nivoa. Donose prikaz rukovodilaca na stranici, detaljniju analitiku i vlastita dugmad za poziv na akciju.",
+   "u": [
+    "Pored paketa Essentials sada postoje i skuplji Plus i Pro.",
+    "Pro omogućava vlastito dugme za akciju u objavama i pretrazi.",
+    "Firme mogu mjesečno pozvati do 2.000 pratilaca sličnih stranica."
+   ],
+   "b": [
+    "LinkedIn je proširio ponudu Premium Company Page pretplata na tri nivoa: postojeći Essentials, te nove Plus i Pro. Essentials počinje od 99,99 dolara mjesečno, dok cijene novih paketa Social Media Today nije mogao pronaći u LinkedInovom pregledu.",
+    "Plus i Pro donose rubriku Meet the Leaders, u kojoj firma ističe svoje rukovodioce i vidi kako prolaze njihove objave, uz dodatnu analitiku o tome ko komunicira sa stranicom. Pro dodaje i jače brendiranje, uključujući vlastito dugme za poziv na akciju koje se prikazuje na stranici, u objavama i u rezultatima pretrage.",
+    "Svi plaćeni nivoi mogu automatski pozivati ljude koji reaguju na sadržaj stranice. Broj mjesečnih pozivnica za pratioce sličnih stranica raste s paketom: 300 za Essentials, 1.000 za Plus i 2.000 za Pro. Prema LinkedInu, broj pretplatnika na ove stranice porastao je 125 posto u godinu dana. Izvor ne navodi ograničenja po zemljama."
+   ],
+   "z": "Za B2B firme kojima je LinkedIn glavni kanal, paket Plus ili Pro može imati smisla ako rukovodioci redovno objavljuju. Prije kupovine provjerite cijenu na svom nalogu i uporedite je s budžetom za oglase.",
+   "s": [
+    [
+     "Social Media Today",
+     "https://www.socialmediatoday.com/news/linkedin-launches-new-premium-company-page-plans/885979/"
+    ]
+   ],
+   "slika": "business team meeting glass office",
+   "izbor": true
+  },
+  {
+   "id": "muse-glimmer-15",
+   "cat": "ai",
+   "d": "2026-12-18",
+   "t": "Meta objavila Muse Glimmer 1.5, otvoreni AI model koji radi na jednom računaru",
+   "k": "Novi model od 30 milijardi parametara dostupan je besplatno pod licencom Apache 2.0 i namijenjen je programiranju i AI agentima na vlastitom računaru.",
+   "u": [
+    "Model se može preuzeti i koristiti bez slanja podataka u oblak.",
+    "Licenca dozvoljava i komercijalnu upotrebu u firmama.",
+    "Komprimovanoj verziji treba oko 22 GB memorije."
+   ],
+   "b": [
+    "Meta Superintelligence Labs je 18. decembra objavila Muse Glimmer 1.5, model s 30 milijardi parametara koji osim teksta razumije i slike i video. Težine modela su otvorene i objavljene pod licencom Apache 2.0, pa ga firme mogu koristiti i prilagođavati bez posebnih dozvola.",
+    "Meta ga predstavlja kao model za programiranje i višekoračne agentske zadatke koji radi na Macu ili PC-ju s jednom grafičkom karticom. Komprimovane verzije zauzimaju oko 22 GB, a prema Meti radi i na računaru s 32 GB RAM-a. Model se preuzima s Hugging Facea ili Metinog portala za developere i radi u poznatim alatima poput llama.cpp i vLLM.",
+    "Rezultate na testovima Meta je objavila sama, pa ih treba uzeti s rezervom. Nezavisna firma Artificial Analysis, prema pisanju TestingCataloga, dala mu je 31 bod na svom indeksu inteligencije, što je najbolji rezultat među otvorenim modelima ispod 50 milijardi parametara."
+   ],
+   "z": "Ako radite s osjetljivim podacima klijenata koje ne smijete slati u oblak, ovo je ozbiljna opcija za lokalnog AI asistenta. IT timovi ga mogu isprobati na jačem radnom računaru prije bilo kakvog ulaganja u servere.",
+   "s": [
+    [
+     "Meta AI",
+     "https://research.meta.ai/blog/muse-glimmer-1-5"
+    ],
+    [
+     "TestingCatalog",
+     "https://www.testingcatalog.com/meta-releases-muse-glimmer-1-5-for-local-coding-and-ai-agents/"
+    ]
+   ],
+   "slika": "developer coding at desk night",
+   "izbor": true
+  },
+  {
+   "id": "meta-tinejdzeri-limit",
+   "cat": "mreze",
+   "d": "2026-12-16",
+   "t": "Instagram i Facebook uvode dnevni limit od dva sata za tinejdžere u SAD-u",
+   "k": "Meta je u SAD-u počela ograničavati vrijeme koje maloljetnici provode na Instagramu i Facebooku. Uvodi podsjetnike, noćnu blokadu i hronološki feed, a slične mjere bi u 2027. mogle stići i u druge zemlje.",
+   "u": [
+    "Mladi u SAD-u dobijaju podsjetnike na pauzu svakih 15 minuta.",
+    "Do februara stiže zadani limit od dva sata dnevno.",
+    "Aplikacije će biti blokirane od ponoći do šest ujutro."
+   ],
+   "b": [
+    "Meta je 16. decembra u SAD-u pokrenula prve mjere za korisnike Instagrama i Facebooka mlađe od 18 godina. Tinejdžeri dobijaju podsjetnik na pauzu svakih 15 minuta skrolanja i dodatna upozorenja nakon 60 i 90 minuta ukupnog korištenja u danu. Roditelji, ali i sami tinejdžeri, mogu uključiti hronološki feed sa sadržajem samo od praćenih profila i prijatelja.",
+    "Do februara 2027. stižu strožija pravila: zadani limit od dva sata dnevno za obje aplikacije zajedno, uključujući više naloga, blokada od ponoći do šest ujutro i utišana obavještenja tokom školskih sati. Roditelji će dobijati obavještenje ako dijete pokuša zaobići ograničenja.",
+    "Social Media Today mjere povezuje s nagodbom od 18 milijardi dolara koju je Meta u augustu postigla s tužiocima 52 američke savezne države. Mjere za sada važe samo u SAD-u, a portal procjenjuje da će Meta slično vjerovatno uvesti i u drugim regijama tokom 2027."
+   ],
+   "z": "Brendovi kojima su publika tinejdžeri trebaju računati na manje vremena koje ta grupa provodi u aplikacijama, prvo u SAD-u, a vjerovatno kasnije i u Evropi. Ne gradite strategiju samo na kasnovečernjim objavama i nemojte zavisiti od jednog kanala.",
+   "s": [
+    [
+     "Social Media Today",
+     "https://www.socialmediatoday.com/news/meta-implements-teen-restrictions-in-the-us/886121/"
+    ]
+   ],
+   "slika": "teenager looking at phone bedroom"
+  },
+  {
+   "id": "servicenow-propust",
+   "cat": "tehnologija",
+   "d": "2026-12-18",
+   "t": "ServiceNow zakrpio kritičan propust u AI platformi koji su napadači već iskoristili",
+   "k": "Greška ocijenjena s 9,3 od 10 omogućavala je napadaču bez prijave da pokrene vlastiti kod na ServiceNow instanci. Firma kaže da je prije zakrpe zabilježila ograničene napade.",
+   "u": [
+    "Napad nije zahtijevao korisnički nalog na sistemu.",
+    "Instance u ServiceNow oblaku su već ažurirane.",
+    "Firme s vlastitom instalacijom moraju same instalirati zakrpu."
+   ],
+   "b": [
+    "ServiceNow je objavio ispravke za ranjivost CVE-2026-138442 u svojoj AI platformi, ocijenjenu sa 9,3 na skali od 10. Propust je omogućavao korisniku bez prijave da zaobiđe ograničenja izolovanog okruženja za skripte i pokrene proizvoljan kod na pogođenoj instanci, javio je The Hacker News 18. decembra.",
+    "Kompanija navodi da je prije ispravke otkrila ograničeno iskorištavanje greške i da je pogođene klijente direktno obavijestila. Nije rekla kada su napadi počeli, koliko je organizacija pogođeno niti da li su napadi uspjeli.",
+    "U istim izdanjima ispravljene su još dvije greške: problem s kontrolom pristupa koji je pod određenim uslovima dozvoljavao mijenjanje podataka bez prijave i XSS propust ocijenjen s 8,7. Ispravke postoje za izdanja Zurich, Australia i Brazil.",
+    "Za instance koje hostuje sam ServiceNow ažuriranje je već primijenjeno. Klijenti i partneri koji platformu drže na vlastitim serverima trebaju što prije instalirati odgovarajuću zakrpu ili preći na ispravljeno izdanje."
+   ],
+   "z": "Ako vaša firma ili klijent koristi ServiceNow na vlastitoj infrastrukturi, provjerite verziju još danas i instalirajte zakrpu. Pregledajte i logove u potrazi za neobičnim pokretanjem skripti iz prethodnih sedmica.",
+   "s": [
+    [
+     "The Hacker News",
+     "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
+    ]
+   ],
+   "slika": "server room technician laptop"
+  },
+  {
+   "id": "tiktok-promi",
+   "cat": "alati",
+   "d": "2026-12-15",
+   "t": "TikTok testira Promi, AI asistenta koji savjetuje oko plaćenih promocija",
+   "k": "U dijelu aplikacije za promovisanje objava pojavio se AI asistent koji odgovara na pitanja o ciljevima, budžetu i rezultatima oglasa. TikTok ga još nije zvanično najavio.",
+   "u": [
+    "Asistent je otkrio istraživač aplikacija, a ne zvanična najava.",
+    "Daje savjete prilagođene konkretnom nalogu oglašivača.",
+    "Nije poznato kada i u kojim zemljama stiže."
+   ],
+   "b": [
+    "U alatu Promote, kojim korisnici TikToka plaćaju veći doseg za svoje objave, pojavio se AI asistent nazvan Promi. Na njega je pažnju skrenuo istraživač aplikacija Jonah Manzano objavom snimaka ekrana na Threadsu, a o tome je 15. decembra pisao Social Media Today.",
+    "Prema snimcima, Promi odgovara na pitanja o tome koji cilj kampanje izabrati, koliki budžet postaviti i kako promocija napreduje, uz savjete vezane za konkretan nalog. Ponuđeni primjeri upita uključuju povećanje broja pregleda oglasa i izbor pravog cilja kampanje, a tu su i prečice do vaučera, informacija o odbijenim oglasima i statusa narudžbe.",
+    "TikTok funkciju nije zvanično predstavio, pa nije poznato da li je dostupna svima, u kojim zemljama i kada bi mogla stići u region."
+   ],
+   "z": "Za male firme koje same pokreću promocije na TikToku ovo bi moglo ubrzati prve korake. Ipak, prijedloge budžeta uvijek uporedite s vlastitim rezultatima, jer asistent platforme ima interes da potrošite više.",
+   "s": [
+    [
+     "Social Media Today",
+     "https://www.socialmediatoday.com/news/tiktok-adds-ai-powered-promotions-agent/885990/"
+    ]
+   ],
+   "slika": "small business owner phone counter"
+  },
+  {
+   "id": "youtube-tv-2026",
+   "cat": "mreze",
+   "d": "2026-12-15",
+   "t": "YouTube: na televizorima se mjesečno pogleda više od dvije milijarde sati Shortsa",
+   "k": "YouTube je objavio podatke o gledanju na televizorima u 2026. Kratki videi, podcasti i sport sve više se gledaju na velikom ekranu, a kanali sada mogu prikazati i foto-objave na TV-u.",
+   "u": [
+    "Kratki vertikalni videi sve se češće gledaju u dnevnoj sobi.",
+    "Podcasti su u oktobru na TV-u gledani preko 900 miliona sati.",
+    "Foto-objave kanala sada su vidljive i na televizorima."
+   ],
+   "b": [
+    "YouTube je 15. decembra objavio pregled gledanja na televizorima u 2026. godini. Prema podacima kompanije, gledaoci na TV-u mjesečno pogledaju više od dvije milijarde sati Shortsa, a samo u oktobru na televizorima je pogledano više od 900 miliona sati podcasta.",
+    "Pregledi sportskog sadržaja na TV-u porasli su za više od 50 posto u odnosu na prošlu godinu, a mikrodrame, kratke serijske priče, zabilježile su rast veći od 90 posto u prvoj polovini godine. YouTube navodi i da su američki podcasteri u dvije godine povećali zaradu od oglasa po satu za više od 40 posto.",
+    "Uz statistiku, YouTube je najavio da se foto-objave kanala od te sedmice mogu vidjeti i na televizorima. Podsjetio je i na ranije uvedene glasovne komentare preko daljinskog upravljača te na mogućnost da gledalac telefonom lajkuje ili čita komentare bez prekidanja videa na TV-u. Sve brojke potiču od samog YouTubea."
+   ],
+   "z": "Ako pravite video za YouTube, računajte da ga dio publike gleda na velikom ekranu: pazite na čitljiv tekst, dobar zvuk i kvalitetnu sliku. Podcast u video formatu postaje sve isplativiji kanal i za manje brendove.",
+   "s": [
+    [
+     "YouTube Blog",
+     "https://blog.youtube/news-and-events/best-youtube-on-tv-2026/"
+    ]
+   ],
+   "slika": "family watching television living room"
+  },
+  {
    "id": "vodic-chatgpt-kamera",
    "cat": "vodici",
    "d": "2026-12-21",
@@ -57,8 +240,7 @@
      "https://www.axios.com/2026/12/19/meta-muse-ai-ad-targeting-privacy"
     ]
    ],
-   "slika": "person shopping online laptop sofa",
-   "izbor": true
+   "slika": "person shopping online laptop sofa"
   },
   {
    "id": "gpt-live-12",
@@ -397,8 +579,7 @@
     "Aplikacije iz Vibe i App Buildera treba prebaciti do 31. decembra.",
     "Prebačene kopije ne zadržavaju dijeljenje ni linkove.",
     "Od 21. januara Grok može biti uključen po defaultu, osim unutar EU Data Boundary."
-   ],
-   "izbor": true
+   ]
   },
   {
    "id": "google-duga-pitanja",
@@ -470,8 +651,7 @@
     "Microsoftove aplikacije prebacite do 31. decembra.",
     "TikTokov pregled godine traje od 22. decembra do 6. januara.",
     "Provjerite AI oznake na Instagramu i osvježite LinkedIn profil."
-   ],
-   "izbor": true
+   ]
   },
   {
    "id": "tiktok-praznici",
