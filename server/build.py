@@ -16,9 +16,10 @@ from email.utils import format_datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TPL = os.path.join(ROOT, "templates")
 
-CATS = [("mreze", "Mreže"), ("ai", "AI"), ("tehnologija", "Tehnologija"), ("alati", "Alati"), ("vodici", "Vodiči")]
+CATS = [("tk", "Tuzlanski kanton"), ("bih", "BiH i region"), ("sport", "Sport"), ("mreze", "Mreže"), ("ai", "AI"),
+        ("tehnologija", "Tehnologija"), ("alati", "Alati"), ("vodici", "Vodiči")]
 NAME = dict(CATS)
-FALLBACK_Q = {"mreze": "social media phone", "ai": "artificial intelligence abstract", "tehnologija": "technology circuit",
+FALLBACK_Q = {"tk": "city street europe", "bih": "european city panorama", "sport": "stadium sport crowd", "mreze": "social media phone", "ai": "artificial intelligence abstract", "tehnologija": "technology circuit",
               "alati": "workspace laptop", "vodici": "notebook checklist"}
 MON = ["januara", "februara", "marta", "aprila", "maja", "juna", "jula", "augusta", "septembra", "oktobra", "novembra", "decembra"]
 ID_RE = re.compile(r"^[a-z0-9-]{1,80}$")
@@ -279,7 +280,8 @@ def todays(meta, today):
 
 
 # ---------- teme, sažetak, statistika ----------
-TOPICS = [("instagram", "Instagram", r"instagram|reels"), ("tiktok", "TikTok", r"tiktok"), ("facebook", "Facebook", r"facebook"),
+TOPICS = [("tuzla", "Tuzla", r"\btuzl"), ("fudbal", "Fudbal", r"fudbal|nogomet|\bfk\b"), ("kosarka", "Košarka", r"košark|\bokk\b|\bkk\b"),
+          ("instagram", "Instagram", r"instagram|reels"), ("tiktok", "TikTok", r"tiktok"), ("facebook", "Facebook", r"facebook"),
           ("whatsapp", "WhatsApp", r"whatsapp"), ("youtube", "YouTube", r"youtube"), ("threads", "Threads", r"threads"),
           ("linkedin", "LinkedIn", r"linkedin"), ("snapchat", "Snapchat", r"snapchat"), ("x-twitter", "X", r"\bx-a\b|\bna x-u\b|twitter|\bgrok"),
           ("meta", "Meta", r"(?-i:\bMet(?:a|e|i|u|om)\b)"), ("google", "Google", r"google|gemini|nano banana"), ("openai", "OpenAI i ChatGPT", r"openai|chatgpt|\bgpt"),
@@ -371,7 +373,7 @@ def page(cfg, title, desc, body, path="/", og_image=None, extra_head=""):
 {newsletter_block()}
 <footer class="ft"><div class="w">
  <a class="logo" href="/">{e(cfg['name'].lower())}<b>.</b></a>
- <p>Najvažnije promjene na mrežama, u AI-ju i tehnologiji, objašnjene za mala preduzeća, marketare i IT ljude u regionu. Vijesti pišemo svojim riječima i uvijek uz link na izvor.</p>
+ <p>Vijesti iz Tuzlanskog kantona, BiH i regiona, sport te najvažnije promjene na mrežama, u AI-ju i tehnologiji. Vijesti pišemo svojim riječima i uvijek uz link na izvor.</p>
  <p class="fl"><a href="/feed.xml">RSS</a><a href="/pretraga/">Pretraga</a><a href="/sedmica/">Sedmica</a><a href="/teme/">Teme</a><a href="/o-nama/">O nama</a><a href="/impresum/">Impresum</a><a href="/privatnost/">Privatnost</a></p>
  <p class="sm">© {dt.date.today().year} {e(cfg['name'])} · Fotografije: izvori vijesti, Pixabay i Pexels</p>
 </div></footer>
@@ -482,15 +484,15 @@ def build(src, out, cfg, cache):
   <div class="grid g2">{"".join(card(a, imgs) for a in rest[:8])}</div></section>
  <aside class="side">{popbox}<div class="box"><h2>Izbor urednika</h2><ol class="pick">{side}</ol></div>
   {f'<a class="box wk" href="/sedmica/"><small>Nedjeljni pregled</small><strong>Sedmica u 5 minuta</strong><span>{week_range(wk[0])}</span></a>' if wk else ""}
-  <div class="box"><h2>Kako radimo</h2><p>Pratimo zvanične blogove kompanija i tech redakcije. Biramo ono što mijenja nečiji posao, pišemo svojim riječima i uz svaku vijest stavljamo link na izvor.</p></div></aside>
+  <div class="box"><h2>Kako radimo</h2><p>Pratimo lokalne i regionalne redakcije, institucije, klubove i zvanične blogove kompanija. Pišemo svojim riječima i uz svaku vijest stavljamo link na izvor.</p></div></aside>
 </div>{secs}"""
-    w("index.html", page(cfg, f"{cfg['name']}: vijesti o mrežama, AI-ju i tehnologiji",
-                         "Praktične vijesti o društvenim mrežama, AI-ju i tehnologiji na našem jeziku, svaki dan.", body, "/", og(lead) if lead else None))
+    w("index.html", page(cfg, f"{cfg['name']}: vijesti iz Tuzle, BiH, sporta i tehnologije",
+                         "Vijesti iz Tuzlanskog kantona, BiH i regiona, sport, društvene mreže, AI i tehnologija, tri puta dnevno.", body, "/", og(lead) if lead else None))
 
     # kategorije
     for k, v in CATS:
         items = [a for a in arts if a["cat"] == k]
-        b = f'<section class="sec w"><div class="sh"><h1 class="ch">{e(v)}</h1><span class="sm">{len(items)} tekstova</span></div><div class="grid g3">{"".join(card(a, imgs) for a in items) or "<p>Još nema tekstova.</p>"}</div></section>'
+        b = f'<section class="sec w"><div class="sh"><h1 class="ch">{e(v)}</h1><span class="sm">{len(items)} tekst{"ova" if len(items) % 10 in (0, 5, 6, 7, 8, 9) or 11 <= len(items) % 100 <= 14 else ("a" if len(items) % 10 in (2, 3, 4) else "")}</span></div><div class="grid g3">{"".join(card(a, imgs) for a in items) or "<p>Još nema tekstova.</p>"}</div></section>'
         w(f"kategorija/{k}/index.html", page(cfg, f"{v} · {cfg['name']}", f"Najnovije vijesti iz kategorije {v}.", b, f"/kategorija/{k}/"))
 
     # članci
@@ -568,15 +570,15 @@ def build(src, out, cfg, cache):
 <p>Odjaviti se možete u svakom trenutku putem linka u mailu ili pisanjem na adresu redakcije. Nakon odjave vašu adresu brišemo.</p>
 <p>Sajt ne koristi kolačiće. Za statistiku čitanosti brojimo samo koliko je puta otvorena koja stranica, po danima, bez IP adresa i bez ikakvog praćenja. Fontovi se učitavaju s Google Fonts servisa.</p></div></article>""", "/privatnost/"))
     w("o-nama/index.html", page(cfg, f"O nama · {cfg['name']}", f"Šta je {cfg['name']}.", f"""<article class="art w"><div class="ahd"><h1>O nama</h1></div><div class="abody">
-<p>{e(cfg['name'])} svaki dan bira najvažnije promjene na društvenim mrežama, u AI alatima i tehnologiji, i objašnjava ih kratko, na našem jeziku, s fokusom na ono što znače za vaš posao.</p>
+<p>{e(cfg['name'])} tri puta dnevno donosi najvažnije vijesti iz Tuzlanskog kantona, BiH i regiona, sport te promjene na društvenim mrežama, u AI alatima i tehnologiji, kratko i na našem jeziku.</p>
 <p>Svaku vijest pišemo svojim riječima i uz nju uvijek stavljamo link na originalni izvor. Ne prepisujemo i ne prevodimo tuđe tekstove.</p></div></article>""", "/o-nama/"))
     pub, mail, city = cfg.get("izdavac"), cfg.get("kontakt"), cfg.get("grad")
     lines = "".join(f"<li><strong>{k}:</strong> {v}</li>" for k, v in [("Izdavač", e(pub) if pub else ""), ("Sjedište", e(city) if city else ""),
                      ("Kontakt", f'<a href="mailto:{e(mail)}">{e(mail)}</a>' if mail else ""), ("Web", f'<a href="{e(cfg["url"])}/">{e(cfg["url"].split("//")[-1])}</a>')] if v)
     w("impresum/index.html", page(cfg, f"Impresum · {cfg['name']}", f"Ko stoji iza portala {cfg['name']} i kako radimo.", f"""<article class="art w"><div class="ahd"><h1>Impresum i pravila uređivanja</h1></div><div class="abody">
-<h2>Impresum</h2><ul class="imp"><li><strong>Naziv:</strong> {e(cfg['name'])}, informativni portal o društvenim mrežama, AI-ju i tehnologiji</li>{lines}</ul>
+<h2>Impresum</h2><ul class="imp"><li><strong>Naziv:</strong> {e(cfg['name'])}, informativni portal: Tuzlanski kanton, BiH i region, sport, društvene mreže, AI i tehnologija</li>{lines}</ul>
 <h2>Kako nastaju vijesti</h2>
-<p>Pratimo zvanične blogove i saopćenja kompanija te provjerene tehnološke redakcije. Biramo promjene koje utiču na posao malih preduzeća, marketara i IT ljudi u regionu.</p>
+<p>Za lokalne vijesti, BiH, region i sport pratimo saopćenja institucija, klubova i saveza te lokalne i regionalne redakcije. Za mreže, AI i tehnologiju pratimo zvanične blogove kompanija i provjerene tehnološke redakcije. Vijesti dopunjavamo tri puta dnevno.</p>
 <p>Vijesti pripremamo uz pomoć AI alata. Svaki tekst je napisan našim riječima, ne prevodimo i ne prepisujemo tuđe članke, a uz svaku vijest stoji link na originalni izvor kako biste sve mogli sami provjeriti.</p>
 <h2>Ispravke</h2>
 <p>Ako primijetite grešku, javite nam{f' na <a href="mailto:{e(mail)}">{e(mail)}</a>' if mail else ""}. Ispravke objavljujemo u samom tekstu.</p>
@@ -604,7 +606,7 @@ fetch("/api/prijava",{method:"POST",headers:{"Content-Type":"application/json"},
 
     # RSS, sitemap, robots
     items = "".join(f"""<item><title>{e(a['t'])}</title><link>{cfg['url']}/vijesti/{a['id']}/</link><guid>{cfg['url']}/vijesti/{a['id']}/</guid><pubDate>{format_datetime(dt.datetime.fromisoformat(a['d'] + 'T07:00:00+01:00'))}</pubDate><description>{e(a['k'])}</description></item>""" for a in arts[:30])
-    w("feed.xml", f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{e(cfg["name"])}</title><link>{cfg["url"]}/</link><description>Vijesti o mrežama, AI-ju i tehnologiji</description><language>bs</language>{items}</channel></rss>')
+    w("feed.xml", f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{e(cfg["name"])}</title><link>{cfg["url"]}/</link><description>Vijesti iz Tuzle, BiH, sporta i tehnologije</description><language>bs</language>{items}</channel></rss>')
     urls = (["/", "/teme/", "/sedmica/", "/impresum/"] + [f"/kategorija/{k}/" for k, _ in CATS] + [f"/vijesti/{a['id']}/" for a in arts]
             + [f"/tema/{k}/" for k, _ in tlist] + [f"/sedmica/{k}/" for k in wk])
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{cfg['url']}{u}</loc></url>" for u in urls) + "</urlset>")

@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "site", "news.json")
 OUT = os.environ.get("SITE_OUT", "/var/www/ekran/public")
 ENV = "/etc/ekran.env"
-NAME = {"mreze": "Mreže", "ai": "AI", "tehnologija": "Tehnologija", "alati": "Alati", "vodici": "Vodiči"}
+NAME = {"tk": "Tuzlanski kanton", "bih": "BiH i region", "sport": "Sport", "mreze": "Mreže", "ai": "AI", "tehnologija": "Tehnologija", "alati": "Alati", "vodici": "Vodiči"}
 MON = ["januara", "februara", "marta", "aprila", "maja", "juna", "jula", "augusta", "septembra", "oktobra", "novembra", "decembra"]
 DANI = ["ponedjeljak", "utorak", "srijeda", "četvrtak", "petak", "subota", "nedjelja"]
 ROK = (9, 30)  # ako današnje vijesti ne stignu do tada, šalje se ono što ima
@@ -155,8 +155,7 @@ def pending(con):
     arts = [a for a in data.get("clanci", []) if a.get("id") and a.get("d", "") >= since and a["id"] not in sent]
     arts.sort(key=lambda a: (a["d"], a.get("izbor", False)), reverse=True)
     lead = [a for a in arts if a["cat"] != "vodici"]
-    arts = (lead + [a for a in arts if a["cat"] == "vodici"])[:MAX]
-    return data, arts
+    return data, lead + [a for a in arts if a["cat"] == "vodici"]
 
 
 def need():
@@ -188,7 +187,7 @@ def send_all(force=False):
         with Smtp() as s:
             for em in emails:
                 try:
-                    s.send_message(message(arts, intro, em))
+                    s.send_message(message(arts[:MAX], intro, em))
                     with con:
                         con.execute("INSERT OR IGNORE INTO nl_slanja VALUES (?, ?)", (today, em))
                     ok += 1
@@ -202,7 +201,7 @@ def send_all(force=False):
                 time.sleep(0.2)
     with con:
         con.executemany("INSERT OR IGNORE INTO nl_vijesti VALUES (?, ?)", [(a["id"], today) for a in arts])
-    print(f"Newsletter poslan: {ok} adresa, {bad} grešaka, {len(arts)} vijesti.")
+    print(f"Newsletter poslan: {ok} adresa, {bad} grešaka, {min(len(arts), MAX)} vijesti u mailu.")
 
 
 def setup():
@@ -250,7 +249,7 @@ def main():
         os.environ.setdefault("NEWSLETTER_TAJNA", "pregled")
         data, arts = pending(db())
         arts = arts or json.load(open(SRC, encoding="utf8"))["clanci"][:5]
-        return print(render(arts, (data.get("newsletter") or "").strip(), "primjer@example.com")[0])
+        return print(render(arts[:MAX], (data.get("newsletter") or "").strip(), "primjer@example.com")[0])
     if cmd == "test" and len(sys.argv) > 2:
         need()
         data = json.load(open(SRC, encoding="utf8"))

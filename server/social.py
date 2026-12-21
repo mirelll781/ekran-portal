@@ -21,7 +21,7 @@ import datetime as dt, html, json, os, re, sys, time, uuid, urllib.parse, urllib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.environ.get("SOCIAL_STATE", "/var/lib/ekran/objavljeno.json")
 OUT = os.environ.get("SITE_OUT", "/var/www/ekran/public")
-NAME = {"mreze": "Mreže", "ai": "AI", "tehnologija": "Tehnologija", "alati": "Alati", "vodici": "Vodiči"}
+NAME = {"tk": "Tuzlanski kanton", "bih": "BiH i region", "sport": "Sport", "mreze": "Mreže", "ai": "AI", "tehnologija": "Tehnologija", "alati": "Alati", "vodici": "Vodiči"}
 
 
 def load_env(path="/etc/ekran.env"):
@@ -102,7 +102,7 @@ def fb_text(a, url=""):
 
 def message(a, url):
     e = html.escape
-    tags = "#" + NAME.get(a["cat"], "").replace("ž", "z").replace("č", "c")
+    tags = "#" + {"tk": "Tuzla", "bih": "BiH"}.get(a["cat"], NAME.get(a["cat"], "")).replace("ž", "z").replace("č", "c").replace(" ", "")
     pts = "".join(f"\n• {e(x)}" for x in (a.get("u") or [])[:3])
     return f"<b>{e(a['t'])}</b>\n\n{e(a['k'])}\n{pts}\n\n<a href=\"{e(url)}\">Pročitajte više</a>  {tags}"
 
