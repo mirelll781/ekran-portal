@@ -93,14 +93,128 @@ def download(url, path):
 VARIANTS = 3
 
 
+# ---------- originalne slike iz izvora vijesti (og:image) ----------
+UA = "Mozilla/5.0 (compatible; EkranBot/1.0; +https://ekranvijesti.online)"
+META_RX = re.compile(r"<meta\b[^>]*>", re.I)
+ATTR_RX = re.compile(r'([a-zA-Z:_-]+)\s*=\s*("([^"]*)"|\'([^\']*)\')')
+
+
+def og_image_url(page_url):
+    """Vraća URL glavne slike stranice (og:image ili twitter:image), ili None."""
+    req = urllib.request.Request(page_url, headers={"User-Agent": UA, "Accept": "text/html,*/*;q=0.8"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        if "html" not in (r.headers.get("Content-Type") or "html"):
+            return None
+        raw = r.read(1_500_000)
+        base = r.geturl()
+    page = raw.decode("utf-8", "replace")
+    found = {}
+    for tag_ in META_RX.findall(page):
+        at = {m.group(1).lower(): html.unescape(m.group(3) if m.group(3) is not None else m.group(4)) for m in ATTR_RX.finditer(tag_)}
+        key = (at.get("property") or at.get("name") or "").lower()
+        if key in ("og:image:secure_url", "og:image", "og:image:url", "twitter:image", "twitter:image:src") and at.get("content"):
+            found.setdefault(key, at["content"].strip())
+    for key in ("og:image:secure_url", "og:image", "og:image:url", "twitter:image", "twitter:image:src"):
+        if found.get(key):
+            u = urllib.parse.urljoin(base, found[key])
+            if u.startswith("https://") or u.startswith("http://"):
+                return u
+    return None
+
+
+def img_info(data):
+    """(format, širina, visina) iz zaglavlja JPEG/PNG/WebP fajla, bez dodatnih biblioteka."""
+    if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
+        return "png", int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "webp", 0, 0
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(data):
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            mk = data[i + 1]
+            if mk in (0xD8, 0x01) or 0xD0 <= mk <= 0xD7:
+                i += 2
+                continue
+            ln = int.from_bytes(data[i + 2:i + 4], "big")
+            if mk in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                return "jpg", int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
+            i += 2 + ln
+        return "jpg", 0, 0
+    return None, 0, 0
+
+
+def save_original(data, cache, base):
+    """Sprema sliku kao JPEG (uz Pillow) ili u izvornom formatu JPEG/PNG. Vraća (veliki, mali) fajl ili None."""
+    fmt, wd, ht = img_info(data)
+    try:
+        from PIL import Image  # neobavezno: apt install python3-pil (pretvara WebP i pravi manju verziju)
+        import io
+        im = Image.open(io.BytesIO(data))
+        im.load()
+        if im.width < 500 or im.height < 250:
+            return None
+        im = im.convert("RGB")
+        big, small = base + ".jpg", base + "-s.jpg"
+        b = im.copy()
+        b.thumbnail((1600, 1600))
+        b.save(os.path.join(cache, big), "JPEG", quality=85, optimize=True)
+        s = im.copy()
+        s.thumbnail((800, 800))
+        s.save(os.path.join(cache, small), "JPEG", quality=80, optimize=True)
+        return big, small
+    except ImportError:
+        pass
+    except Exception:
+        return None
+    if fmt not in ("jpg", "png") or (wd and wd < 500) or (ht and ht < 250):
+        return None
+    big = f"{base}.{fmt}"
+    with open(os.path.join(cache, big), "wb") as f:
+        f.write(data)
+    return big, big
+
+
+def original_image(a, cache):
+    """Pokušava preuzeti glavnu sliku s izvora vijesti, redom kojim su izvori navedeni."""
+    for name, url in a.get("s", [])[:3]:
+        try:
+            iu = og_image_url(url)
+            if not iu:
+                continue
+            req = urllib.request.Request(iu, headers={"User-Agent": UA, "Referer": url})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = r.read(15_000_000)
+            files = save_original(data, cache, f"{a['id']}-o")
+            if files:
+                return {"file": files[0], "small": files[1], "photo_id": "o-" + a["id"], "author": name,
+                        "author_url": url, "page": url, "alt": a["t"], "src": "izvor", "orig": True}
+        except Exception as ex:
+            print(f"Nema originalne slike za {a['id']} ({url}): {ex}", file=sys.stderr)
+    return None
+
+
 def ensure_images(arts, cache):
-    """Za svaku vijest čuva do 3 različite fotografije; prikazana se mijenja svaki dan."""
+    """Za svaku vijest prvo traži originalnu sliku s izvora; ako je nema, čuva do 3 stock fotografije koje se smjenjuju."""
     os.makedirs(cache, exist_ok=True)
     meta_path = os.path.join(cache, "images.json")
     meta = json.load(open(meta_path, encoding="utf8")) if os.path.exists(meta_path) else {}
     for k, m in list(meta.items()):  # stari format (jedna slika) -> lista varijanti
         if "variants" not in m:
             meta[k] = {"variants": [m], "tried": False}
+    if os.environ.get("ORIGINALNE_SLIKE", "1") != "0":
+        for a in arts:
+            entry = meta.setdefault(a["id"], {"variants": [], "tried": False})
+            if entry.get("orig_tried"):
+                continue
+            o = original_image(a, cache)
+            if o:
+                entry["variants"] = [o]
+                entry["tried"] = True  # ne traži više stock fotografije za ovu vijest
+            entry["orig_tried"] = True
+            json.dump(meta, open(meta_path, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     used = {str(v.get("photo_id", v.get("pexels_id"))) for m in meta.values() for v in m["variants"]}
     providers = []
     if os.environ.get("PIXABAY_KEY"):
@@ -259,7 +373,7 @@ def page(cfg, title, desc, body, path="/", og_image=None, extra_head=""):
  <a class="logo" href="/">{e(cfg['name'].lower())}<b>.</b></a>
  <p>Najvažnije promjene na mrežama, u AI-ju i tehnologiji, objašnjene za mala preduzeća, marketare i IT ljude u regionu. Vijesti pišemo svojim riječima i uvijek uz link na izvor.</p>
  <p class="fl"><a href="/feed.xml">RSS</a><a href="/pretraga/">Pretraga</a><a href="/sedmica/">Sedmica</a><a href="/teme/">Teme</a><a href="/o-nama/">O nama</a><a href="/impresum/">Impresum</a><a href="/privatnost/">Privatnost</a></p>
- <p class="sm">© {dt.date.today().year} {e(cfg['name'])} · Fotografije: Pixabay i Pexels</p>
+ <p class="sm">© {dt.date.today().year} {e(cfg['name'])} · Fotografije: izvori vijesti, Pixabay i Pexels</p>
 </div></footer>
 <script src="/assets/app.js?v={cfg['ver']}" defer></script>{'<script src="/assets/search.js?v=' + cfg['ver'] + '" defer></script>' if path == "/pretraga/" else ""}
 </body>
@@ -382,7 +496,12 @@ def build(src, out, cfg, cache):
     # članci
     for a in arts:
         m = imgs.get(a["id"])
-        credit = f'<figcaption>Foto: <a href="{e(m["author_url"])}" rel="noopener">{e(m["author"])}</a> / <a href="{e(m["page"])}" rel="noopener">{e(m.get("src", "Pexels"))}</a></figcaption>' if m and m.get("author") else ""
+        if m and m.get("orig"):
+            credit = f'<figcaption>Foto: <a href="{e(m["page"])}" rel="noopener" target="_blank">{e(m["author"])}</a></figcaption>'
+        elif m and m.get("author"):
+            credit = f'<figcaption>Foto: <a href="{e(m["author_url"])}" rel="noopener">{e(m["author"])}</a> / <a href="{e(m["page"])}" rel="noopener">{e(m.get("src", "Pexels"))}</a></figcaption>'
+        else:
+            credit = ""
         rel = [x for x in arts if x["cat"] == a["cat"] and x is not a][:3] or [x for x in arts if x is not a][:3]
         srcs = ", ".join(f'<a href="{e(u)}" rel="noopener" target="_blank">{e(n)}</a>' for n, u in a["s"])
         url = f"{cfg['url']}/vijesti/{a['id']}/"
@@ -462,7 +581,7 @@ def build(src, out, cfg, cache):
 <h2>Ispravke</h2>
 <p>Ako primijetite grešku, javite nam{f' na <a href="mailto:{e(mail)}">{e(mail)}</a>' if mail else ""}. Ispravke objavljujemo u samom tekstu.</p>
 <h2>Fotografije</h2>
-<p>Fotografije su ilustrativne i dolaze s Pixabaya i Pexelsa, uz navedenog autora. Ne prikazuju stvarne osobe ili događaje iz vijesti.</p>
+<p>Uz vijest objavljujemo glavnu sliku s originalnog izvora (najčešće zvaničnog bloga ili saopćenja kompanije), uz naziv izvora i link na njega. Autorska prava na te slike pripadaju njihovim vlasnicima. Kada izvor nema odgovarajuću sliku, koristimo ilustrativne fotografije s Pixabaya i Pexelsa, uz navedenog autora. Ako ste vlasnik slike i želite da je uklonimo, javite nam se.</p>
 <h2>Statistika</h2>
 <p>Brojimo samo koliko je puta neka stranica otvorena, po danima. Ne koristimo kolačiće, ne čuvamo IP adrese i ne pratimo vas između stranica ili sajtova.</p>
 </div></article>""", "/impresum/"))

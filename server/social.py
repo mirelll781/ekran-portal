@@ -39,7 +39,7 @@ def photo(a):
     """Današnja fotografija vijesti, iz izgrađenog sajta (og:image), kao lokalni fajl."""
     try:
         page = open(os.path.join(OUT, "vijesti", a["id"], "index.html"), encoding="utf8").read()
-        m = re.search(r'property="og:image" content="[^"]*/img/([^"/]+\.jpg)"', page)
+        m = re.search(r'property="og:image" content="[^"]*/img/([^"/]+\.(?:jpg|png))"', page)
         path = os.path.join(OUT, "img", m.group(1)) if m else ""
         return path if path and os.path.exists(path) else None
     except OSError:
@@ -48,10 +48,12 @@ def photo(a):
 
 def multipart(url, fields, file_field, path):
     b = uuid.uuid4().hex
+    ext = ".png" if path.endswith(".png") else ".jpg"
+    ctype = "image/png" if ext == ".png" else "image/jpeg"
     body = b""
     for k, v in fields.items():
         body += f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
-    body += f'--{b}\r\nContent-Disposition: form-data; name="{file_field}"; filename="slika.jpg"\r\nContent-Type: image/jpeg\r\n\r\n'.encode()
+    body += f'--{b}\r\nContent-Disposition: form-data; name="{file_field}"; filename="slika{ext}"\r\nContent-Type: {ctype}\r\n\r\n'.encode()
     body += open(path, "rb").read() + f"\r\n--{b}--\r\n".encode()
     req = urllib.request.Request(url, data=body, headers={"Content-Type": f"multipart/form-data; boundary={b}"})
     try:
