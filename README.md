@@ -80,7 +80,17 @@ Nove vijesti se objavljuju i na Facebook stranicu (tekst i link, Facebook sam po
 
 ## Newsletter
 
-Forma na sajtu sprema adrese u `/var/lib/ekran/prijave.db` (SQLite). Slanje samih mailova nije uključeno. Za to je najlakše izvesti CSV i uvesti ga u servis za slanje (npr. Brevo, MailerLite) ili na isti VPS instalirati open-source alat Listmonk.
+Forma na sajtu sprema adrese u `/var/lib/ekran/prijave.db` (SQLite). Jutarnji pregled šalje `server/newsletter.py` preko SMTP-a (npr. Brevo):
+
+```
+sudo python3 /opt/ekran/server/newsletter.py podesi          # SMTP podaci u /etc/ekran.env
+sudo systemctl restart ekran-prijava                           # linkovi za odjavu
+sudo -u ekran python3 /opt/ekran/server/newsletter.py test vasa@adresa.com
+sudo cp /opt/ekran/server/ekran-newsletter.service /opt/ekran/server/ekran-newsletter.timer /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now ekran-newsletter.timer
+```
+
+Radnim danima od 7:30 do 9:30 (sarajevsko vrijeme) timer svakih 15 minuta provjerava jesu li današnje vijesti na sajtu i tada jednom pošalje mail s vijestima koje još nisu bile u newsletteru. Odjava je jednim klikom (link u mailu i zaglavlje List-Unsubscribe) i briše adresu iz baze.
 
 ## Format vijesti (`site/news.json`)
 

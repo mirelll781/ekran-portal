@@ -1,0 +1,9 @@
+[Unit]
+Description=Ekran - jutarnji newsletter
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ekran
+Environment=DB_PATH=/var/lib/ekran/prijave.db
+ExecStart=/usr/bin/python3 /opt/ekran/server/newsletter.py posalji

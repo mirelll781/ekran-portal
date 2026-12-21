@@ -8,7 +8,7 @@ Brisanje: python3 server/subscribe.py remove adresa@primjer.com
           ili na sajtu: /statistika/ (lozinka je STATISTIKA_LOZINKA u /etc/ekran.env, pa: systemctl restart ekran-prijava)
 Baza:     /var/lib/ekran/prijave.db  (promijeni s DB_PATH)
 """
-import csv, hmac, json, os, re, sqlite3, sys, time
+import csv, hashlib, hmac, json, os, re, sqlite3, sys, time, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 DB = os.environ.get("DB_PATH", "/var/lib/ekran/prijave.db")
@@ -56,6 +56,17 @@ def stats(days):
         con.close()
 
 
+def unsubscribe(email, tok):
+    secret = os.environ.get("NEWSLETTER_TAJNA", "")
+    email = email.strip().lower()
+    good = hmac.new(secret.encode(), email.encode(), hashlib.sha256).hexdigest()[:32] if secret else ""
+    if not (secret and email and hmac.compare_digest(tok.encode(), good.encode())):
+        return 400, {"greska": "Link za odjavu nije ispravan. Pišite nam i odjavićemo vas ručno."}
+    with db() as con:
+        con.execute("DELETE FROM prijave WHERE email = ?", (email,))
+    return 200, {"ok": True}
+
+
 def limited(ip):
     now = time.time()
     hits = [t for t in HITS.get(ip, []) if now - t < 3600]
@@ -76,8 +87,10 @@ class H(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_POST(self):
-        if self.path.rstrip("/") != "/api/prijava":
+        parts = urllib.parse.urlsplit(self.path)
+        if parts.path.rstrip("/") != "/api/prijava":
             return self.reply(404, {"greska": "Nije pronađeno."})
+        qs = dict(urllib.parse.parse_qsl(parts.query))
         ip = self.headers.get("X-Real-IP") or self.client_address[0]
         try:
             n = min(int(self.headers.get("Content-Length", 0)), 4096)
@@ -85,6 +98,9 @@ class H(BaseHTTPRequestHandler):
             data = json.loads(raw) if raw.strip().startswith("{") else dict(x.split("=", 1) for x in raw.split("&") if "=" in x)
         except Exception:
             return self.reply(400, {"greska": "Neispravan zahtjev."})
+        if "odjava" in qs or "odjava" in data:  # link za odjavu iz newslettera (i "one-click" iz Gmaila/Outlooka)
+            src = qs if "odjava" in qs else data
+            return self.reply(*unsubscribe(str(src.get("odjava", "")), str(src.get("t", ""))))
         if "statistika" in data:  # stranica /statistika/, zaštićena lozinkom iz /etc/ekran.env
             pw = os.environ.get("STATISTIKA_LOZINKA", "")
             now = time.time()

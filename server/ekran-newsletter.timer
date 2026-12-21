@@ -1,0 +1,11 @@
+[Unit]
+Description=Ekran - provjera za jutarnji newsletter (radnim danima 7:30-9:30, sarajevsko vrijeme)
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 07:30,45 Europe/Sarajevo
+OnCalendar=Mon..Fri *-*-* 08:00/15 Europe/Sarajevo
+OnCalendar=Mon..Fri *-*-* 09:00,15,30 Europe/Sarajevo
+Persistent=false
+
+[Install]
+WantedBy=timers.target

@@ -382,7 +382,7 @@ def page(cfg, title, desc, body, path="/", og_image=None, extra_head=""):
 
 def newsletter_block():
     return """<section class="jutro" id="jutro"><div class="w">
- <div><h2>Jutarnji pregled</h2><p>Najvažnije vijesti dana u vašem inboxu, za pet minuta čitanja. Svakog radnog dana u 7:30.</p></div>
+ <div><h2>Jutarnji pregled</h2><p>Najvažnije vijesti dana u vašem inboxu, za pet minuta čitanja. Svakog radnog dana ujutro.</p></div>
  <form class="nlf" action="/api/prijava" method="post">
   <label class="vh" for="nl-email">Email adresa</label>
   <input id="nl-email" name="email" type="email" required placeholder="Vaša email adresa" autocomplete="email">
@@ -593,6 +593,13 @@ def build(src, out, cfg, cache):
 <p class="sm" id="stm" role="status"></p><div id="sto"></div>
 <p class="sm">Brojimo samo koliko je puta otvorena koja stranica, po danima. Isti čitalac koji otvori istu stranicu više puta u istoj sesiji broji se jednom. Botovi se uglavnom ne broje.</p>
 <script src="/assets/stats.js?v=""" + cfg["ver"] + """" defer></script></section>""", "/statistika/", None, '<meta name="robots" content="noindex,nofollow">'))
+    w("odjava/index.html", page(cfg, f"Odjava · {cfg['name']}", "Odjava s jutarnjeg pregleda.", """<section class="sec w"><h1 class="ch">Odjava s jutarnjeg pregleda</h1>
+<p id="odm" role="status">Odjavljujem vas...</p><p><a href="/">Nazad na naslovnu</a></p>
+<script>(function(){var q=new URLSearchParams(location.search),m=document.getElementById("odm");
+if(!q.get("e")||!q.get("t")){m.textContent="Link za odjavu nije potpun.";return;}
+fetch("/api/prijava",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({odjava:q.get("e"),t:q.get("t")})})
+.then(function(r){return r.json().then(function(d){m.textContent=r.ok?"Odjavljeni ste. Vašu adresu smo obrisali i više vam nećemo slati pregled.":(d.greska||"Odjava nije uspjela.");});})
+.catch(function(){m.textContent="Server trenutno nije dostupan. Pokušajte ponovo malo kasnije.";});})();</script></section>""", "/odjava/", None, '<meta name="robots" content="noindex,nofollow">'))
     w("404.html", page(cfg, f"Stranica nije pronađena · {cfg['name']}", "Stranica nije pronađena.", '<section class="sec w"><h1 class="ch">Ova stranica ne postoji</h1><p><a href="/">Nazad na naslovnu</a></p></section>', "/404"))
 
     # RSS, sitemap, robots
