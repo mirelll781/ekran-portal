@@ -1,7 +1,285 @@
 {
- "azurirano": "2026-12-22",
+ "azurirano": "2026-12-23",
  "newsletter": "",
  "clanci": [
+  {
+   "id": "skupstina-tk-budzet-2027-sjednica",
+   "cat": "tk",
+   "d": "2026-12-23",
+   "t": "Skupština TK danas o nacrtu budžeta od 870 miliona KM i planu ZZO-a za 2027.",
+   "k": "Odgođena četvrta sjednica Skupštine Tuzlanskog kantona održava se danas u 11 sati, a na dnevnom redu je 19 tačaka, među njima nacrt kantonalnog budžeta za narednu godinu.",
+   "u": [
+    "Sjednica počinje u 11 sati u Plavoj sali BKC-a u Tuzli.",
+    "Nacrt budžeta TK iznosi skoro 870 miliona maraka.",
+    "Planom ZZO-a predviđeno je manje novca za putne troškove pacijenata."
+   ],
+   "b": [
+    "Zastupnici Skupštine Tuzlanskog kantona danas od 11 sati zasjedaju u Plavoj sali Bosanskog kulturnog centra u Tuzli. Riječ je o četvrtoj redovnoj sjednici koja je prvobitno bila zakazana za 15. decembar, ali ju je Kolegij Skupštine tada odgodio. Predloženi dnevni red ima 19 tačaka.",
+    "Najvažniji su nacrt Budžeta Tuzlanskog kantona za 2027. godinu i nacrt zakona o njegovom izvršavanju. Vlada TK je ranije utvrdila nacrt težak 869,98 miliona KM, od čega je za obrazovanje i nauku predviđeno blizu 374 miliona, za MUP oko 126,8 miliona, a za rad, socijalnu politiku i povratak oko 84 miliona KM. Kapitalni transferi i nabavka stalnih sredstava trebali bi premašiti 110 miliona KM. Budući da je riječ o nacrtu, iznos se nakon javne rasprave još može mijenjati.",
+    "Pred zastupnicima su i finansijski planovi Službe za zapošljavanje i Zavoda zdravstvenog osiguranja TK za 2027. Prema podacima koje je objavio RTV Slon, ZZO planira 100.000 KM za putne troškove i dnevnice pacijenata koji se liječe izvan kantona, što je upola manje nego u ovoj godini, te 610.000 KM za samo liječenje van TK, oko 200.000 KM manje nego 2026.",
+    "Na dnevnom redu su i izmjene zakona o dopunskim pravima branilaca, produženje važenja Prostornog plana TK, izvještaji javnih ustanova poput Aerodroma Tuzla i Centra za autizam, te informacija o zalihama krvi i dobrovoljnim davaocima."
+   ],
+   "z": "Kantonalni budžet određuje novac za škole, policiju, socijalna davanja i investicije u svih 13 lokalnih zajednica. Kao nacrt ide u javnu raspravu, pa građani i udruženja mogu slati primjedbe prije nego što bude usvojen kao prijedlog.",
+   "s": [
+    [
+     "TuzlaInfo",
+     "https://tuzlainfo.ba/index.php/novosti/item/325235-sutra-sjednica-skupstine-tk-pred-zastupnicima-nacrt-budzeta-za-2027-godinu/"
+    ],
+    [
+     "RTV TK",
+     "https://rtvtk.ba/sjednica-skupstine-tk-23-decembra/"
+    ],
+    [
+     "RTV Slon",
+     "https://www.rtvslon.ba/utvrdjen-nacrt-budzeta-tuzlanskog-kantona-za-2027-godinu/"
+    ],
+    [
+     "RTV Slon",
+     "https://www.rtvslon.ba/zzo-tk-put-na-lijecenje/"
+    ]
+   ],
+   "slika": "parliament assembly hall session",
+   "izbor": true
+  },
+  {
+   "id": "kampus-tuzla-kredit-20-miliona",
+   "cat": "tk",
+   "d": "2026-12-22",
+   "t": "Za kampus Univerziteta u Tuzli planiran novi kredit od oko 20 miliona KM",
+   "k": "Nacrt kantonalnog budžeta za 2027. predviđa dugoročno zaduženje za gradnju, opremanje i uređenje okoliša kampusa, čija se ukupna vrijednost procjenjuje na oko 300 miliona KM.",
+   "u": [
+    "Novac bi išao u izgradnju, adaptaciju i opremanje objekata.",
+    "Premijer TK kaže da je već osigurano preko 40 miliona KM.",
+    "Rektor upozorava da radovi idu sporije od očekivanog."
+   ],
+   "b": [
+    "Vlada Tuzlanskog kantona je u nacrt budžeta za narednu godinu uvrstila dugoročno kreditno zaduženje od oko 20 miliona KM za kampus Univerziteta u Tuzli, objavio je TIP.ba pozivajući se na Federalnu televiziju. Sredstva su namijenjena izgradnji, adaptaciji, opremanju i vanjskom uređenju. Kampus se opisuje kao najveća investicija u obrazovanje u kantonu, s procijenjenom ukupnom vrijednošću od oko 300 miliona KM. Kreditor nije naveden.",
+    "Premijer TK Omer Kovčić izjavio je da je za projekat već obezbijeđeno više od 40 miliona KM te da su planirane zgrade za Pravni, Filozofski i Edukacijsko-rehabilitacijski fakultet. Prema njegovim riječima, objavljen je tender za stolariju, a cilj je da četiri fakulteta usele u nove prostore tokom ovog mandata.",
+    "Rektor Amir Karić ističe da su studentima potrebni novi objekti, laboratorije i oprema jer je većina postojećih zgrada građena sredinom prošlog vijeka. On je priznao da radovi napreduju sporije nego što bi univerzitet želio. Gradonačelnik Tuzle Zijad Lugavić kampus vidi kao novu urbanu cjelinu grada po uzoru na evropske i američke univerzitetske centre.",
+    "Prema podacima univerziteta, upis na prvi ciklus studija ove godine veći je za 30 posto, a broj naučnoistraživačkih projekata za 80 posto. Uskoro se planira i nastava na engleskom jeziku kako bi se privukli strani studenti."
+   ],
+   "z": "Kredit još mora proći kroz usvajanje budžeta u Skupštini TK. Za studente i porodice to znači da se useljenje prvih fakulteta u nove zgrade očekuje u narednim godinama, ali tačan rok zavisi od tempa radova.",
+   "s": [
+    [
+     "TIP.ba",
+     "https://tip.ba/2026/12/22/gradnja-kampusa-u-tuzli-planirano-novo-kreditno-zaduzenje-od-20-miliona-km/"
+    ]
+   ],
+   "slika": "university campus construction site",
+   "izbor": true
+  },
+  {
+   "id": "struja-23-decembar-tuzla-srebrenik",
+   "cat": "tk",
+   "d": "2026-12-23",
+   "t": "Srijeda bez struje: Kosci, Tetima i Grabovica u Tuzli, četiri naselja u Srebreniku",
+   "k": "Zbog planiranih radova na mreži danas će bez električne energije biti više od 20 naselja i ulica u Tuzli i Srebreniku, najduže od 9 do 15 sati.",
+   "u": [
+    "U Tuzli isključenja traju od 9 do 15 sati.",
+    "Pogođeni su Kosci, Tetima i dijelovi Grabovice.",
+    "U Srebreniku struje neće biti u dva kraća termina."
+   ],
+   "b": [
+    "Nadležne službe najavile su za srijedu, 23. decembra, planirana isključenja električne energije u dva grada Tuzlanskog kantona, objavio je Tuzlanski.ba. Razlog su radovi na elektromreži.",
+    "U Tuzli će od 9 do 15 sati bez napajanja biti naselja Kosci, Kosci Tetima i Tetima, kao i Donja, Srednja i Gornja Grabovica, Grabovica B. polje, Grebenak i Iverine. Isključenja obuhvataju i ulice Amalije Lebeničnik, Fočanska, Gradska, Hendek, Kolovrat, Mala Solina, Mehmedalije Maka Dizdara i Veljka Lukića.",
+    "U Srebreniku će od 9 do 11 sati bez struje biti Grabovci, Kiseljak i Sječe, a od 10.30 do 13 sati Srebrenik Donji."
+   ],
+   "z": "Ako živite u navedenim naseljima, unaprijed napunite mobitele i isključite osjetljive uređaje iz utičnica. Planirani termini se mogu pomjeriti zbog vremenskih uslova, pa provjerite obavještenja elektrodistribucije.",
+   "s": [
+    [
+     "Tuzlanski.ba",
+     "https://tuzlanski.ba/vijesti/bih/poznati-termini-iskljucenja-sutra-bez-struje-vise-od-20-naselja-i-ulica-u-dva-grada-tk/1023062"
+    ]
+   ],
+   "slika": "electricity pylons power lines",
+   "izbor": true
+  },
+  {
+   "id": "poljoprivrednici-blokada-orasje-gorivo",
+   "cat": "bih",
+   "d": "2026-12-22",
+   "t": "Poljoprivrednici FBiH prijete blokadom graničnog prelaza Orašje zbog neisporučenog goriva",
+   "k": "Udruženje poljoprivrednika FBiH kaže da obećano gorivo za proljetnu sjetvu ni do zime nije stiglo, te najavljuje blokadu ako ne bude isporučeno do sredine januara.",
+   "u": [
+    "Farmeri čekaju gorivo obećano još za proljetnu sjetvu.",
+    "Rok koji su postavili je sredina januara 2027.",
+    "Udruženje stanje u poljoprivredi naziva katastrofalnim."
+   ],
+   "b": [
+    "Udruženje poljoprivrednika Federacije BiH najavilo je da će blokirati granični prelaz Orašje ako im do sredine januara 2027. ne bude isporučeno gorivo koje im je obećano za proljetnu sjetvu, prenio je TIP.ba izjavu predsjednika udruženja Nedžada Biće agenciji Fena.",
+    "Bićo navodi da su jesenja sjetva i žetva završene, da je zima stigla, a gorivo još nije isporučeno uprkos brojnim apelima nadležnima. Prema njegovim riječima, poljoprivrednici su dobili mnogo obećanja, ali konkretne pomoći nije bilo. U izjavi nije precizirano ko je gorivo obećao.",
+    "Predsjednik udruženja ocjenjuje da je poljoprivreda nakon teške godine u katastrofalnom stanju, ali je dodao da se nada da do blokade neće morati doći. Nadležne institucije se, prema dostupnim izvještajima, do sada nisu javno očitovale o ovom zahtjevu."
+   ],
+   "z": "Orašje je jedan od važnijih prelaza prema Hrvatskoj, pa bi eventualna blokada sredinom januara mogla usporiti putnički i teretni saobraćaj. Ako tada putujete prema sjeveru, pratite stanje na granicama i planirajte alternativni prelaz.",
+   "s": [
+    [
+     "TIP.ba",
+     "https://tip.ba/2026/12/22/poljoprivrednici-u-fbih-najavljuju-blokadu-gp-orasje-ako-im-obecano-gorivo-ne-bude-isporuceno/"
+    ]
+   ],
+   "slika": "tractor farm field winter"
+  },
+  {
+   "id": "derventa-borbe-pasa-optuznica",
+   "cat": "hronika",
+   "d": "2026-12-22",
+   "t": "Derventa: potvrđena optužnica protiv 15 osoba zbog organizovanja borbi pasa",
+   "k": "Osnovni sud u Derventi potvrdio je optužnicu kojom Okružno tužilaštvo Doboj 15 osoba tereti za mučenje i ubijanje životinja kroz ilegalne borbe pasa i klađenje.",
+   "u": [
+    "Optužnicu je podiglo Okružno javno tužilaštvo Doboj.",
+    "Borbe su, prema tužilaštvu, održane u oktobru prošle godine.",
+    "Jedan pas je uginuo, a više ih je povrijeđeno."
+   ],
+   "b": [
+    "Osnovni sud u Derventi potvrdio je optužnicu protiv 15 osoba koje se terete za krivično djelo mučenja i ubijanja životinja, saopćilo je Okružno javno tužilaštvo Doboj, a prenio Tuzlanski.ba.",
+    "Prema navodima tužilaštva, optuženi su 18. oktobra 2025. na području Dervente organizovali ilegalne borbe pasa pasmina pit bul, američki stafordski terijer i drugih, te se s trećim osobama kladili na pobjednika. U tim borbama jedan pas je uginuo, a nekoliko ih je zadobilo povrede.",
+    "Potvrđivanjem optužnice predmet prelazi u fazu suđenja. Optuženi se smatraju nevinim dok sud pravosnažno ne utvrdi njihovu krivicu."
+   ],
+   "z": "Mučenje životinja je krivično djelo u cijeloj BiH. Ako primijetite organizovane borbe pasa ili zlostavljanje životinja, prijavite to policiji na broj 122 ili nadležnoj veterinarskoj inspekciji.",
+   "s": [
+    [
+     "Tuzlanski.ba",
+     "https://tuzlanski.ba/vijesti/bih/u-derventi-organizovali-borbe-pasa-i-kladili-se-na-pobjednika-potvrdena-optuznica-protiv-15-osoba/1023060"
+    ]
+   ],
+   "slika": "courthouse building entrance"
+  },
+  {
+   "id": "okk-sloboda-donji-vakuf-mejdan",
+   "cat": "sport",
+   "d": "2026-12-22",
+   "t": "OKK Sloboda večeras u Mejdanu protiv Donjeg Vakufa, cilj je nastaviti pobjednički niz",
+   "k": "Košarkaši Slobode Energoinvest u srijedu u 19 sati dočekuju Donji Vakuf u domaćem prvenstvu, nakon niza uzastopnih pobjeda.",
+   "u": [
+    "Utakmica u Mejdanu počinje u 19 sati.",
+    "Trener Trbić traži punu koncentraciju bez obzira na tabelu.",
+    "Klub poziva navijače da popune tribine."
+   ],
+   "b": [
+    "OKK Sloboda Energoinvest u srijedu od 19 sati u dvorani Mejdan igra protiv Donjeg Vakufa u domaćem prvenstvu, najavio je TIP.ba. Tuzlaci u susret ulaze nakon serije vezanih pobjeda, među kojima je i nedavni preokret u Mostaru.",
+    "Trener Marko Trbić kaže da je fokus ekipe u potpunosti na Donjem Vakufu, bez obzira na njegovu poziciju na tabeli. Zadovoljan je igrom, ali smatra da tim može i mora igrati bolje te ponavlja da se ide od utakmice do utakmice.",
+    "Košarkaš Tarik Bukva upozorava da gosti dolaze samopouzdani nakon velike pobjede na gostujućem terenu. Prema njegovim riječima, Sloboda želi produžiti niz, iako još nije dostigla svoj vrhunac. Nakon ovog susreta Tuzlake čeka još jedan protivnik iz Hercegovine."
+   ],
+   "z": "Za navijače iz TK ovo je posljednja prilika da prije praznika uživo podrže Slobodu u Mejdanu. Klub poziva publiku da popuni tribine.",
+   "s": [
+    [
+     "TIP.ba",
+     "https://tip.ba/2026/12/22/sloboda-energoinvest-zeli-nastaviti-pobjednicki-niz-donji-vakuf-stize-u-mejdan/"
+    ]
+   ],
+   "slika": "basketball arena game crowd"
+  },
+  {
+   "id": "bih-danska-ulaznice-zenica",
+   "cat": "sport",
+   "d": "2026-12-22",
+   "t": "Ulaznice za baraž BiH – Danska u Zenici od 40 do 60 KM",
+   "k": "Izvršni odbor Fudbalskog saveza BiH odredio je cijene karata za martovski baraž Lige nacija, a predsjednik saveza najavio je i strožije kazne za veličanje ratnih zločina.",
+   "u": [
+    "Utakmica se igra 25. marta 2027. u Zenici.",
+    "Najskuplja je zapadna tribina, najjeftinije sjever i jug.",
+    "Savez i dalje želi Premijer ligu s deset klubova."
+   ],
+   "b": [
+    "Fudbalski savez BiH utvrdio je cijene ulaznica za utakmicu reprezentacije protiv Danske, koja se 25. marta 2027. igra u Zenici kao baraž za plasman u Ligu A Lige nacija, objavio je Tuzlanski.ba. Odluka je donesena na sjednici Izvršnog odbora u Sarajevu kojom je predsjedavao Vico Zeljković.",
+    "Karta za zapadnu tribinu koštat će 60 KM, za istočnu 50 KM, a za sjevernu i južnu po 40 KM. Datum početka prodaje i prodajna mjesta u objavi još nisu navedeni.",
+    "Zeljković je nakon sjednice najavio strožije kazne za veličanje ratnih zločina na stadionima. Rekao je i da savez ostaje pri cilju da Premijer liga ima deset klubova, a druga liga 14 ili 16, uz jedinstvenu drugu ligu za cijelu BiH s doigravanjem i većom minutažom za igrače do 21 godine. Dodao je da za tu reformu treba širu podršku u bh. fudbalu."
+   ],
+   "z": "Navijači iz TK koji planiraju put u Zenicu mogu računati s cijenama od 40 do 60 KM, a početak prodaje vrijedi pratiti na zvaničnim kanalima saveza jer se karte za velike utakmice brzo rasprodaju.",
+   "s": [
+    [
+     "Tuzlanski.ba",
+     "https://tuzlanski.ba/sport/nogomet/poznate-cijene-ulaznica-za-utakmicu-bih-i-danske-u-zenici/1023055"
+    ],
+    [
+     "Tuzlanski.ba",
+     "https://tuzlanski.ba/sport/nogomet/zeljkovic-strozije-kazne-za-velicanje-ratnih-zlocina-zelimo-prvu-ligu-sa-10-klubova/1023057"
+    ]
+   ],
+   "slika": "football stadium stands fans"
+  },
+  {
+   "id": "muse-network-agenti",
+   "cat": "ai",
+   "d": "2026-12-22",
+   "t": "Meta pokrenula Muse Network: AI agenti korisnika sami usklađuju planove",
+   "k": "Metin lični AI agent Muse sada može komunicirati s agentima osoba kojima vjerujete, npr. da uskladi kalendare ili isplanira putovanje, a funkcija stiže i na WhatsApp.",
+   "u": [
+    "Agenti povezanih korisnika međusobno dogovaraju termine i zadatke.",
+    "Meta tvrdi da agenti komuniciraju šifrovanim kanalom.",
+    "Dolazak na WhatsApp je najavljen, ali bez datuma."
+   ],
+   "b": [
+    "Meta je pokrenula Muse Network, mrežu u kojoj lični AI agent Muse može sarađivati s agentima drugih korisnika, objavili su TechCrunch i Engadget. Korisnik poziva partnera, prijatelja ili člana porodice preko bočnog menija aplikacije Muse ili tako što zamoli svog agenta da pošalje pozivnicu.",
+    "Povezani agenti mogu porediti kalendare i tražiti slobodan termin, odgovarati na pitanja, organizovati preuzimanje djece ili prilagođavati planove putovanja. Korisnici mogu dijeliti i takozvane spaces, male aplikacije poput zajedničke liste za kupovinu, planera puta ili liste želja.",
+    "Meta navodi da se komunikacija između agenata odvija šifrovanim kanalom i da svaki agent sam procjenjuje koliko podataka dijeli zavisno od odnosa korisnika, više s partnerom nego s kolegom s posla. Prije važnih koraka agent traži odobrenje korisnika. Engadget podsjeća da je Meta u oktobru isključila jednu funkciju dijeljenja chatova u Museu nakon što su istraživači otkrili propust koji je otkrivao privatne podatke.",
+    "Funkcija je dostupna u aplikaciji Muse, a Meta planira proširenje na WhatsApp bez preciziranog roka. Izvori ne navode da li je Muse Network odmah dostupan i u Evropskoj uniji."
+   ],
+   "z": "Ako koristite Muse, prije povezivanja s drugima provjerite koje podatke, poput kalendara, agent smije koristiti. Kod osjetljivih informacija oprez je opravdan jer je riječ o novoj tehnologiji koja je već imala sigurnosnih propusta.",
+   "s": [
+    [
+     "TechCrunch",
+     "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/"
+    ],
+    [
+     "Engadget",
+     "https://www.engadget.com/2353546/meta-launches-muse-network-letting-users-personal-ai-agents-work-together/"
+    ]
+   ],
+   "slika": "friends smartphones planning calendar",
+   "izbor": true
+  },
+  {
+   "id": "linkedin-linkovi-domet-buffer",
+   "cat": "mreze",
+   "d": "2026-12-21",
+   "t": "Analiza 3,1 miliona objava: LinkedIn postovi s linkom imaju 28 posto manji domet",
+   "k": "Buffer je uporedio objave s linkom i bez njega na istim profilima i zaključio da kartica s pregledom linka smanjuje prikaze i angažman, dok LinkedIn tvrdi da ne kažnjava linkove.",
+   "u": [
+    "Kartica s pregledom linka donosi 28 posto manje prikaza.",
+    "Stopa angažmana kod takvih objava je 22 posto niža.",
+    "Najbolje prolazi link stavljen u prvi komentar."
+   ],
+   "b": [
+    "Platforma za upravljanje društvenim mrežama Buffer analizirala je 3,1 milion LinkedIn objava s linkom i uporedila svaku s objavom bez linka s istog profila, prenio je Social Media Today.",
+    "Prema nalazima, objave s karticom koja prikazuje pregled linka imale su u prosjeku 28 posto manje prikaza i 22 posto nižu stopu angažmana. Bolje su prolazile objave u kojima je adresa samo upisana u tekst bez kartice, a najbolje one kod kojih je link stavljen u prvi komentar.",
+    "LinkedIn je ranije poricao da algoritam posebno kažnjava linkove. Iz kompanije objašnjavaju da takve objave slabije prolaze jer odvode ljude s platforme i ne potiču razgovor, a upravo na osnovu angažmana unutar aplikacije LinkedIn rangira sadržaj."
+   ],
+   "z": "Ako firmu ili ličnu karijeru promovišete na LinkedInu, prvo ponudite koristan sadržaj u samoj objavi, a link prema sajtu stavite u prvi komentar ili barem bez kartice s pregledom.",
+   "s": [
+    [
+     "Social Media Today",
+     "https://www.socialmediatoday.com/news/including-links-in-linkedin-posts-limits-reach/886532/"
+    ]
+   ],
+   "slika": "laptop office desk social media",
+   "izbor": true
+  },
+  {
+   "id": "snap-patent-reklame-lice",
+   "cat": "mreze",
+   "d": "2026-12-21",
+   "t": "Snap patentirao AI reklame u kojima se pojavljuje lice samog korisnika",
+   "k": "Patent opisuje sistem koji bi pravio kratke video reklame s likom korisnika, ali Snap nije najavio da li će ga primijeniti.",
+   "u": [
+    "Reklame bi trajale do deset sekundi, uz moguće duže verzije.",
+    "Funkcija se nadovezuje na postojeći My Selfie u Snapchatu.",
+    "Kompanija nije zvanično potvrdila planove za uvođenje."
+   ],
+   "b": [
+    "Snap Inc., vlasnik Snapchata, registrovao je patent za reklame koje prikazuju lice samog korisnika, objavio je Social Media Today pozivajući se na portal Patentlyze. Prijava je podnesena ranije ove godine.",
+    "Prema opisu iz patenta, sistem bi generisao video oglase do deset sekundi u kojima se pojavljuje lik osobe koja ih gleda, uz mogućnost dužih formata. Ideja se nadovezuje na Snapchatovu funkciju My Selfie, čiji uslovi korištenja već predviđaju da korisnik pristaje na upotrebu svog lica u oglasima.",
+    "Patent ne znači da će funkcija sigurno biti uvedena, a Snap nije dao zvaničnu izjavu o tome. Meta je ranije testirala slične reklame sa selfijima, ali nijedna platforma ih nije šire pokrenula."
+   ],
+   "z": "Ako koristite My Selfie ili slične AI funkcije, pročitajte uslove korištenja jer pristanak na upotrebu lica može uključivati i reklame. Postavke privatnosti u aplikaciji vrijedi povremeno provjeriti.",
+   "s": [
+    [
+     "Social Media Today",
+     "https://www.socialmediatoday.com/news/snap-inc-patents-ai-ads-featuring-users-likenesses/886522/"
+    ]
+   ],
+   "slika": "young person taking selfie phone"
+  },
   {
    "id": "dom-zdravlja-tuzla-parking-60-minuta",
    "cat": "tk",
@@ -104,8 +382,7 @@
      "https://www.rtvslon.ba/budzet-grada-tuzle-2027-2/"
     ]
    ],
-   "slika": "city council meeting hall",
-   "izbor": true
+   "slika": "city council meeting hall"
   },
   {
    "id": "porodicni-ljekar-promjena-tk",
@@ -209,8 +486,7 @@
      "https://www.rtvslon.ba/obracun-struje-fbih-nova-pravila/"
     ]
    ],
-   "slika": "electricity meter close up",
-   "izbor": true
+   "slika": "electricity meter close up"
   },
   {
    "id": "tk-akcija-droga-oruzje-tri-uhapsena",
@@ -296,8 +572,7 @@
      "https://www.vladatk.kim.ba/clanak/informacija-sa-3-redovne-sjednice-vlade-tuzlanskog-kantona-1"
     ]
    ],
-   "slika": "lake shore walking path",
-   "izbor": true
+   "slika": "lake shore walking path"
   },
   {
    "id": "fbih-skrining-rak-milion",
@@ -347,8 +622,7 @@
      "https://www.oslobodjenje.ba/vijesti/bih/od-1-januara-nova-pravila-za-racune-u-f-bi-h-poznato-sta-se-sve-mijenja/"
     ]
    ],
-   "slika": "bank card payment terminal",
-   "izbor": true
+   "slika": "bank card payment terminal"
   },
   {
    "id": "kpz-tuzla-predati-tuzilastvu",
@@ -600,8 +874,7 @@
      "https://www.anthropic.com/news"
     ]
    ],
-   "slika": "laptop screen code dark office",
-   "izbor": true
+   "slika": "laptop screen code dark office"
   },
   {
    "id": "google-core-update-decembar-januar",
