@@ -3,6 +3,194 @@
  "newsletter": "",
  "clanci": [
   {
+   "id": "tk-budzet-2027-javna-rasprava-privremeno",
+   "cat": "tk",
+   "d": "2026-12-24",
+   "t": "Budžet TK za 2027.: prijedlozi građana do 2. januara, sprema se privremeno finansiranje",
+   "k": "Javna rasprava o nacrtu kantonalnog budžeta od blizu 870 miliona KM traje do 2. januara, a Vlada TK priprema odluku o finansiranju za prva tri mjeseca 2027.",
+   "u": [
+    "Pisane primjedbe na budžet primaju se u Ministarstvu finansija TK.",
+    "Privremeno finansiranje pokrivalo bi period od januara do kraja marta.",
+    "Plate i doprinosi čine više od polovine planiranih rashoda."
+   ],
+   "b": [
+    "Nakon što je Skupština Tuzlanskog kantona 23. decembra prihvatila nacrt budžeta i zakona o izvršenju budžeta za 2027. godinu, otvorena je javna rasprava. Građani, udruženja i institucije do 2. januara 2027. mogu u pisanoj formi Ministarstvu finansija TK slati prijedloge, sugestije i mišljenja, a program rasprave i nacrti dokumenata objavljeni su na stranici Vlade TK.",
+    "Nacrt budžeta iznosi gotovo 870 miliona KM, što je oko 82 miliona manje nego ove godine. Više od pola milijarde KM predviđeno je za bruto plate, naknade zaposlenima i doprinose poslodavca, javlja RTV Slon.",
+    "Budući da budžet neće biti konačno usvojen do Nove godine, Vlada TK je na vanrednoj sjednici 24. decembra pokrenula pripremu odluke o privremenom finansiranju za period od 1. januara do 31. marta 2027. Prema tom modelu, budžetski korisnici trošili bi srazmjerno onome što su potrošili u istom periodu ove godine. Odluka u trenutku objave još nije bila usvojena.",
+    "Po završetku rasprave Ministarstvo finansija sačinit će izvještaj o pristiglim prijedlozima, koji nakon usvajanja u Vladi služi kao osnova za konačni prijedlog budžeta."
+   ],
+   "z": "Ako imate prijedlog za budžet, na primjer za ulaganja u vašu općinu, zdravstvo ili socijalna davanja, pošaljite ga pisano Ministarstvu finansija TK do 2. januara. Privremeno finansiranje znači da plate i redovne isplate iz kantonalnog budžeta početkom godine ne bi trebale kasniti.",
+   "s": [
+    [
+     "RTV Slon – Građani imaju deset dana da predlože izmjene budžeta TK",
+     "https://www.rtvslon.ba/gradjani-imaju-deset-dana-da-predloze-izmjene-budzeta-tk/"
+    ],
+    [
+     "RTV Slon – Privremeno finansiranje Tuzlanskog kantona",
+     "https://www.rtvslon.ba/privremeno-finansiranje-tuzlanskog-kantona-2027/"
+    ]
+   ],
+   "slika": "public budget meeting documents",
+   "izbor": true
+  },
+  {
+   "id": "ukc-tuzla-hrana-robne-rezerve-201000",
+   "cat": "tk",
+   "d": "2026-12-24",
+   "t": "UKC Tuzla dobija hranu za pacijente iz robnih rezervi vrijednu 201.000 KM",
+   "k": "Vlada TK odobrila je jednokratnu pomoć u 13 vrsta osnovnih namirnica jer bolnica ima problema s nabavkom hrane za pacijente.",
+   "u": [
+    "Pomoć je privremena, do okončanja javne nabavke u bolnici.",
+    "Više dijelova nabavke ove godine je poništeno.",
+    "Bolnica ima 1.333 kreveta i oko 46.000 pacijenata godišnje."
+   ],
+   "b": [
+    "Vlada Tuzlanskog kantona je na vanrednoj sjednici 24. decembra odlučila da Univerzitetskom kliničkom centru Tuzla iz kantonalnih robnih rezervi ustupi hranu u vrijednosti 201.048,99 KM. Riječ je o jednokratnoj pomoći koja obuhvata 13 vrsta osnovnih prehrambenih proizvoda za ishranu pacijenata.",
+    "Prema informacijama sa sjednice, cilj je da se ishrana bolesnika održi dok se ne završi postupak javne nabavke. Koje namirnice i u kojim količinama će biti isporučene, te koliko dugo bi zalihe trebale trajati, nije precizirano.",
+    "RTV Slon navodi da je nabavka hrane za UKC tokom godine nekoliko puta zapinjala: u maju su poništena dva lota piletine jer ponude nisu ispunjavale uslove, u junu dijelovi za ulje i mlijeko u prahu jer odabrani ponuđači nisu dostavili dokumentaciju, a u julu nabavka goveđih kobasica nakon što je izabrani ponuđač odustao. Nije potvrđeno da su upravo ti poništeni postupci direktan razlog za odluku Vlade.",
+    "UKC Tuzla ima 1.333 kreveta, godišnje liječi oko 46.000 pacijenata i ostvari više od 300.000 bolničkih dana."
+   ],
+   "z": "Za pacijente i porodice ovo znači da bi redovni obroci u bolnici trebali biti osigurani i tokom praznika. Ako primijetite probleme s ishranom tokom liječenja, možete se obratiti službi za prava pacijenata UKC-a.",
+   "s": [
+    [
+     "RTV Slon – UKC Tuzla dobija pomoć iz robnih rezervi",
+     "https://www.rtvslon.ba/ukc-tuzla-hrana-robne-rezerve/"
+    ],
+    [
+     "Radio Sarajevo",
+     "https://radiosarajevo.ba/vijesti/bosna-i-hercegovina/ukc-tuzla-bez-snabdijevanja-hranom-vlada-intervenise/666113"
+    ]
+   ],
+   "slika": "hospital meal tray food"
+  },
+  {
+   "id": "mup-tk-300-policajaca-fizicki-test-rezultati",
+   "cat": "tk",
+   "d": "2026-12-24",
+   "t": "MUP TK objavio rezultate fizičkog testa i raspored intervjua za 300 policajaca",
+   "k": "Kandidati na konkursu za 300 policajaca koji su prošli pismeni i fizički test idu na intervju, a liste su objavljene na stranici MUP-a TK.",
+   "u": [
+    "Konkurs za čin policajca otvoren je u septembru.",
+    "Na fizičko testiranje bilo je pozvano 872 kandidata.",
+    "Termini razgovora nalaze se u objavljenom PDF rasporedu."
+   ],
+   "b": [
+    "Komisija za odabir Uprave policije MUP-a Tuzlanskog kantona objavila je 24. decembra rezultate provjere fizičke spremnosti i raspored intervjua za kandidate na javnom konkursu za prijem 300 policajaca u početnom činu policajac. Konkurs je objavljen 23. septembra 2026.",
+    "Objavljene su dvije liste: jedna s kandidatima koji su uspješno položili pismeni i fizički test, a druga s onima koji fizički test nisu položili ili mu nisu pristupili. Prema natpisu uz objavu, na fizičko testiranje bilo je pozvano 872 kandidata, dok broj onih koji su prošli nije naveden u tekstu.",
+    "Kandidati koji su prošli nastavljaju postupak razgovorom pred komisijom. Tačni datumi i termini intervjua navedeni su u rasporedu objavljenom na web stranici MUP-a TK, a cijela procedura vodi se prema Zakonu o policijskim službenicima Tuzlanskog kantona."
+   ],
+   "z": "Ako ste se prijavili na konkurs, odmah provjerite liste i svoj termin intervjua na muptk.ba, kako ne biste propustili razgovor. Ponesite ličnu kartu i dođite ranije.",
+   "s": [
+    [
+     "RTV Slon – MUP TK objavio rezultate testiranja",
+     "https://www.rtvslon.ba/mup-tk-objavljeni-rezultati-testiranja-i-raspored/"
+    ]
+   ],
+   "slika": "police recruits training outdoor"
+  },
+  {
+   "id": "zima-u-tuzli-vikend-badric-djecija-nova-godina",
+   "cat": "tk",
+   "d": "2026-12-24",
+   "t": "Zima u Tuzli za vikend: Nina Badrić u subotu, Dječija Nova godina u nedjelju",
+   "k": "Drugi vikend manifestacije donosi koncerte na Trgu slobode, bazar, izložbu oldtimera i novogodišnji program za djecu.",
+   "u": [
+    "U petak u podne nastupa folklorni ansambl za Božić.",
+    "Subota donosi bazar, rukotvorine, predstavu za djecu i dva koncerta.",
+    "U nedjelju prije podne djeca dobijaju paketiće od Djeda Mraza."
+   ],
+   "b": [
+    "Manifestacija Zima u Tuzli nastavlja se drugim vikendom programa, objavio je RTV Slon. U petak, 25. decembra, od 13 sati na Trgu slobode nastupa folklorni ansambl Panonija povodom Božića, a od 20.30 je na programu veče posvećeno Halidu Bešliću i sjećanje na Nedžada Salkovića, uz Muhameda Nalića Hamu, Mirzu Hamzića i Azura Mehmedovića.",
+    "U subotu, 26. decembra, od 11 do 15 sati učenici Turističko-ugostiteljske škole Tuzla organizuju bazar, a udruženja žena iz Par Sela i Husina predstavljaju domaće proizvode i rukotvorine. Za najmlađe je u podne u Gradskom parku predstava Draft teatra. Navečer je od 19 sati izložba oldtimera na Trgu žrtava genocida u Srebrenici, od 19.30 svira grupa TNT, a u 21.30 počinje koncert Nine Badrić na Trgu slobode.",
+    "U nedjelju, 27. decembra, od 11.30 do 14 sati na Trgu slobode održava se tradicionalna Dječija Nova godina s novogodišnjim showom, dječijim horom Slavuj, Moto Mrazom iz Moto kluba Tuzla i dolaskom Djeda Mraza koji dijeli paketiće. Vikend se zatvara koncertom grupe Retro od 20.30."
+   ],
+   "z": "Ako planirate s djecom na nedjeljni program, dođite na vrijeme, jer program traje samo do 14 sati. Za večernje koncerte računajte na gužve i ograničen parking u centru, pa je bolje doći pješice ili javnim prevozom.",
+   "s": [
+    [
+     "RTV Slon – Zima u Tuzli, program drugog vikenda",
+     "https://www.rtvslon.ba/zima-u-tuzli-program-drugog-vikenda/"
+    ]
+   ],
+   "slika": "christmas market square evening lights"
+  },
+  {
+   "id": "guzve-granice-bih-praznici-bihamk",
+   "cat": "bih",
+   "d": "2026-12-24",
+   "t": "Pred praznike gužve na granicama BiH, najveći priliv dijaspore tek se očekuje",
+   "k": "BIHAMK bilježi duže čekanje na ulazu u BiH, a najveće gužve očekuju se na prelazima prema Hrvatskoj tokom produženog vikenda.",
+   "u": [
+    "Dijaspora stiže kući za Božić i Novu godinu.",
+    "Novi evropski sistem ulaska i izlaska može produžiti kontrole.",
+    "Stanje na prelazima prati se kamerama i na broju 1325."
+   ],
+   "b": [
+    "U narednim danima očekuju se veće gužve na graničnim prelazima Bosne i Hercegovine jer brojni građani koji žive i rade u inostranstvu dolaze kući za praznike. Najveći pritisak očekuje se na prelazima s Hrvatskom, preko kojih dolazi većina putnika iz zapadne Evrope.",
+    "Prema podacima BIHAMK-a, dan ranije duže čekanje na ulazu u BiH zabilježeno je na prelazima Velika Kladuša, Kostajnica, Gradina i Brod. U četvrtak ujutro u 6.30 putnička vozila su čekala kraće od pola sata, ali je saobraćaj na glavnim pravcima već rastao.",
+    "Budući da Božić ove godine pada u petak, pojačan promet se očekuje i tokom vikenda, a vrhunac dolazaka obično je u posljednjim danima decembra. Dodatna zadržavanja moguća su i zbog evropskog sistema ulaska i izlaska (EES) na granicama Schengena."
+   ],
+   "z": "Ako putujete ili čekate rodbinu iz inostranstva, prije polaska provjerite stanje na granicama na stranici BIHAMK-a ili na broju 1325 i po mogućnosti izaberite manje opterećen prelaz. Putnici koji dolaze prema TK iz pravca Hrvatske mogu razmotriti i prelaze na sjeveru kantona bliže svom odredištu, poput Orašja.",
+   "s": [
+    [
+     "RTV Slon – Gužve na granicama BiH",
+     "https://www.rtvslon.ba/guzve-na-granicama-bih-najveci-priliv-vozila-tek-se-ocekuje/"
+    ]
+   ],
+   "slika": "cars queue border crossing winter",
+   "izbor": true
+  },
+  {
+   "id": "zmajevi-abu-dabi-uae-barbarez-17-igraca",
+   "cat": "sport",
+   "d": "2026-12-24",
+   "t": "Barbarez pozvao 17 igrača za prijateljsku utakmicu protiv UAE u Abu Dhabiju",
+   "k": "Bh. reprezentacija 10. januara igra protiv Ujedinjenih Arapskih Emirata koje vodi Zlatko Dalić, a selektor daje šansu novim licima.",
+   "u": [
+    "Okupljanje je 7. januara navečer u Sarajevu.",
+    "Klubovi nisu obavezni pustiti igrače jer utakmica nije u FIFA terminu.",
+    "Sedamnaestogodišnji Matej Deket čeka debi u dresu Zmajeva."
+   ],
+   "b": [
+    "Selektor fudbalske reprezentacije BiH Sergej Barbarez objavio je spisak od 17 igrača za prijateljsku utakmicu protiv Ujedinjenih Arapskih Emirata. Susret je na programu 10. januara 2027. na stadionu Al Nahyan u Abu Dhabiju, s početkom u 15.30 po našem vremenu, a reprezentaciju domaćina vodi bivši selektor Hrvatske Zlatko Dalić.",
+    "Utakmica se igra izvan zvaničnog FIFA termina, pa klubovi nisu dužni ustupiti igrače. Zato su na spisku uglavnom fudbaleri iz domaćih i manjih evropskih liga, među njima Mladen Jurkas, Emir Karić, Nidal Čelik, Matija Glogovac, Dino Beširović, Amir Hadžiahmetović i Ajdin Hasić, a u reprezentaciju se vraća Ifet Đakovac.",
+    "Posebnu pažnju privlači sedamnaestogodišnji napadač Borca Matej Deket, uz Blaža Boškovića i Ahmeda Hadžimujovića. Prema RTV Slonu, Barbarez želi vidjeti nova lica i provjeriti igrače koji su manje igrali za reprezentaciju. Ekipa se okuplja 7. januara navečer u Sarajevu, a narednog jutra putuje u Abu Dhabi.",
+    "Ozbiljniji ispit Zmajeve čeka u martu, kada 25. i 28. igraju dvomeč baraža protiv Danske za mjesto u Ligi A Lige nacija."
+   ],
+   "z": "Utakmica je dobra prilika da navijači vide mlade igrače koji bi mogli dobiti mjesto u martovskom baražu protiv Danske. Ulaznice za meč s Danskom u Zenici koštaju od 40 do 60 KM.",
+   "s": [
+    [
+     "RTV Slon – Barbarez objavio spisak za Abu Dhabi",
+     "https://www.rtvslon.ba/barbarez-spisak-zmajeva-abu-dabi/"
+    ]
+   ],
+   "slika": "football players training stadium"
+  },
+  {
+   "id": "lukavac-macetom-pritvor-odredjen-mjesec",
+   "cat": "hronika",
+   "d": "2026-12-24",
+   "t": "Lukavac: sud odredio mjesec pritvora 44-godišnjaku osumnjičenom za napad mačetom",
+   "k": "Kantonalni sud u Tuzli prihvatio je prijedlog Tužilaštva TK i osumnjičenom za pokušaj ubistva nevjenčane supruge odredio pritvor od mjesec dana.",
+   "u": [
+    "Osumnjičeni je uhapšen 22. decembra nakon desetodnevne potrage.",
+    "Tereti se i za kršenje izrečenih zaštitnih mjera.",
+    "Napad se, prema tužilaštvu, desio 12. decembra u naselju Koksara."
+   ],
+   "b": [
+    "Kantonalni sud u Tuzli odredio je jednomjesečni pritvor 44-godišnjaku inicijala E.M., osumnjičenom za pokušaj ubistva nevjenčane supruge u Lukavcu, objavio je RTV Slon. Pritvor je zatražilo Kantonalno tužilaštvo Tuzlanskog kantona.",
+    "Prema navodima tužilaštva, osumnjičeni je 12. decembra u lukavačkom naselju Koksara mačetom napao ženu, a tereti se i za kršenje zaštitnih mjera koje su mu ranije bile izrečene.",
+    "Nakon napada za njim je bila raspisana potraga, a policija ga je lišila slobode 22. decembra u Lukavcu, deset dana poslije događaja. Postupak se nastavlja u fazi istrage."
+   ],
+   "z": "Ako vam neko prijeti ili krši izrečenu zaštitnu mjeru, odmah pozovite policiju na 122 i tražite zapisnik o prijavi. Podršku žrtvama nasilja u porodici u TK pružaju i sigurne kuće i SOS linija 1265.",
+   "s": [
+    [
+     "RTV Slon – Pokušaj ubistva u Lukavcu, određen pritvor",
+     "https://www.rtvslon.ba/pokusaj-ubistva-lukavac-odredjen-pritvor/"
+    ]
+   ],
+   "slika": "courthouse building entrance"
+  },
+  {
    "id": "konkurs-skole-tk-prijave-4-januar",
    "cat": "tk",
    "d": "2026-12-24",
@@ -26,8 +214,7 @@
      "https://www.rtvslon.ba/konkurs-za-rad-u-skolama-tk/"
     ]
    ],
-   "slika": "school classroom empty desks",
-   "izbor": true
+   "slika": "school classroom empty desks"
   },
   {
    "id": "rvi-tk-personalna-asistencija",
@@ -132,8 +319,7 @@
      "https://www.rtvslon.ba/nestasica-lijekova-u-bih-pojedini-lijekovi-nedostupni-do-2028-godine/"
     ]
    ],
-   "slika": "pharmacy shelves medicine boxes",
-   "izbor": true
+   "slika": "pharmacy shelves medicine boxes"
   },
   {
    "id": "kpz-tuzla-pritvor-odredjen-cetiri",
@@ -215,8 +401,7 @@
      "https://sodalive.ba/aktuelnosti/lukavac-grad/jp-vodovod-i-kanalizacija-lukavac-zaposljava-35-radnika-otvoreno-15-razlicitih-radnih-pozicija/"
     ]
    ],
-   "slika": "water treatment plant worker",
-   "izbor": true
+   "slika": "water treatment plant worker"
   },
   {
    "id": "mejdan-mosnik-pjesacki-most",
@@ -422,7 +607,8 @@
      "https://alphasignal.ai/news/anthropic-s-oss-scanner-patched-21-337-open-source-bugs-in-two-months"
     ]
    ],
-   "slika": "programmer laptop code screen"
+   "slika": "programmer laptop code screen",
+   "izbor": true
   },
   {
    "id": "vodic-zatvaranje-tekuceg-racuna",
