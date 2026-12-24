@@ -1,7 +1,277 @@
 {
- "azurirano": "2026-12-23",
+ "azurirano": "2026-12-24",
  "newsletter": "",
  "clanci": [
+  {
+   "id": "vodovod-lukavac-35-radnika",
+   "cat": "tk",
+   "d": "2026-12-23",
+   "t": "Vodovod i kanalizacija Lukavac traži 35 radnika na neodređeno vrijeme",
+   "k": "Javno preduzeće iz Lukavca raspisalo je oglas za 15 različitih radnih mjesta, od tehničkog direktora do vodoinstalatera i pomoćnih radnika.",
+   "u": [
+    "Svih 35 radnika bit će primljeno u stalni radni odnos.",
+    "Najviše mjesta ima za vodoinstalatere i operatere u preradi vode i pumpama.",
+    "Oglas i obrazac za prijavu nalaze se na stranici Službe za zapošljavanje TK."
+   ],
+   "b": [
+    "JP „Vodovod i kanalizacija“ d.o.o. Lukavac objavilo je javni oglas za prijem 35 radnika na neodređeno vrijeme, raspoređenih na 15 radnih pozicija, prenio je portal SodaLIVE.ba. Oglas je objavljen na stranici Službe za zapošljavanje Tuzlanskog kantona.",
+    "Najviše izvršilaca traži se za mjesto vodoinstalatera (šest), zatim za operatere procesa prerade vode i operatere pumpi (po pet) te za rukovaoce rezervoarima pitke vode (četiri). Po dva radnika primaju se za laboratorijskog tehničara, pomoćnog radnika, tehničara za mjerenje, ispitivanje i daljinski nadzor vodnih instalacija i poslovođu mašinskog održavanja.",
+    "Po jedno mjesto otvoreno je za tehničkog direktora, šefa službe vodovodnog sistema i održavanja, inženjera održavanja, poslovođu proizvodnje odnosno smjene, poslovođu mreže, rukovaoca specijalnim vozilom i poslovođu elektroodržavanja.",
+    "Uslovi za svaku poziciju, potrebna stručna sprema i spisak dokumenata navedeni su u integralnom tekstu oglasa, gdje se nalazi i obrazac za prijavu."
+   ],
+   "z": "Ako ste vodoinstalater, tehničar ili tražite stalni posao u Lukavcu, pročitajte cijeli oglas na stranici szztk.ba prije nego predate prijavu, jer je rok za prijave naveden samo tamo. Pripremite ovjerene kopije dokumenata na vrijeme.",
+   "s": [
+    [
+     "SodaLIVE.ba",
+     "https://sodalive.ba/aktuelnosti/lukavac-grad/jp-vodovod-i-kanalizacija-lukavac-zaposljava-35-radnika-otvoreno-15-razlicitih-radnih-pozicija/"
+    ]
+   ],
+   "slika": "water treatment plant worker",
+   "izbor": true
+  },
+  {
+   "id": "mejdan-mosnik-pjesacki-most",
+   "cat": "tk",
+   "d": "2026-12-23",
+   "t": "Mejdan i Mosnik mogli bi dobiti pješački most preko južne magistrale u Tuzli",
+   "k": "Gradska uprava pozitivno je ocijenila inicijativu za pješački most koji bi naselja Mejdan i Mosnik spojio s centrom Tuzle; naredne godine slijedi izrada projektne dokumentacije.",
+   "u": [
+    "Stanovnici danas magistralu prelaze bez obilježenog pješačkog prelaza.",
+    "Novac za projekat predviđen je u gradskom budžetu za 2027.",
+    "Cijena gradnje i datum početka radova još nisu poznati."
+   ],
+   "b": [
+    "Pješački most preko južne magistrale, koji bi Mejdan i Mosnik povezao sa centrom Tuzle u zoni Šaćirovog mosta, ulazi u fazu pripreme, javili su RTV Slon, Tuzlainfo i RTV TK. Inicijativu su ove godine pokrenuli Gradski odbor SDP-a Tuzla i klub vijećnika te stranke, zajedno sa Savjetom mjesne zajednice Mejdan, a gradske službe odgovorile su pozitivno.",
+    "Razlog je sigurnost: magistralni put odvaja ova naselja od škola, ambulanti, ureda, trgovina i sportskih objekata, a na tom dijelu nema obilježenog pješačkog prelaza. Stanovnici, među njima i djeca i učenici, cestu svakodnevno prelaze na rizičan način.",
+    "Prema navodima Službe za komunalne poslove, izgradnju i poslove mjesnih zajednica, u budžetu za 2027. predviđen je najveći mogući iznos za projektnu dokumentaciju, uz mogućnost povećanja kroz rebalans. Prije gradnje treba riješiti imovinsko-pravne odnose, pribaviti urbanističku i tehničku dokumentaciju i osigurati novac.",
+    "Vrijednost investicije i početak radova zasad nisu poznati. Inicijatori predlažu i da se u budućem rješenju razmotri biciklistička staza."
+   ],
+   "z": "Do izgradnje mosta prelazak magistrale kod Mejdana ostaje opasan, pa roditelji djecu trebaju uputiti na najsigurniji put do škole. Stanovnici prijedloge za projekat mogu slati preko Savjeta MZ Mejdan.",
+   "s": [
+    [
+     "RTV Slon",
+     "https://www.rtvslon.ba/tuzla-bi-mogla-dobiti-novi-pjesacki-most-koji-ce-povezati-mejdan-i-centar-grada/"
+    ],
+    [
+     "RTV TK",
+     "https://rtvtk.ba/konacno-siguran-prelaz-mejdan-i-mosnik-dobijaju-pjesacki-most-preko-magistrale/"
+    ],
+    [
+     "Tuzlainfo",
+     "https://tuzlainfo.ba/index.php/novosti/item/325169-projekat-u-pripremi-mejdan-i-mosnik-mogli-bi-dobiti-pjesacku-vezu-s-centrom/"
+    ]
+   ],
+   "slika": "pedestrian bridge over highway",
+   "izbor": true
+  },
+  {
+   "id": "kvalitet-zraka-tuzla-rasprava",
+   "cat": "tk",
+   "d": "2026-12-23",
+   "t": "Zrak u Tuzli čistiji nego ranije, stručnjaci ne znaju koliko je zasluga mjera, a koliko klime",
+   "k": "Na raspravi Centra za ekologiju i energiju rečeno je da podaci FHMZ-a pokazuju poboljšanje kvaliteta zraka u FBiH u posljednjih pet godina.",
+   "u": [
+    "Posljednja epizoda zagađenja u TK proglašena je 2022. u Živinicama.",
+    "Grad Tuzla navodi više od 1.400 provedenih mjera energetske efikasnosti.",
+    "Manje dana s temperaturnom inverzijom moglo je pomoći čišćem zraku."
+   ],
+   "b": [
+    "Centar za ekologiju i energiju iz Tuzle organizovao je raspravu pod nazivom „Čist zrak je pravo, a ne privilegija“, o zagađenju zraka, posljedicama po zdravlje i odgovornosti institucija, prenio je TIP.ba prema izvještaju Federalne televizije.",
+    "Enis Krečinić iz Federalnog hidrometeorološkog zavoda rekao je da podaci pokazuju poboljšanje u cijeloj Federaciji, ali da je teško razdvojiti učinak mjera od manjeg broja dana s temperaturnom inverzijom. Tuzlanski kanton je, za razliku od drugih kantona, imao problem sa sumpor-dioksidom, a ne samo s prašinom.",
+    "Pomoćnik kantonalnog ministra za prostorno uređenje i zaštitu okoline Goran Mišić kazao je da je zagađenje manje nego ranijih godina i da je posljednja epizoda proglašena 2022. u Živinicama. Pomoćnik gradonačelnika Tuzle Miralem Mulać naveo je da je provedeno više od 1.400 mjera, od utopljavanja zgrada i toplotnih pumpi do solarnih panela pokrenutih ove godine.",
+    "Iz Zavoda za javno zdravstvo TK upozorili su da su djeca osjetljivija na zagađen zrak. Organizatori najavljuju fokus grupu u kojoj bi se dogovorili konkretni naredni koraci. Konkretne izmjerene vrijednosti na raspravi nisu iznesene."
+   ],
+   "z": "I kad je zrak bolji, zimi pratite dnevne podatke o kvalitetu zraka, posebno ako imate malu djecu ili hronične bolesti. Ako grijete kuću, suho drvo i redovno čišćenje dimnjaka smanjuju dim u vašoj ulici.",
+   "s": [
+    [
+     "TIP.ba",
+     "https://tip.ba/2026/12/23/kvalitet-zraka-u-tuzli-bolji-rezultat-ulaganja-ili-klimatskih-promjena/"
+    ]
+   ],
+   "slika": "city skyline winter clear sky"
+  },
+  {
+   "id": "niksic-isak-optuznica-potvrdjena",
+   "cat": "bih",
+   "d": "2026-12-23",
+   "t": "Vrhovni sud FBiH potvrdio optužnicu protiv Nikšića, Isaka i još pet osoba",
+   "k": "Posebno odjeljenje Vrhovnog suda FBiH potvrdilo je optužnicu POSKOK-a u predmetu poznatom kao „Spengavanje“; premijer Nikšić odbacuje sve navode.",
+   "u": [
+    "Optužnica se odnosi na imenovanja u Federalnoj upravi policije od 2023. do 2024.",
+    "Tužilaštvo traži da Nikšić i Isak ne obavljaju svoje funkcije.",
+    "Optuženi se sljedeće izjašnjavaju o krivnji, datum još nije poznat."
+   ],
+   "b": [
+    "Posebno odjeljenje Vrhovnog suda Federacije BiH u srijedu je potvrdilo optužnicu protiv premijera FBiH Nermina Nikšića, federalnog ministra unutrašnjih poslova Rame Isaka, bivšeg direktora Federalne uprave policije Vahidina Munjića i još četiri osobe, objavili su Al Jazeera Balkans i Oslobođenje. Optužnicu je 20. novembra podiglo Posebno odjeljenje Federalnog tužilaštva (POSKOK).",
+    "Prema optužnici, Nikšić i Isak su od aprila 2023. do augusta 2024. učestvovali u odlukama Vlade FBiH kojima je Munjiću omogućeno da rukovodi Federalnom upravom policije, iako, kako tvrdi tužilaštvo, nije ispunjavao zakonske uslove. Optuženima se, svakom prema ulozi, stavljaju na teret udruživanje radi činjenja krivičnih djela, zloupotreba položaja i primanje nagrade za trgovinu uticajem. Navodi obuhvataju i posredovanje u zapošljavanju i odavanje povjerljivih podataka o istragama.",
+    "Tužilaštvo je predložilo izvođenje iskaza više od 60 svjedoka i preko 500 materijalnih dokaza, kao i mjere zabrane da Nikšić i Isak obavljaju premijersku i ministarsku funkciju. O tim prijedlozima sud se, prema dostupnim informacijama, još nije izjasnio.",
+    "Nikšić je saopćio da nijedan navod iz optužnice nije tačan, da poštuje pravosudne institucije i da je spreman sarađivati. Isak je ranije za RSE rekao da smatra da je riječ o političkom progonu i da neće podnijeti ostavku. Svi optuženi smatraju se nevinim dok se pravosnažno ne dokaže suprotno."
+   ],
+   "z": "Potvrđena optužnica znači da slijedi suđenje, a ne presuda. Za rad Vlade FBiH važno je hoće li sud prihvatiti prijedlog o zabrani obavljanja funkcija, pa pratite naredne odluke suda.",
+   "s": [
+    [
+     "Al Jazeera Balkans",
+     "https://balkans.aljazeera.net/news/2026/12/23/potvrda-optuznice-sta-se-stavlja-na-teret-niksicu-i-isaku-i-sta-slijedi"
+    ],
+    [
+     "Oslobođenje",
+     "https://www.oslobodjenje.ba/vijesti/bih/potvrdena-optuznica-protiv-niksica-isaka-munjica-i-jos-cetiri-osobe/"
+    ],
+    [
+     "Radio Slobodna Evropa",
+     "https://www.slobodnaevropa.org/a/bih-bosna-hercegovina-federacija-optuznica-niksic-isak/33902607.html"
+    ]
+   ],
+   "slika": "courthouse building columns",
+   "izbor": true
+  },
+  {
+   "id": "tuzilac-bradic-presuda-mito",
+   "cat": "hronika",
+   "d": "2026-12-23",
+   "t": "Tužilac iz SBK nepravosnažno osuđen na tri godine zatvora zbog primanja mita",
+   "k": "Posebno odjeljenje Vrhovnog suda FBiH osudilo je kantonalnog tužioca Mehu Bradića zbog primanja 1.000 eura mita; presuda nije pravosnažna.",
+   "u": [
+    "Sud je utvrdio da je tražio 2.000, a uzeo 1.000 eura.",
+    "Izrečena mu je i petogodišnja zabrana obavljanja pravosudnih funkcija.",
+    "Na prvostepenu presudu moguća je žalba."
+   ],
+   "b": [
+    "Posebno odjeljenje Vrhovnog suda Federacije BiH prvostepeno je osudilo Mehu Bradića, tužioca Kantonalnog tužilaštva Srednjobosanskog kantona, na tri godine zatvora zbog primanja mita, prenio je TIP.ba prema agenciji Fena. Optuženi i njegova odbrana nisu bili prisutni izricanju presude.",
+    "Prema presudi, Bradić je od zaštićenog svjedoka „A“ tražio novac kako protiv njega ne bi podigao optužnicu i obećao je da će mu vratiti oduzeti mobitel i pištolj. Sud je utvrdio da je zatražio 2.000 eura, a 11. maja u svom automobilu primio 1.000 eura. Tužilac je u maju uhapšen u akciji SIPA-e.",
+    "Osim zatvorske kazne, izrečena mu je i mjera zabrane obavljanja pravosudnih i srodnih funkcija u BiH u trajanju od pet godina, koja počinje teći od pravosnažnosti presude. Novac se vraća SIPA-i, a mobitel je oduzet.",
+    "Presuda nije pravosnažna i na nju se može uložiti žalba Vrhovnom sudu FBiH."
+   ],
+   "z": "Ako vam bilo koji službenik traži novac ili uslugu za povoljniju odluku, to možete prijaviti policiji, SIPA-i ili tužilaštvu. Ovaj slučaj pokazuje da prijava može dovesti do hapšenja i osude.",
+   "s": [
+    [
+     "TIP.ba",
+     "https://tip.ba/2026/12/23/tuzilac-meho-bradic-osudjen-na-tri-godine-zatvora-zbog-primanja-mita/"
+    ]
+   ],
+   "slika": "judge gavel courtroom"
+  },
+  {
+   "id": "okk-sloboda-donji-vakuf-86-58",
+   "cat": "sport",
+   "d": "2026-12-23",
+   "t": "OKK Sloboda Energoinvest deklasirala Donji Vakuf 86:58 i praznike dočekuje na vrhu",
+   "k": "Košarkaši Slobode u Mejdanu su lako savladali Donji Vakuf Promo u 12. kolu Lige BiH i učvrstili prvo mjesto s omjerom 9-2.",
+   "u": [
+    "Tuzlaci su do poluvremena stekli prednost od 20 koševa.",
+    "Savo Milanović upisao je dabl-dabl s 14 poena i 10 skokova.",
+    "Posljednja utakmica u ovoj godini čeka ih u ABA 2 ligi."
+   ],
+   "b": [
+    "OKK Sloboda Energoinvest pobijedila je u srijedu navečer u Mejdanu KK Donji Vakuf Promo rezultatom 86:58 (25:20, 26:11, 15:17, 20:10) u 12. kolu košarkaškog Prvenstva BiH, javili su BosnaInfo i BH Basket.",
+    "Utakmica je praktično riješena u drugoj četvrtini, koju je Sloboda dobila 26:11 i na odmor otišla s prednošću od 51:31. Najefikasniji u domaćem timu bio je O'Showen Williams s 15 poena i osam skokova, Savo Milanović dodao je 14 poena i 10 skokova, a Imran Polutak 13 poena i tri blokade. Dvocifreni su bili i Sani Čampara (12) i Ivan Volf (10).",
+    "Kod gostiju se izdvojio Eric Morgan Jr. sa 16 poena, devet skokova i pet asistencija. Ovom pobjedom Sloboda je na vrhu ligaške tabele s devet pobjeda i dva poraza.",
+    "Tuzlake do kraja kalendarske godine čeka još gostovanje Hercegovcu u Gajdobri u ABA 2 ligi."
+   ],
+   "z": "Navijači Slobode do kraja godine utakmice mogu pratiti samo na gostovanju u ABA 2 ligi, a domaći mečevi u Mejdanu nastavljaju se u januaru. Raspored pratite na stranicama kluba.",
+   "s": [
+    [
+     "BH Basket",
+     "https://www.bhbasket.ba/sloboda-na-liderskoj-poziciji-docekuje-praznike-foto/"
+    ],
+    [
+     "BosnaInfo",
+     "https://sport.bosnainfo.ba/kosarka/sloboda-ubjedljiva-protiv-donjeg-vakufa-za-kraj-godine-u-ligi-bih/"
+    ]
+   ],
+   "slika": "basketball arena game action"
+  },
+  {
+   "id": "instagram-link-in-bio-doseg",
+   "cat": "mreze",
+   "d": "2026-12-20",
+   "t": "Šef Instagrama: „link u biografiji“ i riječ „akcija“ ne smanjuju doseg objava",
+   "k": "Adam Mosseri ponovo je odbacio raširenu tezu da Instagram kažnjava objave koje upućuju na link u profilu ili spominju prodaju.",
+   "u": [
+    "Mosseri tvrdi da pojedine riječi same po sebi ne ruše doseg.",
+    "Pretjerano reklamni sadržaj ipak može slabije prolaziti kod publike.",
+    "Dijeljenje objava danas najviše pokreće Instagramov algoritam."
+   ],
+   "b": [
+    "Šef Instagrama Adam Mosseri objavio je na Threadsu pojašnjenje u kojem tvrdi da korištenje izraza poput „link in bio“, „sale“ ili „algorithm“ ne smanjuje doseg objave, prenosi Social Media Today. Mosseri je tezu o kažnjavanju takvih riječi nazvao netačnom.",
+    "Instagram ne dozvoljava linkove u opisima objava, pa kreatori i firme pratioce šalju na link u profilu. Među njima se dugo vjerovalo da aplikacija skriva takve objave kako bi ljude zadržala unutar Instagrama. Mosseri je istu stvar rekao i u julu 2025., uz savjet da promocija bude kreativna i zanimljiva toliko da je ljudi žele podijeliti.",
+    "Prema analizi Social Media Today, pad dosega češće je posljedica toga što sadržaj nije relevantan za publiku nego zabranjenih riječi, a pretjerano reklamne objave i dalje mogu slabije prolaziti. Riječ je o Mosserijevoj tvrdnji, bez objavljenih podataka koji bi je potkrijepili.",
+    "Instagram je ranije naveo da lajkovi više utiču na doseg prema pratiocima, a dijeljenja na doseg prema novim ljudima, i da je dijeljenje postalo glavni pokretač algoritma."
+   ],
+   "z": "Ako prodajete preko Instagrama, slobodno uputite ljude na link u profilu, ali objavu napravite tako da je vrijedi poslati prijatelju. Pratite koliko se objava dijeli, a ne samo koliko lajkova dobija.",
+   "s": [
+    [
+     "Social Media Today",
+     "https://www.socialmediatoday.com/news/instagram-chief-says-adding-link-in-bio-wont-impact-reach/886394/"
+    ]
+   ],
+   "slika": "smartphone social media shopping",
+   "izbor": true
+  },
+  {
+   "id": "anthropic-oss-scanner-21337-zakrpa",
+   "cat": "ai",
+   "d": "2026-12-22",
+   "t": "Anthropic: AI skener otkrio sigurnosne propuste, popravljeno više od 21.000 grešaka u otvorenom kodu",
+   "k": "Besplatni servis OSS Scanner, koji pomoću Claudea traži ranjivosti u projektima otvorenog koda, za dva mjeseca je poslao više od 85.000 prijava.",
+   "u": [
+    "U servis su se uključila 594 projekta otvorenog koda.",
+    "Održavaoci su popravili četvrtinu svih prijavljenih problema.",
+    "Anthropic troškove procjenjuje na 8,7 miliona dolara."
+   ],
+   "b": [
+    "Anthropic je objavio prve rezultate servisa OSS Scanner, pokrenutog u oktobru, koji modelom Claude pregledava kod projekata otvorenog koda i njihovim održavaocima šalje prijave ranjivosti, uglavnom s prijedlogom zakrpe. Do 15. decembra servisu se pridružila 594 projekta, poslano je 85.077 prijava, a popravljeno 21.337 problema.",
+    "Prema podacima kompanije, popravljeno je oko 25 posto svih prijava i oko 36 posto onih ozbiljnog i kritičnog nivoa. Za te teže propuste srednje vrijeme do popravke bilo je 4,7 dana. U decembarskoj provjeri vanjskih stručnjaka 99 od 100 kritičnih nalaza ispunilo je uslove za prijavu.",
+    "Anthropic navodi i da su nepromijenjene zakrpe koje je napisao Claude naknadno vraćane ili ispravljane u 0,2 posto slučajeva, naspram 2,3 posto kod zakrpa koje su pisali sami održavaoci. Uz prijave je u 84 posto slučajeva stigla barem jedna provjerena zakrpa. Sve su to podaci kompanije.",
+    "Servis je besplatan za održavaoce, a troškove, procijenjene na 8,7 miliona dolara, pokriva Anthropicov fond za podršku odbrani. Dodane su i nove mogućnosti, poput prijava kroz GitHub Security Advisories i postavljanja minimalnog nivoa ozbiljnosti."
+   ],
+   "z": "Većina aplikacija koje koristite oslanja se na otvoreni kod, pa brže popravke znače manje rupa koje napadači mogu iskoristiti. Za vas je najvažnije redovno instalirati ažuriranja aplikacija i sistema.",
+   "s": [
+    [
+     "Anthropic",
+     "https://anthropic.com/research/oss-scanner-dec-2026"
+    ],
+    [
+     "AlphaSignal",
+     "https://alphasignal.ai/news/anthropic-s-oss-scanner-patched-21-337-open-source-bugs-in-two-months"
+    ]
+   ],
+   "slika": "programmer laptop code screen"
+  },
+  {
+   "id": "vodic-zatvaranje-tekuceg-racuna",
+   "cat": "vodici",
+   "d": "2026-12-24",
+   "t": "Vodič: kako od januara besplatno zatvoriti tekući račun koji ne koristite",
+   "k": "Od 1. januara 2027. banke u FBiH moraju na zahtjev građanina bez naknade zatvoriti tekući račun. Evo kako se pripremiti.",
+   "u": [
+    "Banka od januara ne smije naplatiti gašenje tekućeg računa.",
+    "U istoj banci možete imati samo jedan tekući račun.",
+    "Promjenu lične karte ili adrese javite banci u roku od osam dana."
+   ],
+   "b": [
+    "U Federaciji BiH od 1. januara 2027. primjenjuje se novi Pravilnik o primjeni pojedinih odredbi Zakona o računima za plaćanje. Jedna od najvažnijih novosti je da banka mora besplatno zatvoriti tekući račun fizičke osobe kada to zatraži. Pružaoci usluga imaju 90 dana da prilagode sisteme i ugovore, pa je moguće da se praksa u bankama ujednači tek tokom proljeća.",
+    "1. Napravite spisak računa. Provjerite u kojim bankama imate tekuće račune i koje mjesečne naknade plaćate za račune koje više ne koristite.",
+    "2. Prebacite uplate. Prije zatvaranja računa poslodavcu, penzionom fondu ili drugim uplatiocima javite broj računa koji ostaje aktivan, a trajne naloge i direktna zaduženja premjestite na taj račun.",
+    "3. Raščistite stanje. Pitajte banku da li na računu postoji dozvoljeni minus, neizmirena naknada ili kartica vezana za račun i šta treba riješiti prije gašenja.",
+    "4. Podnesite zahtjev. U poslovnici ili kanalom koji banka nudi zatražite zatvaranje računa i, ako vam pokušaju naplatiti uslugu nakon 1. januara, pozovite se na novi pravilnik.",
+    "5. Uskladite podatke na računu koji zadržavate. Ako ste promijenili ličnu kartu, adresu ili druge podatke, novi pravilnik traži da to banci prijavite u roku od osam dana.",
+    "6. Ako vam treba samo osnovno, raspitajte se o osnovnom računu u KM: on obuhvata gotovinske uplate i isplate, karticu, plaćanje preko interneta, trajne naloge i elektronsko bankarstvo. Platne račune ubuduće mogu nuditi i pošte, ali samo za osnovne usluge, bez kamate i kredita."
+   ],
+   "z": "Gašenje računa koji samo troši mjesečnu naknadu može vam uštedjeti novac već od januara. Brojevi postojećih računa se ne mijenjaju, pa za račun koji zadržavate ne trebate nikome slati nove podatke.",
+   "s": [
+    [
+     "Oslobođenje",
+     "https://www.oslobodjenje.ba/vijesti/bih/od-1-januara-nova-pravila-za-racune-u-f-bi-h-poznato-sta-se-sve-mijenja/"
+    ],
+    [
+     "072info",
+     "https://www.072info.com/nova-pravila-bankovni-racuni-fbih-januar-2027/"
+    ]
+   ],
+   "slika": "bank counter customer documents",
+   "izbor": true
+  },
   {
    "id": "skupstina-tk-nacrt-budzeta-2027-usvojen",
    "cat": "tk",
@@ -30,8 +300,7 @@
      "https://rtvtk.ba/skupstina-tk-usvojen-nacrt-budzeta-tk-za-iducu-godinu/"
     ]
    ],
-   "slika": "parliament session assembly hall",
-   "izbor": true
+   "slika": "parliament session assembly hall"
   },
   {
    "id": "struja-24-decembar-tuzla-srebrenik",
@@ -82,8 +351,7 @@
      "https://www.rtvslon.ba/ustavni-sud-presuda-najnize-penzije/"
     ]
    ],
-   "slika": "elderly man counting money table",
-   "izbor": true
+   "slika": "elderly man counting money table"
   },
   {
    "id": "uio-akcize-cigarete-2027",
@@ -192,8 +460,7 @@
      "https://tip.ba/2026/12/23/pocinju-radovi-na-sanaciji-gazeceg-sloja-mosta-na-rijeci-jali-u-naselju-slavinovici/"
     ]
    ],
-   "slika": "small bridge road repair workers",
-   "izbor": true
+   "slika": "small bridge road repair workers"
   },
   {
    "id": "onkoloski-pacijenti-tk-fond-5-miliona",
@@ -219,8 +486,7 @@
      "https://tip.ba/2026/12/23/onkoloski-pacijenti-u-tk-traze-pet-miliona-km-godisnje-za-lijecenje/"
     ]
    ],
-   "slika": "hospital corridor patient support",
-   "izbor": true
+   "slika": "hospital corridor patient support"
   },
   {
    "id": "esa-satelit-modrac-tk",
@@ -520,8 +786,7 @@
      "https://www.engadget.com/2353546/meta-launches-muse-network-letting-users-personal-ai-agents-work-together/"
     ]
    ],
-   "slika": "friends smartphones planning calendar",
-   "izbor": true
+   "slika": "friends smartphones planning calendar"
   },
   {
    "id": "linkedin-linkovi-domet-buffer",
