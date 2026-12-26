@@ -3,6 +3,146 @@
  "newsletter": "",
  "clanci": [
   {
+   "id": "rmu-djurdjevik-obustavljena-proizvodnja-540",
+   "cat": "tk",
+   "d": "2026-12-26",
+   "t": "Rudnik Đurđevik potpuno stao: svih 540 rudara u neposluhu, račun blokiran zbog duga od 12,5 miliona KM",
+   "k": "Nakon smjene na PK Višća, radnički neposluh u RMU Đurđevik proširio se i na jamu, pa je proizvodnja u rudniku u potpunosti obustavljena.",
+   "u": [
+    "Rad je prekinut na površinskom kopu i u jami.",
+    "Rudari čekaju novembarsku platu, dodatke i jubilarne nagrade.",
+    "Sindikat od Elektroprivrede BiH i Vlade FBiH traži hitno rješenje."
+   ],
+   "b": [
+    "Proizvodnja u Rudniku mrkog uglja Đurđevik kod Živinica obustavljena je nakon što se radničkom neposluhu, koji je u četvrtak počeo na površinskom kopu Višća, u petak pridružili i rudari iz jame. Prema riječima sindikata, u akciji sada učestvuje svih 540 zaposlenih.",
+    "Predsjednik Radničkog sindikata RMU Đurđevik Suad Nuhić naveo je da radnici nisu dobili platu za novembar ni pripadajuće dodatke, kao ni jubilarne nagrade povodom Dana rudara. Kao uzrok se navodi blokada računa rudnika koju je pokrenula firma Junuzović Kopex, kojoj rudnik prema presudi Kantonalnog suda u Tuzli duguje oko 12,5 miliona KM s kamatama za izvedene radove.",
+    "Sindikat ne osporava sudsku odluku, ali tvrdi da uprava i povjerilac do sada nisu postigli dogovor o načinu otplate, iako je prijedloga bilo s obje strane. Poručeno je da se proizvodnja neće nastaviti dok se račun ne deblokira i radnicima ne isplati ono što im se duguje. Podršku rudarima javno je pružio i gradonačelnik Živinica.",
+    "Rudnik posluje u sastavu Elektroprivrede BiH, a prema ranijim podacima Centra za istraživačko novinarstvo oko 85 posto njegovog uglja ide u Termoelektranu Tuzla. Ni rudnik ni Elektroprivreda do objave nisu saopćili da li obustava utiče na snabdijevanje elektrane, a sindikat očekuje uključivanje Vlade FBiH i nadležnog ministarstva."
+   ],
+   "z": "Za stotine porodica u Živinicama i okolini ovo znači neizvjesnost oko primanja pred praznike. Ako obustava potraje, pitanje snabdijevanja Termoelektrane Tuzla ugljem moglo bi postati važno i za cijeli kanton, pa vrijedi pratiti zvanične odluke Elektroprivrede BiH i Vlade FBiH.",
+   "s": [
+    [
+     "N1 BiH",
+     "https://n1info.ba/vijesti/blokada-racuna-zbog-duga-od-oko-125-miliona-km-zaustavila-rudnik-djurdjevik-svih-540-rudara-ceka-novembarsku-platu"
+    ],
+    [
+     "Tuzla LIVE",
+     "https://tuzlalive.ba/rudari-rmu-djurdjevik-obustavili-proizvodnju-njih-540-trazi-isplatu-plata-i-deblokadu-racuna-rudnika/"
+    ],
+    [
+     "RTV Slon",
+     "https://www.rtvslon.ba/gradonacelnik-zivinica-pruzio-podrsku-rudarima-djurdjevika/"
+    ]
+   ],
+   "slika": "coal mine workers helmets",
+   "izbor": true
+  },
+  {
+   "id": "banovici-besplatan-javni-prevoz-tri-godine",
+   "cat": "tk",
+   "d": "2026-12-25",
+   "t": "Banovići: besplatan gradski i prigradski prevoz za građane i naredne tri godine",
+   "k": "Općina Banovići potpisala je okvirni sporazum s prevoznikom Litvatrans, pa linijski prevoz za mještane ostaje besplatan od 1. januara 2027.",
+   "u": [
+    "Sporazum vrijedi tri godine i počinje teći s novom godinom.",
+    "Vrijednost ugovora je nešto manje od 808.000 KM s PDV-om.",
+    "Najviše koristi imaju učenici, penzioneri i radnici."
+   ],
+   "b": [
+    "Stanovnici općine Banovići i u naredne tri godine moći će se besplatno voziti linijskim javnim prevozom. Načelnik Mehmed Hasanović potpisao je okvirni sporazum s direktorom prevozničke firme Litvatrans, a novi aranžman počinje se primjenjivati 1. januara 2027. godine.",
+    "Prema podacima koje je objavila RTV Slon, vrijednost sporazuma iznosi 690.521,82 KM bez PDV-a, odnosno 807.910,53 KM s uključenim porezom. U objavi nisu navedene pojedinačne linije koje su obuhvaćene.",
+    "Iz općine ističu da besplatan prevoz posebno olakšava svakodnevicu učenicima, penzionerima i zaposlenima, te da bolje povezuje mjesne zajednice sa centrom Banovića. Banovići tako nastavljaju praksu koju su građani koristili i do sada."
+   ],
+   "z": "Ako živite u Banovićima, ne trebate kupovati karte za linijski prevoz ni od januara. Za tačan red vožnje i linije koje su uključene najbolje je provjeriti kod Općine Banovići ili prevoznika Litvatrans.",
+   "s": [
+    [
+     "RTV Slon",
+     "https://www.rtvslon.ba/gradjani-banovica-imat-ce-besplatan-javni-prevoz-i-naredne-tri-godine/"
+    ]
+   ],
+   "slika": "city bus passengers winter"
+  },
+  {
+   "id": "te-tuzla-konkurs-direktor-ponisten",
+   "cat": "tk",
+   "d": "2026-12-25",
+   "t": "Poništen konkurs za direktora Termoelektrane Tuzla, elektrana i dalje s v.d. direktoricom",
+   "k": "Elektroprivreda BiH poništila je javni konkurs za direktora TE Tuzla bez objavljenog obrazloženja, a novi konkurs još nije najavljen.",
+   "u": [
+    "Odluka o poništenju donesena je 23. decembra.",
+    "Razlozi u obavijesti Elektroprivrede nisu navedeni.",
+    "Elektranom od septembra upravlja v.d. direktorica Edina Šiljegović."
+   ],
+   "b": [
+    "Termoelektrana Tuzla i dalje nema direktora s punim mandatom, jer je Elektroprivreda BiH poništila javni konkurs za ovu poziciju. Odluka nosi datum 23. decembra, a obavijest je na službenoj stranici kompanije objavljena 25. decembra, bez navođenja razloga.",
+    "Konkurs je bio raspisan 4. decembra, uz ispravku nekoliko dana kasnije, a rok za prijave istekao je 16. decembra. Kandidati koji su se prijavili mogu u roku od 30 dana preuzeti svoje neotvorene koverte s dokumentacijom.",
+    "Na čelu elektrane od sredine septembra je vršiteljica dužnosti direktorice Edina Šiljegović, imenovana nakon što je razriješen Fuad Muminović, u vezi s okolinskim incidentom i povećanom emisijom zagađujućih čestica. Mandat novog direktora prema poništenom konkursu trajao bi do maja 2028., kada ističe mandat sadašnje uprave Elektroprivrede BiH, koja nije saopćila kada će raspisati novi konkurs."
+   ],
+   "z": "TE Tuzla je jedan od najvećih poslodavaca i zagađivača u kantonu, pa stabilno rukovodstvo utiče i na posao hiljada ljudi i na kvalitet zraka u Tuzli. Novi konkurs, kada bude raspisan, bit će objavljen na stranici Elektroprivrede BiH.",
+   "s": [
+    [
+     "RTV Slon",
+     "https://www.rtvslon.ba/termoelektrana-tuzla-i-dalje-bez-direktora-u-punom-mandatu-konkurs-ponisten/"
+    ]
+   ],
+   "slika": "power plant chimneys smoke"
+  },
+  {
+   "id": "tenderi-tk-dalekovod-lukavac-srebrenik-belaz",
+   "cat": "tk",
+   "d": "2026-12-25",
+   "t": "Tenderi od sedam miliona KM u TK: sanacija dalekovoda Lukavac–Srebrenik i motori za RMU Banovići",
+   "k": "Elektroprenos BiH traži izvođača za obnovu 110 kV dalekovoda, a RMU Banovići nabavlja dizel motore za teške rudarske kamione.",
+   "u": [
+    "Ukupna procijenjena vrijednost je 7,04 miliona KM bez PDV-a.",
+    "Ponude za oba posla primaju se do 10. i 11. februara.",
+    "Ugovori idu ponuđačima s najnižom cijenom."
+   ],
+   "b": [
+    "U Tuzlanskom kantonu objavljena su dva nova javna tendera ukupne procijenjene vrijednosti 7.041.000 KM bez PDV-a, odnosno oko 8,24 miliona KM s porezom, piše RTV Slon.",
+    "Veći posao raspisao je Elektroprenos BiH za sanaciju dalekovoda od 110 kV na pravcu Lukavac–Srebrenik, procijenjen na 4,64 miliona KM bez PDV-a. Izvođač treba uraditi glavni i izvedbeni projekat, zamijeniti dio stubova, isporučiti opremu i materijal, izvesti građevinske i elektromontažne radove te pribaviti potrebne dozvole. Ponude se predaju do 10. februara 2027., a otvaraju se u prostorijama Operativnog područja Tuzla u Ljubačama.",
+    "RMU Banovići nabavlja dizel motore za teške rudarske kamione, s procijenjenom vrijednošću od 2,4 miliona KM bez PDV-a. Tačna količina bit će određena tenderskom dokumentacijom, a rok za ponude je 11. februar 2027.",
+    "Oba postupka su otvorena, s najnižom cijenom kao kriterijem, elektronskim nadmetanjem i obaveznim garancijama za ponudu i izvršenje ugovora. Konačne vrijednosti ugovora bit će poznate tek nakon završetka postupaka."
+   ],
+   "z": "Za građevinske, elektro i firme koje se bave opremom ovo je prilika za posao u regiji, uz rokove u februaru. Obnova dalekovoda dugoročno bi trebala doprinijeti pouzdanijem snabdijevanju strujom na području Lukavca i Srebrenika.",
+   "s": [
+    [
+     "RTV Slon",
+     "https://www.rtvslon.ba/tenderi-tk-sedam-miliona-km/"
+    ]
+   ],
+   "slika": "high voltage power line towers"
+  },
+  {
+   "id": "lukavac-protivpravno-lisenje-slobode-pritvor",
+   "cat": "hronika",
+   "d": "2026-12-25",
+   "t": "Lukavac: 60-godišnjaku određen pritvor zbog sumnje da je muškarca zatvorio u stan i pretukao",
+   "k": "Općinski sud u Lukavcu odredio je jednomjesečni pritvor osumnjičenom za protivpravno lišenje slobode i nanošenje lakih tjelesnih povreda.",
+   "u": [
+    "Događaj se prema tužilaštvu desio u noći s 19. na 20. decembar.",
+    "Oštećenom je pomogao prolaznik koji je pozvao policiju.",
+    "Osumnjičeni živi u SAD-u, a povremeno boravi u BiH."
+   ],
+   "b": [
+    "Na prijedlog Kantonalnog tužilaštva TK, Općinski sud u Lukavcu odredio je mjesec dana pritvora 60-godišnjaku iz Lukavca, koji je osumnjičen za protivpravno lišenje slobode i nanošenje lakih tjelesnih povreda.",
+    "Prema navodima tužilaštva, osumnjičeni je u noći s 19. na 20. decembar u svom stanu u Lukavcu fizički napao jednog muškarca, zaključao ulazna vrata, oduzeo mu mobitel i nastavio s nasiljem. Narednog jutra ga je, kako se navodi, automobilom odvezao i nije mu dozvoljavao da ode, sve dok se oštećeni nije obratio prolazniku za pomoć, koji je pozvao policiju.",
+    "Policijska uprava Lukavac osumnjičenog je lišila slobode istog dana i predmet proslijedila tužilaštvu, koje je naložilo provođenje istrage i saslušalo osumnjičenog. Prema saopćenjima, on živi u Sjedinjenim Američkim Državama, a u BiH povremeno dolazi."
+   ],
+   "z": "Ako primijetite da je neko u nevolji ili zadržan protiv svoje volje, odmah pozovite policiju na broj 122, kao što je to u ovom slučaju uradio prolaznik. Brza prijava često je ključna za sigurnost žrtve.",
+   "s": [
+    [
+     "RTV Slon",
+     "https://www.rtvslon.ba/lukavac-odredjen-pritvor-muskarcu-osumnjicenom-da-je-pretukao-i-protivpravno-zadrzavao-drugu-osobu/"
+    ],
+    [
+     "Klix.ba",
+     "https://www.klix.ba/vijesti/crna-hronika/osman-merdanovic-dosao-iz-sad-a-i-u-lukavcu-zakljucao-muskarca-i-tukao-ga-policija-ga-uhapsila/261225124"
+    ]
+   ],
+   "slika": "courthouse building entrance"
+  },
+  {
    "id": "povrat-pdv-prva-nekretnina-32-miliona-tuzla-675",
    "cat": "bih",
    "d": "2026-12-25",
@@ -525,8 +665,7 @@
      "https://tip.ba/2026/12/24/vlada-tk-veca-izdvajanja-za-ortopedska-i-druga-pomagala-prosirena-prava-djece-i-mladih/"
     ]
    ],
-   "slika": "hearing aid child doctor",
-   "izbor": true
+   "slika": "hearing aid child doctor"
   },
   {
    "id": "rmu-djurdjevik-visca-radnicki-neposluh",
