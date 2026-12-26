@@ -3,6 +3,126 @@
  "newsletter": "",
  "clanci": [
   {
+   "id": "derk-sistemska-usluga-120-posto-januar",
+   "cat": "bih",
+   "d": "2026-12-25",
+   "t": "DERK: naknada za sistemsku uslugu od januara raste 120 posto, računi mogu porasti oko 4 KM",
+   "k": "Državni regulator odobrio je da se tarifa za sistemsku uslugu od 1. januara 2027. poveća sa 0,4789 na 1,0552 feninga po kWh. Koliko će to osjetiti domaćinstva zavisi od novih tarifa elektroprivreda.",
+   "u": [
+    "Tarifa koja pokriva gubitke u mreži i rezerve više se nego udvostručuje.",
+    "Operator je tražio dvostruko veći iznos, regulator ga je umanjio viškovima.",
+    "Procjena Elektroprivrede BiH: prosječan račun domaćinstva veći za oko 4 KM."
+   ],
+   "b": [
+    "Državna regulatorna komisija za električnu energiju (DERK) 23. decembra donijela je odluku po kojoj tarifa za sistemsku uslugu od 1. januara 2027. iznosi 1,0552 feninga po kilovat-satu, umjesto dosadašnjih 0,4789 feninga. To je rast od oko 120 posto. Iz ove naknade finansiraju se rezerve za stabilnost elektroenergetske mreže i kupovina električne energije kojom se pokrivaju gubici u prijenosu.",
+    "Ukupan iznos predviđen za sistemsku uslugu u 2027. je oko 178 miliona KM, što je 89,6 posto više nego ove godine. Najveći dio, više od 145 miliona KM, otpada na energiju za pokrivanje gubitaka, za šta je u 2026. planirano oko 68 miliona KM. Indikativna cijena te energije porasla je sa 262,50 na 411,48 KM po MWh, a tenderi za januar i februar poništeni su jer su ponude bile iznad dozvoljene cijene, pa je za ta dva mjeseca računato 600 KM po MWh.",
+    "Nezavisni operator sistema (NOS BiH) tražio je tarifu od 2,1787 feninga, ali je DERK odobrio otprilike upola manje, uračunavši 44,7 miliona KM viškova iz ranijih godina i očekivanih 20 miliona KM prihoda od odstupanja od voznog reda. Regulator upozorava da su troškovi i dalje neizvjesni i da je moguća nova korekcija. Rastu i druge tarife NOS-a, za 5,8 i 9,5 posto.",
+    "Odluka DERK-a ne navodi direktan efekat na račune građana. Direktor Elektroprivrede BiH Sanel Buljubašić procijenio je za FTV da bi prosječan mjesečni račun domaćinstva mogao porasti za oko četiri KM, a konačan iznos zavisi od tarifnog postupka koji je ta kompanija pokrenula i odluka regulatora."
+   ],
+   "z": "Za domaćinstva u TK, koja struju uglavnom plaćaju Elektroprivredi BiH, veći račun moguć je tek kada FERK odluči o novim tarifama, pa pratite te odluke. Već sada se isplati provjeriti potrošnju i koristiti jeftiniju noćnu tarifu gdje je imate.",
+   "s": [
+    [
+     "Klix.ba",
+     "https://www.klix.ba/biznis/ekonomija/od-nove-godine-vise-nego-duplo-veca-naknada-za-stabilnost-elektromreze-i-gubitke-struje/261224216"
+    ],
+    [
+     "RTV Slon",
+     "https://www.rtvslon.ba/od-januara-skuplja-sistemska-usluga-za-struju-hoce-li-rasti-racuni-gradjanima/"
+    ]
+   ],
+   "slika": "high voltage power lines winter",
+   "izbor": true
+  },
+  {
+   "id": "sindikat-trgovine-protest-vlada-fbih-29-decembar",
+   "cat": "bih",
+   "d": "2026-12-26",
+   "t": "Sindikat trgovine najavio protest pred Vladom FBiH 29. decembra zbog rada 2. januara",
+   "k": "Sindikat trgovine i uslužnih djelatnosti BiH poziva radnike, penzionere i građane na protest u utorak u podne u Sarajevu. Povod je odluka da prodavnice hrane rade 2. januara.",
+   "u": [
+    "Okupljanje je zakazano u utorak u 12 sati u Ulici Hamdije Čemerlića 2.",
+    "Sindikat tvrdi da je odlukom zaobiđen Zakon o unutrašnjoj trgovini.",
+    "Traži se i veća minimalna plata, uz tvrdnju da troškovi života rastu brže."
+   ],
+   "b": [
+    "Sindikat trgovine i uslužnih djelatnosti BiH najavio je protest ispred zgrade Vlade Federacije BiH u Sarajevu za utorak, 29. decembra, u 12 sati. Na okupljanje su pozvani radnici, penzioneri i svi građani nezadovoljni odnosom vlasti prema standardu i položaju radnika.",
+    "Neposredan povod je odluka Vlade FBiH da prodavnice hrane 2. januara 2027. moraju raditi od 9 do 17 sati, iako je taj dan prema propisima o praznicima neradni. Sindikat navodi da je i prošle godine postupljeno isto, te da je riječ o uredbi kojom se, po njihovom tumačenju, zaobilazi Zakon o unutrašnjoj trgovini i koja služi interesima poslodavaca.",
+    "Sindikat u najavi iznosi i ocjenu da najavljeno povećanje minimalne plate ne prati rast troškova života, koji su, prema njihovoj procjeni, kućne budžete opteretili za više od 700 KM. Upozoravaju i da niske plate znače niže doprinose za penzijski sistem. Vlada FBiH se o ovim tvrdnjama u dostupnim izvještajima nije oglasila."
+   ],
+   "z": "Ako radite u trgovini, odluka o radu 2. januara za sada važi, pa provjerite kod poslodavca raspored i pravo na uvećanu satnicu za rad na praznik. Kupci u TK mogu računati da će prodavnice hrane tog dana raditi od 9 do 17 sati.",
+   "s": [
+    [
+     "Oslobođenje",
+     "https://www.oslobodjenje.ba/vijesti/bih/najavljen-protest-ispred-vlade-f-bi-h-ovo-je-najava-vracanja-u-robovlasnistvo/"
+    ]
+   ],
+   "slika": "supermarket cashier checkout"
+  },
+  {
+   "id": "srbija-predsjednicki-izbori-tri-biracka-mjesta-bih",
+   "cat": "bih",
+   "d": "2026-12-25",
+   "t": "Srbija u nedjelju bira predsjednika, državljani Srbije u BiH glasaju na samo tri mjesta",
+   "k": "Na prijevremenim predsjedničkim izborima u Srbiji 27. decembra u BiH će biti otvorena biračka mjesta samo u Sarajevu, Banjoj Luci i Trebinju, umjesto 28 koliko ih je bilo u oktobru.",
+   "u": [
+    "Pravo glasa u BiH ima 684 prijavljena birača, prema odluci RIK-a.",
+    "Na listiću su Bogoljub Karić, Ivica Dačić i Radomir Saičić.",
+    "Ako niko ne osvoji većinu, drugi krug slijedi u roku od 15 dana."
+   ],
+   "b": [
+    "Građani Srbije u nedjelju, 27. decembra, biraju predsjednika na prijevremenim izborima raspisanim nakon što je Aleksandar Vučić u septembru podnio ostavku kako bi se kandidovao na parlamentarnim izborima održanim 25. oktobra. Birališta su otvorena od 7 do 20 sati, a za dio birača u inostranstvu glasanje je počelo već u subotu u šest država, među kojima su SAD, Kanada i Velika Britanija.",
+    "Za mjesto predsjednika kandiduju se Bogoljub Karić (Snaga Srbije), Ivica Dačić kao zajednički kandidat SPS-a, Jedinstvene Srbije i Zelenih Srbije, te Radomir Saičić, kandidat grupe građana „Studenti ponovo pobjeđuju“. Ukoliko niko ne dobije većinu glasova, dvojica najbolje plasiranih idu u drugi krug u roku od 15 dana.",
+    "U BiH će se glasati u Ambasadi Srbije u Sarajevu, Generalnom konzulatu u Banjoj Luci i konzularnoj kancelariji u Trebinju. Prema odluci Republičke izborne komisije koju je objavila CRTA, upisano je ukupno 684 birača, uz napomenu da se broj može neznatno promijeniti. Na oktobarskim izborima u BiH je bilo 28 biračkih mjesta, a ambasada je smanjenje objasnila malim brojem prijavljenih.",
+    "Glasati mogu samo državljani Srbije koji su se do 5. decembra prijavili za glasanje u BiH. Potrebna je važeća lična karta ili pasoš Srbije s adresom prebivališta u Srbiji, a status i dodijeljeno biračko mjesto mogu se provjeriti na stranici upit.birackispisak.gov.rs, saopćio je Generalni konzulat Srbije u Banjoj Luci."
+   ],
+   "z": "Državljani Srbije iz TK koji su se prijavili za glasanje u BiH najbliže biralište imaju u Sarajevu, a ostali mogu glasati u Srbiji uz važeći dokument. Prije polaska provjerite svoje biračko mjesto na službenoj stranici biračkog spiska.",
+   "s": [
+    [
+     "N1 BiH",
+     "https://n1info.ba/svijet/srbija-u-nedjelju-bira-vucicevog-nasljednika-a-u-bih-od-28-birackih-mjesta-iz-oktobra-ostala-su-samo-tri"
+    ],
+    [
+     "Klix.ba",
+     "https://www.klix.ba/vijesti/bih/drzavljani-srbije-u-bih-u-nedjelju-ce-moci-glasati-na-tri-biracka-mjesta/261225150"
+    ],
+    [
+     "FENA",
+     "https://www.fena.ba/article/1712026/pocelo-glasanje-za-predsjednika-srbije-u-sest-drzava"
+    ]
+   ],
+   "slika": "ballot box voting booth"
+  },
+  {
+   "id": "bentbasa-pozar-tri-zrtve-uvidjaj-pocet",
+   "cat": "hronika",
+   "d": "2026-12-26",
+   "t": "Tužilaštvo KS potvrdilo tri žrtve požara u restoranu na Bentbaši, počeo uviđaj",
+   "k": "U požaru restorana na Bentbaši u Sarajevu poginule su tri osobe, potvrdilo je u subotu Kantonalno tužilaštvo Sarajevo. Uviđaj na zgarištu vode tri tužioca uz vještake.",
+   "u": [
+    "Tužilaštvo je u subotu zvanično saopćilo broj poginulih.",
+    "Identifikacija žrtava još traje, imena nisu službeno objavljena.",
+    "Saobraćaj na Bentbaši i izlazu prema Palama i dalje je obustavljen."
+   ],
+   "b": [
+    "Kantonalno tužilaštvo Sarajevo potvrdilo je u subotu da su u požaru restorana na Bentbaši poginule tri osobe. Glasnogovornica tužilaštva saopćila je da je uviđaj počeo u subotu ujutro i da ga vode tri tužioca, uz policiju MUP-a KS te vještake za protivpožarnu zaštitu i elektroenergetiku. Identifikacija žrtava je u toku.",
+    "Uviđaj nije mogao početi u petak jer su vatrogasni stručnjaci procijenili da pojedine grede još tinjaju i da uslovi nisu sigurni. Na mjestu požara prikupljaju se tragovi za dalja vještačenja kojima treba utvrditi uzrok, izuzimaju se snimci nadzornih kamera s okolnih objekata i nastavlja se saslušanje svjedoka.",
+    "Prema izvještajima, požar je izbio u petak oko 2 sata iza ponoći, a vatrogasci su dojavu dobili u 2:10. Na gašenju je radilo oko 40 vatrogasaca s 13 vozila, a vatra je stavljena pod kontrolu oko 8 sati. Objekat je gotovo potpuno izgorio, a oštećen je i dio krova susjedne zgrade. Uzrok požara zvanično još nije poznat.",
+    "BIHAMK je u subotu objavio da je saobraćaj u Ulici Bentbaša i na izlazu iz Sarajeva prema Palama i dalje obustavljen, a vozila se preusmjeravaju preko tranzitnih pravaca."
+   ],
+   "z": "Ako putujete iz Sarajeva prema Palama ili dalje prema istoku, računajte na obilazak tranzitnom saobraćajnicom i pratite obavještenja BIHAMK-a. Ugostiteljski objekti pred praznike trebaju provjeriti ispravnost elektroinstalacija, aparata za gašenje i slobodne evakuacione izlaze.",
+   "s": [
+    [
+     "Al Jazeera Balkans",
+     "https://balkans.aljazeera.net/news/balkan/2026/12/26/tuzilastvo-ks-potvrdilo-tri-osobe-stradale-u-pozaru-u-restoranu-na-bentbasi-poceo-uvidjaj"
+    ],
+    [
+     "N1 BiH",
+     "https://n1info.ba/vijesti/tuzilastvo-ks-u-pozaru-u-restoranu-bazeni-na-bentbasi-stradale-su-tri-osobe-poceo-uvidjaj"
+    ]
+   ],
+   "slika": "fire truck night city"
+  },
+  {
    "id": "rmu-djurdjevik-obustavljena-proizvodnja-540",
    "cat": "tk",
    "d": "2026-12-26",
@@ -276,8 +396,7 @@
      "https://www.blink.ba/vlada-fbih-trgovine-s-hranom-i-picem-duzne-2-januara-raditi-od-devet-do-17-sati/"
     ]
    ],
-   "slika": "supermarket shelves groceries shopping",
-   "izbor": true
+   "slika": "supermarket shelves groceries shopping"
   },
   {
    "id": "tk-35-miliona-km-federacija-januar",
